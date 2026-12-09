@@ -1,6 +1,6 @@
 // IndexedDB 래퍼. 사진은 Blob 으로 저장해 localStorage 용량 한계를 피한다.
 //   photos   { id, ts, date, slot, color, memo, bottled }  + blob
-//   bottles  { id, photoId, ts, date, slot, color, usedBy }   usedBy = 볼따구 id (null 이면 아직 병)
+//   bottles  { id, photoId, ts, date, slot, color, usedBy }   usedBy = 하늘냥이 id (null 이면 아직 병)
 //   boltagus { id, species, name, born, color, bottleIds, photoIds }
 //   days     { date, weather, mood, note }
 

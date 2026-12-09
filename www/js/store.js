@@ -1,4 +1,4 @@
-// 앱 데이터 로직: 채집 · 병 · 볼따구 탄생
+// 앱 데이터 로직: 채집 · 병 · 하늘냥이 탄생
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
 import { judge, slotOf } from './species.js';
@@ -65,7 +65,7 @@ export async function preview(bottleIds) {
   return { bottles: list, species: judge(list), color, look };
 }
 
-// 사진 가운데를 정사각형으로 잘라 작은 JPEG 로. 볼따구 몸에 담길 한 조각의 하늘.
+// 사진 가운데를 정사각형으로 잘라 작은 JPEG 로. 하늘냥이 몸에 담길 한 조각의 하늘.
 async function skyPatch(photoId) {
   const p = await db.get('photos', photoId);
   if (!p) return null;

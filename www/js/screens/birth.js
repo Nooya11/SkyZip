@@ -1,4 +1,4 @@
-// 탄생: 병 세 개를 기울여 섞으면 → 알이 흔들리고 → 볼따구가 태어난다
+// 탄생: 병 세 개를 기울여 섞으면 → 알이 흔들리고 → 하늘냥이가 태어난다
 import { mix } from '../color.js';
 import { back, go } from '../nav.js';
 import { dexNo, speciesById } from '../species.js';
@@ -33,7 +33,7 @@ export async function render(root) {
     </div>
     <p class="birth__line hand">세 개의 하늘을 섞는 중…</p>
     <form class="birth__form" hidden>
-      <p class="birth__badge">${sp.kind === 'hidden' ? '히든 볼따구 발견!' : isNew ? `NEW · 도감 No.${dexNo(species)}` : `도감 No.${dexNo(species)}`}</p>
+      <p class="birth__badge">${sp.kind === 'hidden' ? '히든 하늘냥이 발견!' : isNew ? `NEW · 도감 No.${dexNo(species)}` : `도감 No.${dexNo(species)}`}</p>
       <h2 class="birth__species">${josa(sp.name, '이', '가')} 태어났어요</h2>
       <p class="rarity rarity--${look.tier}"><span>${stars(look.tier)}</span>${tier.name}</p>
       <input class="birth__name" maxlength="10" placeholder="${sp.name}" aria-label="이름">

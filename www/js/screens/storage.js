@@ -29,25 +29,25 @@ export async function render(root, [page]) {
           </button>`).join('')}
         </div>` : '<p class="empty">아직 모은 병이 없어요.<br>홈에서 하늘을 채집해 병에 담아보세요.</p>'}
 
-        <h3 class="section-title">태어난 볼따구 <small>${bols.length}</small></h3>
+        <h3 class="section-title">태어난 하늘냥이 <small>${bols.length}</small></h3>
         ${bols.length ? `<div class="bol-grid">
           ${bols.slice().reverse().map((b) => `<button class="bol" data-bol="${b.id}">
             ${face(lookOf(b), { size: 'sm' })}
             <span>${esc(b.name)}</span>
           </button>`).join('')}
-        </div>` : '<p class="empty">병 세 개로 첫 번째 볼따구를 만들어보세요.</p>'}
+        </div>` : '<p class="empty">병 세 개로 첫 번째 하늘냥이를 만들어보세요.</p>'}
 
         <div class="actionbar">
           <div class="actionbar__picked"></div>
-          <button class="btn btn--primary" data-act="make">볼따구 만들기</button>
+          <button class="btn btn--primary" data-act="make">하늘냥이 만들기</button>
         </div>
       </section>
 
       <section class="pager__page playground">
         <div class="playground__sky"></div>
         <div class="playground__field"></div>
-        ${bols.length ? '' : '<p class="empty playground__empty">여기는 볼따구들이 노는 곳이에요.<br>아직은 조용하네요.</p>'}
-        <button class="dex-btn" data-act="dex" aria-label="볼따구 도감">${ICON.book}<span>도감</span></button>
+        ${bols.length ? '' : '<p class="empty playground__empty">여기는 하늘냥이들이 노는 곳이에요.<br>아직은 조용하네요.</p>'}
+        <button class="dex-btn" data-act="dex" aria-label="하늘냥이 도감">${ICON.book}<span>도감</span></button>
       </section>
     </div>`;
 
@@ -102,9 +102,9 @@ export async function render(root, [page]) {
   return stopPlay;
 }
 
-// 볼따구들이 어슬렁거리는 곳. 톡 치면 쓰다듬기, 옆으로 끌면 볼이 쭈욱 늘어난다.
+// 하늘냥이들이 어슬렁거리는 곳. 톡 치면 쓰다듬기, 옆으로 끌면 볼이 쭈욱 늘어난다.
 function playground(field, bols) {
-  const timers = new Map(); // 볼따구별 다음 산책 타이머
+  const timers = new Map(); // 하늘냥이별 다음 산책 타이머
   field.innerHTML = bols.map((b, i) => `<div class="critter" data-i="${i}" style="--x:${10 + ((i * 37) % 70)}%;--y:${(i * 23) % 40}%">
       <span class="critter__say"></span>
       ${face(lookOf(b), { size: 'md' })}

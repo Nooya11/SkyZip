@@ -41,7 +41,7 @@ export function bottle({ color = null, level = 0.82, size = 'md', cork = true, c
   </div>`;
 }
 
-// ── 볼따구 ───────────────────────────────────────
+// ── 하늘냥이 ───────────────────────────────────────
 // PSD 에서 뽑은 세 겹: 몸 마스크(하늘 색으로 칠함) → 무늬 마스크 → 선 그림.
 // silhouette: 도감에서 아직 못 만난 종. brightness(0) 한 줄로 세 겹이 한꺼번에 까매진다.
 const SAMPLE = { tier: 'solid', pose: 1, fill: ['#9DB7CC'], pattern: null, photo: null };

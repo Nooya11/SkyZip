@@ -155,8 +155,8 @@ async function guide() {
     title: '병이 세 개 모였어요',
     body: `<ol class="guide">
       <li><b>보관함</b>에서 모은 병을 눌러 <b>세 개</b>를 골라요</li>
-      <li>아래 <b>볼따구 만들기</b>를 누르면</li>
-      <li>그 세 하늘로 작은 볼따구가 태어나요</li>
+      <li>아래 <b>하늘냥이 만들기</b>를 누르면</li>
+      <li>그 세 하늘로 작은 하늘냥이가 태어나요</li>
     </ol><p class="muted">어느 시간대의 병을 고르느냐에 따라 다른 아이가 찾아와요.</p>`,
     actions: [{ label: '나중에', value: false }, { label: '보관함 가보기', value: true, primary: true }],
   });

@@ -1,4 +1,4 @@
-// 볼따구 카드: 도감 한 장처럼
+// 하늘냥이 카드: 도감 한 장처럼
 import { db, photoURL } from '../db.js';
 import { back, go } from '../nav.js';
 import { dexNo, recipe, slotName, speciesById } from '../species.js';
@@ -17,7 +17,7 @@ export async function render(root, [id]) {
   root.innerHTML = `
     <header class="bar bar--paper">
       <button class="bar__btn" data-act="back">${ICON.back}</button>
-      <span class="bar__title">볼따구 카드</span>
+      <span class="bar__title">하늘냥이 카드</span>
       <span class="bar__btn"></span>
     </header>
     <article class="card">

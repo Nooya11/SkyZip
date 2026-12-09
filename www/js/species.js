@@ -1,4 +1,4 @@
-// 볼따구 17종. 종은 규칙이, 색은 그날의 하늘이 정한다.
+// 하늘냥이 17종. 종은 규칙이, 색은 그날의 하늘이 정한다.
 import { deltaE, family } from './color.js';
 
 export const SLOTS = [
@@ -21,41 +21,41 @@ export function slotOf(date) {
 
 // 생김새(색 · 무늬 · 꼬리)는 종과 따로 태어날 때 정해진다 → look.js
 export const SPECIES = [
-  { id: 'chirp', name: '찍찍따구', kind: 'same', slots: ['dawn'],
+  { id: 'chirp', name: '찍찍하늘냥이', kind: 'same', slots: ['dawn'],
     desc: '아무도 깨지 않은 새벽, 제일 먼저 찍찍 인사하는 아이. 목소리가 작아서 잘 안 들려요.' },
-  { id: 'blue', name: '파란따구', kind: 'same', slots: ['morning'],
+  { id: 'blue', name: '파란하늘냥이', kind: 'same', slots: ['morning'],
     desc: '맑은 아침 하늘만 세 번 모으면 찾아와요. 기분이 좋으면 볼이 더 파래진대요.' },
-  { id: 'glutton', name: '먹보따구', kind: 'same', slots: ['noon'],
+  { id: 'glutton', name: '먹보하늘냥이', kind: 'same', slots: ['noon'],
     desc: '점심 하늘을 꼭꼭 씹어 먹고 자란 아이. 구름을 보면 솜사탕인 줄 알아요.' },
-  { id: 'glow', name: '노을따구', kind: 'same', slots: ['evening'],
+  { id: 'glow', name: '노을하늘냥이', kind: 'same', slots: ['evening'],
     desc: '노을이 질 때만 조용히 나타나요. 하루가 끝나가는 게 조금 아쉬운 얼굴.' },
-  { id: 'sleepy', name: '잠꾸러기따구', kind: 'same', slots: ['night'],
+  { id: 'sleepy', name: '잠꾸러기하늘냥이', kind: 'same', slots: ['night'],
     desc: '밤하늘을 이불처럼 덮고 자는 아이. 깨우면 볼이 말랑하게 부어요.' },
 
-  { id: 'day', name: '하루따구', kind: 'mix', slots: ['morning', 'noon', 'evening'],
+  { id: 'day', name: '하루하늘냥이', kind: 'mix', slots: ['morning', 'noon', 'evening'],
     desc: '아침부터 저녁까지, 평범한 하루를 전부 기억하고 있는 아이.' },
-  { id: 'midnight-snack', name: '야식따구', kind: 'mix', slots: ['noon', 'evening', 'night'],
+  { id: 'midnight-snack', name: '야식하늘냥이', kind: 'mix', slots: ['noon', 'evening', 'night'],
     desc: '점심을 먹고, 저녁을 먹고, 밤에 또 뭔가를 먹는 아이. 후회는 내일 해요.' },
-  { id: 'diligent', name: '부지런따구', kind: 'mix', slots: ['dawn', 'morning', 'noon'],
+  { id: 'diligent', name: '부지런하늘냥이', kind: 'mix', slots: ['dawn', 'morning', 'noon'],
     desc: '해보다 먼저 일어나 점심까지 쉬지 않은 날에 태어나요.' },
-  { id: 'owl', name: '올빼미따구', kind: 'mix', slots: ['dawn', 'evening', 'night'],
+  { id: 'owl', name: '올빼미하늘냥이', kind: 'mix', slots: ['dawn', 'evening', 'night'],
     desc: '해가 떠 있는 동안에는 어디 있었는지 아무도 몰라요.' },
-  { id: 'patter', name: '종종따구', kind: 'mix', slots: ['dawn', 'morning', 'evening'],
+  { id: 'patter', name: '종종하늘냥이', kind: 'mix', slots: ['dawn', 'morning', 'evening'],
     desc: '짧은 다리로 종종종, 하루의 가장자리만 골라 걸어 다녀요.' },
-  { id: 'insomnia', name: '불면따구', kind: 'mix', slots: ['dawn', 'morning', 'night'],
+  { id: 'insomnia', name: '불면하늘냥이', kind: 'mix', slots: ['dawn', 'morning', 'night'],
     desc: '밤에도, 새벽에도, 아침에도 깨어 있었어요. 괜찮은 척하는 중.' },
-  { id: 'oversleep', name: '늦잠따구', kind: 'mix', slots: ['dawn', 'noon', 'evening'],
+  { id: 'oversleep', name: '늦잠하늘냥이', kind: 'mix', slots: ['dawn', 'noon', 'evening'],
     desc: '새벽에 잠깐 깼다가… 눈 떠 보니 점심이었대요.' },
-  { id: 'irregular', name: '불규칙따구', kind: 'mix', slots: ['dawn', 'noon', 'night'],
+  { id: 'irregular', name: '불규칙하늘냥이', kind: 'mix', slots: ['dawn', 'noon', 'night'],
     desc: '규칙 같은 건 없어요. 그래도 하늘은 꼬박꼬박 봤어요.' },
-  { id: 'busy', name: '바쁨따구', kind: 'mix', slots: ['morning', 'noon', 'night'],
+  { id: 'busy', name: '바쁨하늘냥이', kind: 'mix', slots: ['morning', 'noon', 'night'],
     desc: '저녁 하늘은 놓쳤어요. 너무 바빴거든요. 그래서 밤하늘은 꼭 봤대요.' },
-  { id: 'offwork', name: '퇴근따구', kind: 'mix', slots: ['morning', 'evening', 'night'],
+  { id: 'offwork', name: '퇴근하늘냥이', kind: 'mix', slots: ['morning', 'evening', 'night'],
     desc: '출근길 하늘과 퇴근길 하늘을 모아 둔 아이. 퇴근 후가 제일 행복해요.' },
 
-  { id: 'rainbow', name: '알록따구', kind: 'hidden',
+  { id: 'rainbow', name: '알록하늘냥이', kind: 'hidden',
     hint: '세 색이 서로 다른 계열', desc: '서로 전혀 닮지 않은 세 하늘이 만나 태어난 아이. 볼마다 색이 조금씩 달라요.' },
-  { id: 'twin', name: '닮은꼴따구', kind: 'hidden',
+  { id: 'twin', name: '닮은꼴하늘냥이', kind: 'hidden',
     hint: '세 색이 거의 같은 톤', desc: '거의 같은 하늘을 세 번 담았어요. 어제와 오늘이 닮아 있던 날들.' },
 ];
 export const speciesById = (id) => SPECIES.find((s) => s.id === id);

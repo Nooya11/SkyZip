@@ -15,7 +15,7 @@ export async function render(root) {
   root.innerHTML = `
     <header class="bar bar--paper">
       <button class="bar__btn" data-act="back">${ICON.back}</button>
-      <span class="bar__title">볼따구 도감</span>
+      <span class="bar__title">하늘냥이 도감</span>
       <span class="bar__btn dex-progress">${met.size}/${SPECIES.length}</span>
     </header>
     <div class="dex">
@@ -50,7 +50,7 @@ export async function render(root) {
       modal({
         title: `No.${dexNo(sp.id)} ???`,
         body: sp.kind === 'hidden'
-          ? '<p>아직 아무도 본 적 없는 볼따구예요.<br>시간이 아니라, 하늘의 <b>색</b>이 부른대요.</p>'
+          ? '<p>아직 아무도 본 적 없는 하늘냥이예요.<br>시간이 아니라, 하늘의 <b>색</b>이 부른대요.</p>'
           : `<p>이 아이는 <b>${recipe(sp)}</b>의 하늘을 좋아한대요.</p>`,
         actions: [{ label: '닫기', value: null, primary: true }],
       });

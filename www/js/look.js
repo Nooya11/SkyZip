@@ -1,4 +1,4 @@
-// 볼따구 생김새: 종은 규칙이 정하고, 생김새(사진 · 무늬 · 꼬리)는 태어나는 순간 굴려서 정한다.
+// 하늘냥이 생김새: 종은 규칙이 정하고, 생김새(사진 · 무늬 · 꼬리)는 태어나는 순간 굴려서 정한다.
 // 몸에는 언제나 재료가 된 하늘 사진 한 장이 그대로 담기고, 가끔(20%) 그 위에 무늬가 생긴다.
 import { deltaE, fromHsl, hsl } from './color.js';
 
@@ -57,5 +57,5 @@ export function rollLook(skies, blended, { rand = Math.random, tier } = {}) {
   };
 }
 
-// 생김새가 생기기 전에 태어난 볼따구는 예전처럼 단색으로 본다
+// 생김새가 생기기 전에 태어난 하늘냥이는 예전처럼 단색으로 본다
 export const lookOf = (bol) => bol.look ?? { tier: 'solid', pose: 1, fill: [soften(bol.color)], pattern: null, photo: null };
