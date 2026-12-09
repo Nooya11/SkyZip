@@ -61,8 +61,7 @@ export async function preview(bottleIds) {
   const skies = list.map((b) => b.color);
   const color = blend(skies);
   const look = rollLook(skies, color, { tier: (debug && flags.get('debugTier')) || undefined });
-  if (look.photoFrom !== null) look.photo = await skyPatch(list[look.photoFrom].photoId);
-  if (!look.photo && look.tier === 'photo') look.tier = 'solid'; // 사진을 못 읽으면 단색으로
+  look.photo = await skyPatch(list[look.photoFrom].photoId); // 못 읽으면 null → 섞은 색으로 칠해진다
   return { bottles: list, species: judge(list), color, look };
 }
 

@@ -1,16 +1,17 @@
-// 볼따구 생김새: 종은 규칙이 정하고, 생김새(색 · 무늬 · 꼬리)는 태어나는 순간 굴려서 정한다.
-// 단색 > 그라데이션 > 무늬 단색 > 무늬 그라데이션 > 하늘 그대로(찍은 사진) 순으로 귀하다.
+// 볼따구 생김새: 종은 규칙이 정하고, 생김새(사진 · 무늬 · 꼬리)는 태어나는 순간 굴려서 정한다.
+// 몸에는 언제나 재료가 된 하늘 사진 한 장이 그대로 담기고, 가끔(20%) 그 위에 무늬가 생긴다.
 import { deltaE, fromHsl, hsl } from './color.js';
 
 export const TIERS = [
-  { id: 'solid', name: '단색', weight: 52 },
-  { id: 'gradient', name: '그라데이션', weight: 25 },
-  { id: 'pattern', name: '무늬 단색', weight: 14 },
-  { id: 'pattern-gradient', name: '무늬 그라데이션', weight: 6 },
-  { id: 'photo', name: '하늘 그대로', weight: 3 }, // 몸에 재료 사진 한 장이 그대로 담긴다
+  { id: 'photo', name: '하늘 그대로', weight: 80 },
+  { id: 'photo-pattern', name: '하늘 + 무늬', weight: 20 },
 ];
-export const tierById = (id) => TIERS.find((t) => t.id === id) ?? TIERS[0];
-export const stars = (id) => '★'.repeat(TIERS.indexOf(tierById(id)) + 1).padEnd(TIERS.length, '☆');
+// 이전 버전에서 태어난 아이들의 생김새 이름 (지금은 새로 나오지 않음)
+const LEGACY = {
+  solid: '단색', gradient: '그라데이션', pattern: '무늬 단색', 'pattern-gradient': '무늬 그라데이션',
+};
+export const tierById = (id) => TIERS.find((t) => t.id === id) ?? { id, name: LEGACY[id] ?? '단색', weight: 0 };
+export const stars = (id) => '★'.repeat(Math.max(1, TIERS.findIndex((t) => t.id === id) + 1)).padEnd(TIERS.length, '☆');
 
 const POSES = [1, 2]; // 1: 긴 S자 꼬리, 2: 말린 꼬리
 const PATTERNS = [1, 2]; // 포즈마다 무늬 두 가지 (PSD 의 n-1, n-2)
@@ -44,16 +45,15 @@ function patternColor(body, skies, rand) {
 // skies: 재료가 된 세 병의 색, blended: 세 색을 섞은 색
 export function rollLook(skies, blended, { rand = Math.random, tier } = {}) {
   const t = tier ? tierById(tier) : rollTier(rand);
-  const body = soften(blended);
-  const gradient = t.id.endsWith('gradient');
-  const patterned = t.id.startsWith('pattern');
+  const photoFrom = Math.floor(rand() * skies.length); // 세 장 중 어느 하늘이 몸이 될지
+  const body = soften(skies[photoFrom]);
   return {
     tier: t.id,
     pose: pick(POSES, rand),
-    fill: gradient ? skies.map(soften) : [body],
-    pattern: patterned ? { n: pick(PATTERNS, rand), ...patternColor(body, skies, rand) } : null,
-    photo: null, // 'photo' 등급이면 store.preview 가 재료 사진으로 채운다 (data URL)
-    photoFrom: t.id === 'photo' ? Math.floor(rand() * skies.length) : null,
+    fill: [soften(blended)], // 사진을 못 읽을 때 대신 칠할 색
+    pattern: t.id === 'photo-pattern' ? { n: pick(PATTERNS, rand), ...patternColor(body, skies, rand) } : null,
+    photo: null, // store.preview 가 재료 사진 조각(data URL)으로 채운다
+    photoFrom,
   };
 }
 

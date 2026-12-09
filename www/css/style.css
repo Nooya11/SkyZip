@@ -767,11 +767,11 @@ svg { display: block; }
 /* ── 생김새 등급 ── */
 .rarity { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--ink-2); justify-content: center; }
 .rarity span { font-size: 11px; letter-spacing: 1px; color: var(--rose); }
-.rarity--pattern-gradient span, .rarity--photo span { color: #C9963E; }
-.rarity--photo { color: var(--ink); font-weight: 500; }
-/* 귀한 아이가 태어나면 반짝이도 금빛으로 */
-.tier--pattern-gradient .birth__sparkles i, .tier--photo .birth__sparkles i { background: #F3D48B; box-shadow: 0 0 8px #F3D48B; }
-.tier--photo .birth__badge::after { content: ' · 하늘이 그대로 담겼어요'; }
+.rarity--photo-pattern span { color: #C9963E; }
+.rarity--photo-pattern { color: var(--ink); font-weight: 500; }
+/* 무늬가 있는 아이가 태어나면 반짝이도 금빛으로 */
+.tier--photo-pattern .birth__sparkles i { background: #F3D48B; box-shadow: 0 0 8px #F3D48B; }
+.tier--photo-pattern .birth__badge::after { content: ' · 무늬가 생겼어요'; }
 
 .dex-sheet__kids { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-height: 150px; overflow-y: auto; }
 .tier-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; }
