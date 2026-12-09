@@ -2,7 +2,8 @@
 import { db, flags } from './db.js';
 
 // ── 코인 ──
-export const REWARD = { hatch: 10, newSpecies: 50, newHidden: 100, sellBottle: 5 };
+export const REWARD = { hatch: 10, newSpecies: 50, newHidden: 100, sellBottle: 5, diary: 5 };
+export const DIARY_MIN = 10; // 오늘 일기에 이만큼 쓰면 하루 한 번 코인
 export const coins = () => Number(flags.get('coins') ?? 0);
 export function addCoins(n) {
   const v = Math.max(0, coins() + n);

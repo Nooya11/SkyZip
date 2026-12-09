@@ -2,7 +2,7 @@
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
 import { judge, slotOf, speciesById } from './species.js';
-import { PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
+import { DIARY_MIN, PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
 import { rollLook } from './look.js';
 import { dateKey } from './ui.js';
 
@@ -54,7 +54,17 @@ export async function updateMemo(photoId, memo) {
 }
 
 export async function day(date) { return (await db.get('days', date)) ?? { date, weather: null, mood: '', note: '' }; }
-export const saveDay = (d) => db.put('days', d);
+// 저장하면서, 오늘 일기를 처음으로 충분히 썼다면 코인을 준다 (지난 날짜는 소급 X). 준 코인 수를 돌려준다.
+export async function saveDay(d) {
+  let reward = 0;
+  if (d.date === dateKey() && !d.coinPaid && (d.note ?? '').trim().length >= DIARY_MIN) {
+    d.coinPaid = true;
+    reward = REWARD.diary;
+    addCoins(reward);
+  }
+  await db.put('days', d);
+  return reward;
+}
 
 // 병 3개 → 종 판정 + 색 블렌딩 + 생김새 굴리기.
 // 탄생 연출에서 본 모습 그대로 저장되도록 hatch 에는 이 결과를 그대로 넘긴다.
