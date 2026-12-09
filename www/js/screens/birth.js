@@ -35,7 +35,7 @@ export async function render(root) {
     <form class="birth__form" hidden>
       <p class="birth__badge">${sp.kind === 'hidden' ? '히든 하늘냥이 발견!' : isNew ? `NEW · 도감 No.${dexNo(species)}` : `도감 No.${dexNo(species)}`}</p>
       <h2 class="birth__species">${josa(sp.name, '이', '가')} 태어났어요</h2>
-      <p class="rarity rarity--${look.tier}"><span>${stars(look.tier)}</span>${tier.name}</p>
+      <p class="rarity rarity--${look.tier}">${stars(look.tier) ? `<span>${stars(look.tier)}</span>` : ''}${tier.name}</p>
       <input class="birth__name" maxlength="10" placeholder="${sp.name}" aria-label="이름">
       <button class="btn btn--primary btn--wide">이 이름으로 할래요</button>
     </form>`;

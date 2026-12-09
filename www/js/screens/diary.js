@@ -42,7 +42,7 @@ export async function render(root, [dateParam]) {
           </button>`).join('')}
         </div>` : `<p class="page__empty">이 날은 아직 채집한 하늘이 없어요.<br>고개를 들어 하늘을 한 번 봐 주세요.</p>`}
 
-        <textarea class="page__note hand" placeholder="오늘의 하늘을 적어두는 곳">${esc(d.note)}</textarea>
+        <textarea class="page__note write" placeholder="오늘의 하늘을 적어두는 곳">${esc(d.note)}</textarea>
       </article>
     </div>`;
 

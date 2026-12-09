@@ -52,12 +52,12 @@ export async function render(root) {
   const line = $('.oneline', root);
   const showLine = () => {
     line.innerHTML = memo
-      ? `<button class="oneline__text hand" data-act="write">“${esc(memo)}”</button>`
+      ? `<button class="oneline__text write" data-act="write">“${esc(memo)}”</button>`
       : `<button class="oneline__add" data-act="write">${ICON.pen}<span>한 줄 남기기</span></button>`;
   };
   const edit = () => {
     line.innerHTML = `<form class="oneline__form">
-      <input class="hand" maxlength="40" placeholder="이 하늘에게 한 마디" value="${esc(memo)}">
+      <input class="write" maxlength="40" placeholder="이 하늘에게 한 마디" value="${esc(memo)}">
       <button class="btn btn--small">완료</button>
     </form>`;
     const input = $('input', line);

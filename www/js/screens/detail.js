@@ -27,7 +27,7 @@ export async function render(root, [id]) {
       <dl class="card__facts">
         <div><dt>탄생일</dt><dd>${longDate(dateKey(new Date(bol.born)))}</dd></div>
         <div><dt>재료</dt><dd>${recipe(sp)}</dd></div>
-        <div><dt>생김새</dt><dd class="rarity rarity--${look.tier}"><span>${stars(look.tier)}</span>${tierById(look.tier).name}</dd></div>
+        <div><dt>생김새</dt><dd class="rarity rarity--${look.tier}">${stars(look.tier) ? `<span>${stars(look.tier)}</span>` : ''}${tierById(look.tier).name}</dd></div>
         <div><dt>빛깔</dt><dd><span class="mini-drop" style="--c:${bol.color}"></span>${bol.color.toUpperCase()}</dd></div>
       </dl>
       <p class="card__desc">${sp.desc}</p>

@@ -14,7 +14,8 @@ export const state = {
   newBottleId: null,
 };
 
-export const debug = new URLSearchParams(location.search).has('debug');
+// ?debug 로 열거나, 앱에서 홈 제목을 7번 연속 탭하면 켜진다
+export const debug = new URLSearchParams(location.search).has('debug') || flags.get('debug') === '1';
 export const currentSlot = (d = new Date()) => (debug && flags.get('debugSlot')) || slotOf(d);
 
 const byTs = (a, b) => a.ts - b.ts;

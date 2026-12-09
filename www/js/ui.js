@@ -53,6 +53,7 @@ export function face(look = SAMPLE, { size = 'md', silhouette = false, cls = '',
       style="--fill:${fill};--pat:${look.pattern?.color ?? 'transparent'}" ${attrs}>
     <span class="face__body"></span>${look.pattern ? '<span class="face__pat"></span>' : ''}
     <img class="face__line" src="img/boltagu/${look.pose}-line.png" alt="" draggable="false">
+    ${look.tier === 'photo-pattern' && !silhouette ? '<i class="face__star" aria-label="희귀">★</i>' : ''}
   </div>`;
 }
 

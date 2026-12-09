@@ -12,7 +12,7 @@ export async function render(root) {
   const slot = currentSlot();
   root.innerHTML = `
     <header class="home-head">
-      <h1 class="hand home-title">오늘의 하늘</h1>
+      <h1 class="home-title">하늘냥이 ZIP</h1>
       <p class="home-date">${longDate(dateKey())} · <span class="slot-chip">${slotName(slot)}</span></p>
     </header>
 
@@ -46,6 +46,12 @@ export async function render(root) {
     <input type="file" accept="image/*" capture="environment" hidden class="cam__file">`;
 
   root.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go)));
+  // 숨은 테스트 모드: 제목을 7번 연속 탭
+  let taps = 0, tapT = 0;
+  $('.home-title', root).onclick = () => {
+    taps = Date.now() - tapT < 600 ? taps + 1 : 1; tapT = Date.now();
+    if (taps >= 7) { flags.set('debug', flags.get('debug') === '1' ? '0' : '1'); location.reload(); }
+  };
   await renderShelf(root);
   if ((await photos()).length === 0) $('.hint-bubble', root).hidden = false;
 

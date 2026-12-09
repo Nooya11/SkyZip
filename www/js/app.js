@@ -1,6 +1,6 @@
-// 해시 라우터. 안드로이드 뒤로가기는 WebView 히스토리를 따라가므로 해시 이동만으로 자연스럽게 동작한다.
+// 해시 라우터. 안드로이드 하드웨어 뒤로가기는 Capacitor App 플러그인으로 받아 이전 화면으로 보낸다.
 import { flags } from './db.js';
-import { go, track } from './nav.js';
+import { go, track, back } from './nav.js';
 import { debug } from './store.js';
 import * as onboarding from './screens/onboarding.js';
 import * as home from './screens/home.js';
@@ -41,3 +41,14 @@ async function route() {
 window.addEventListener('hashchange', route);
 route();
 if (debug) mountDebug();
+
+// 안드로이드 뒤로가기: 모달 닫기 → 이전 화면 → (홈에서만) 앱 종료
+const App = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.registerPlugin('App') : null;
+App?.addListener('backButton', () => {
+  const m = document.querySelector('.modal.is-in');
+  if (m) return m.querySelector('[data-i="0"]')?.click();
+  const name = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+  if (name === 'home' || name === 'onboarding') return App.exitApp();
+  if (name === 'birth') return; // 탄생 연출 중엔 막는다
+  back('home');
+});
