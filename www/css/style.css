@@ -768,7 +768,7 @@ svg { display: block; }
 
 /* ── 생김새 등급 ── */
 /* 희귀(무늬) 표시: 이름 앞 작은 반짝이 */
-.rare-mark { font-style: normal; color: #D9A441; font-size: 0.78em; margin-right: 0.25em; vertical-align: 0.06em; }
+.rare-mark { font-style: normal; color: #E0AE45; font-size: 0.82em; margin-right: 0.2em; vertical-align: 0.04em; }
 
 .rarity { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--ink-2); justify-content: center; }
 .rarity span { font-size: 11px; letter-spacing: 1px; color: var(--rose); }

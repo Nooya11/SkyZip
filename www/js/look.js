@@ -17,7 +17,7 @@ const LEGACY = { solid: '단색', pattern: '무늬 단색', 'pattern-gradient': 
 export const tierById = (id) => TIERS.find((t) => t.id === id) ?? { id, name: LEGACY[id] ?? '단색', weight: 0 };
 // 별은 하나만: 무늬가 생긴 희귀한 아이에게만
 export const isRare = (id) => /pattern/.test(id ?? '');
-export const stars = (id) => (isRare(id) ? '✦' : '');
+export const stars = (id) => (isRare(id) ? '★' : '');
 
 const POSES = [1, 2]; // 1: 긴 S자 꼬리, 2: 말린 꼬리
 const PATTERNS = [1, 2]; // 포즈마다 무늬 두 가지 (PSD 의 n-1, n-2)

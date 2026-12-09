@@ -58,7 +58,7 @@ export function face(look = SAMPLE, { size = 'md', silhouette = false, cls = '',
 }
 
 // 무늬가 생긴 희귀한 아이는 이름 앞에 작은 별
-export const rareMark = (look) => (isRare(look?.tier) ? '<i class="rare-mark" aria-label="무늬 있는 아이">✦</i>' : '');
+export const rareMark = (look) => (isRare(look?.tier) ? '<i class="rare-mark" aria-label="무늬 있는 아이">★</i>' : '');
 
 // ── 토스트 / 모달 ────────────────────────────────
 export function toast(msg) {
