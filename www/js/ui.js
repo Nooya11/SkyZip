@@ -1,6 +1,5 @@
 // 공용 컴포넌트 · 유틸
-import { mix, readableOn } from './color.js';
-import { speciesById } from './species.js';
+import { mix } from './color.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -42,14 +41,19 @@ export function bottle({ color = null, level = 0.82, size = 'md', cork = true, c
   </div>`;
 }
 
-// ── 볼따구 얼굴 ──────────────────────────────────
-// silhouette: 도감에서 아직 못 만난 종. 일러스트든 이모티콘이든 brightness(0) 한 줄로 실루엣이 된다.
-export function face(speciesId, { color = '#C9D3DC', size = 'md', silhouette = false, cls = '', attrs = '' } = {}) {
-  const sp = speciesById(speciesId);
-  const inner = sp.img
-    ? `<img class="face__img" src="${sp.img}" alt="">`
-    : `<span class="face__eyes">${esc(sp.face)}</span><span class="face__cheek face__cheek--l"></span><span class="face__cheek face__cheek--r"></span>`;
-  return `<div class="face face--${size} ${silhouette ? 'face--silhouette' : ''} ${cls}" style="--c:${color};--ink-on:${readableOn(color)}" ${attrs}>${inner}</div>`;
+// ── 볼따구 ───────────────────────────────────────
+// PSD 에서 뽑은 세 겹: 몸 마스크(하늘 색으로 칠함) → 무늬 마스크 → 선 그림.
+// silhouette: 도감에서 아직 못 만난 종. brightness(0) 한 줄로 세 겹이 한꺼번에 까매진다.
+const SAMPLE = { tier: 'solid', pose: 1, fill: ['#9DB7CC'], pattern: null, photo: null };
+export function face(look = SAMPLE, { size = 'md', silhouette = false, cls = '', attrs = '' } = {}) {
+  const fill = look.photo ? `url(${look.photo}) center / cover`
+    : look.fill.length > 1 ? `linear-gradient(180deg, ${look.fill.join(', ')})` : look.fill[0];
+  const pat = look.pattern ? ` face--m${look.pattern.n}` : '';
+  return `<div class="face face--${size} face--p${look.pose}${pat} ${silhouette ? 'face--silhouette' : ''} ${cls}"
+      style="--fill:${fill};--pat:${look.pattern?.color ?? 'transparent'}" ${attrs}>
+    <span class="face__body"></span>${look.pattern ? '<span class="face__pat"></span>' : ''}
+    <img class="face__line" src="img/boltagu/${look.pose}-line.png" alt="" draggable="false">
+  </div>`;
 }
 
 // ── 토스트 / 모달 ────────────────────────────────

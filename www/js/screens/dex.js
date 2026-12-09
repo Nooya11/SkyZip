@@ -3,12 +3,14 @@ import { back, go } from '../nav.js';
 import { SPECIES, dexNo, recipe } from '../species.js';
 import { boltagus } from '../store.js';
 import { ICON, esc, face, modal } from '../ui.js';
+import { TIERS, lookOf } from '../look.js';
 
 export async function render(root) {
   const bols = await boltagus();
   const met = new Map(); // species → 가장 최근에 태어난 아이
   for (const b of bols) met.set(b.species, b);
-  const count = (id) => bols.filter((b) => b.species === id).length;
+  const kids = (id) => bols.filter((b) => b.species === id);
+  const count = (id) => kids(id).length;
 
   root.innerHTML = `
     <header class="bar bar--paper">
@@ -20,11 +22,11 @@ export async function render(root) {
       ${SPECIES.map((sp) => {
         const b = met.get(sp.id);
         if (b) return `<button class="dex__cell" data-sp="${sp.id}">
-          <span class="dex__no">${dexNo(sp.id)}</span>${face(sp.id, { color: b.color, size: 'sm' })}<span class="dex__name">${sp.name}</span></button>`;
+          <span class="dex__no">${dexNo(sp.id)}</span>${face(lookOf(b), { size: 'sm' })}<span class="dex__name">${sp.name}</span></button>`;
         if (sp.kind === 'hidden') return `<button class="dex__cell is-hidden" data-sp="${sp.id}">
           <span class="dex__no">${dexNo(sp.id)}</span><span class="dex__secret">?</span><span class="dex__name">???</span></button>`;
         return `<button class="dex__cell is-unknown" data-sp="${sp.id}">
-          <span class="dex__no">${dexNo(sp.id)}</span>${face(sp.id, { size: 'sm', silhouette: true })}<b class="dex__q">?</b><span class="dex__name">???</span></button>`;
+          <span class="dex__no">${dexNo(sp.id)}</span>${face(undefined, { size: 'sm', silhouette: true })}<b class="dex__q">?</b><span class="dex__name">???</span></button>`;
       }).join('')}
     </div>`;
 
@@ -37,8 +39,11 @@ export async function render(root) {
     if (b) {
       modal({
         title: `No.${dexNo(sp.id)} ${sp.name}`,
-        body: `<div class="dex-sheet">${face(sp.id, { color: b.color, size: 'md' })}
-          <p class="muted">${recipe(sp)} · 만난 수 ${count(sp.id)}</p><p>${sp.desc}</p></div>`,
+        body: `<div class="dex-sheet">
+          <div class="dex-sheet__kids">${kids(sp.id).map((k) => face(lookOf(k), { size: 'sm' })).join('')}</div>
+          <p class="muted">${recipe(sp)} · 만난 수 ${count(sp.id)}</p>
+          <div class="tier-chips">${TIERS.map((t) => `<span class="${kids(sp.id).some((k) => lookOf(k).tier === t.id) ? 'on' : ''}">${t.name}</span>`).join('')}</div>
+          <p>${sp.desc}</p></div>`,
         actions: [{ label: '닫기', value: null }, { label: `${esc(b.name)} 보러 가기`, value: b.id, primary: true }],
       }).then((id) => id && go(`boltagu/${id}`));
     } else {

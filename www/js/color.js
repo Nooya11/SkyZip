@@ -84,3 +84,10 @@ export function family(h) {
   if (hue < 300) return 'purple';
   return 'pink';
 }
+
+export function fromHsl(h, s, l) {
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return hex([f(0), f(8), f(4)].map((v) => v * 255));
+}

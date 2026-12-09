@@ -3,6 +3,7 @@ import { back, go } from '../nav.js';
 import { slotName, speciesById } from '../species.js';
 import { boltagus, freeBottles, state } from '../store.js';
 import { $, $$, ICON, bottle, esc, face, shortDate, toast } from '../ui.js';
+import { lookOf } from '../look.js';
 
 const PET_LINES = ['헤헤', '쫀득', '더 해줘', '간지러워', '좋아…', '♪'];
 
@@ -31,7 +32,7 @@ export async function render(root, [page]) {
         <h3 class="section-title">태어난 볼따구 <small>${bols.length}</small></h3>
         ${bols.length ? `<div class="bol-grid">
           ${bols.slice().reverse().map((b) => `<button class="bol" data-bol="${b.id}">
-            ${face(b.species, { color: b.color, size: 'sm' })}
+            ${face(lookOf(b), { size: 'sm' })}
             <span>${esc(b.name)}</span>
           </button>`).join('')}
         </div>` : '<p class="empty">병 세 개로 첫 번째 볼따구를 만들어보세요.</p>'}
@@ -106,7 +107,7 @@ function playground(field, bols) {
   const timers = new Map(); // 볼따구별 다음 산책 타이머
   field.innerHTML = bols.map((b, i) => `<div class="critter" data-i="${i}" style="--x:${10 + ((i * 37) % 70)}%;--y:${(i * 23) % 40}%">
       <span class="critter__say"></span>
-      ${face(b.species, { color: b.color, size: 'md' })}
+      ${face(lookOf(b), { size: 'md' })}
       <span class="critter__name">${esc(b.name)}</span>
     </div>`).join('');
 

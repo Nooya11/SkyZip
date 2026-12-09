@@ -18,7 +18,7 @@ const SLIDES = [
     text: '사진은 얼마든지 찍을 수 있지만<br>병에 담기는 건 하루 세 번뿐이에요.<br>그래서 조금 더 오래 올려다보게 돼요.',
   },
   {
-    art: () => `<div class="ob-art ob-art--born">${face('day', { color: '#B9A7B8', size: 'xl' })}</div>`,
+    art: () => `<div class="ob-art ob-art--born">${face({ tier: 'pattern', pose: 2, fill: ['#B9C7D8'], pattern: { n: 1, color: '#F2D2B6' }, photo: null }, { size: 'xl' })}</div>`,
     title: '병 세 개가 모이면<br>볼따구가 태어나요',
     text: '어느 시간의 하늘을 모았는지에 따라<br>다른 아이가 찾아와요. 색은 그날의 하늘이 정하고요.',
   },

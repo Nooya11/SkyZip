@@ -2,6 +2,7 @@
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
 import { judge, slotOf } from './species.js';
+import { rollLook } from './look.js';
 import { dateKey } from './ui.js';
 
 export const DAILY_LIMIT = 3;
@@ -53,17 +54,34 @@ export async function updateMemo(photoId, memo) {
 export async function day(date) { return (await db.get('days', date)) ?? { date, weather: null, mood: '', note: '' }; }
 export const saveDay = (d) => db.put('days', d);
 
-// 병 3개 → 종 판정 + 색 블렌딩 (저장 전 미리보기용)
+// 병 3개 → 종 판정 + 색 블렌딩 + 생김새 굴리기.
+// 탄생 연출에서 본 모습 그대로 저장되도록 hatch 에는 이 결과를 그대로 넘긴다.
 export async function preview(bottleIds) {
   const list = await Promise.all(bottleIds.map((id) => db.get('bottles', id)));
-  return { bottles: list, species: judge(list), color: blend(list.map((b) => b.color)) };
+  const skies = list.map((b) => b.color);
+  const color = blend(skies);
+  const look = rollLook(skies, color, { tier: (debug && flags.get('debugTier')) || undefined });
+  if (look.photoFrom !== null) look.photo = await skyPatch(list[look.photoFrom].photoId);
+  if (!look.photo && look.tier === 'photo') look.tier = 'solid'; // 사진을 못 읽으면 단색으로
+  return { bottles: list, species: judge(list), color, look };
 }
 
-export async function hatch(bottleIds, name) {
-  const { bottles: list, species, color } = await preview(bottleIds);
+// 사진 가운데를 정사각형으로 잘라 작은 JPEG 로. 볼따구 몸에 담길 한 조각의 하늘.
+async function skyPatch(photoId) {
+  const p = await db.get('photos', photoId);
+  if (!p) return null;
+  const img = await createImageBitmap(p.blob);
+  const side = Math.min(img.width, img.height) * 0.8; // 우측 하단 시각 각인은 피한다
+  const c = document.createElement('canvas');
+  c.width = c.height = 240;
+  c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2 - side * 0.08, side, side, 0, 0, 240, 240);
+  return c.toDataURL('image/jpeg', 0.82);
+}
+
+export async function hatch({ bottles: list, species, color, look }, name) {
   const bol = {
-    id: uid(), species, name, born: Date.now(), color,
-    bottleIds, photoIds: list.map((b) => b.photoId),
+    id: uid(), species, name, born: Date.now(), color, look,
+    bottleIds: list.map((b) => b.id), photoIds: list.map((b) => b.photoId),
   };
   await db.put('boltagus', bol);
   for (const b of list) await db.put('bottles', { ...b, usedBy: bol.id });

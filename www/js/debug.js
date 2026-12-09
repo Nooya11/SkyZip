@@ -2,6 +2,7 @@
 import { db, flags, uid } from './db.js';
 import { hex } from './color.js';
 import { SLOTS } from './species.js';
+import { TIERS } from './look.js';
 import { dateKey } from './ui.js';
 
 // 시간대별 대략적인 하늘색 — 가짜 사진을 그릴 때 쓴다
@@ -17,12 +18,17 @@ export function mountDebug() {
     <b>debug</b>
     <label>시간대 <select>${['', ...SLOTS.map((s) => s.id)].map((id) =>
       `<option value="${id}">${id ? SLOTS.find((s) => s.id === id).name : '실제 시각'}</option>`).join('')}</select></label>
+    <label>생김새 <select class="debug__tier">${['', ...TIERS.map((t) => t.id)].map((id) =>
+      `<option value="${id}">${id ? TIERS.find((t) => t.id === id).name : '확률대로'}</option>`).join('')}</select></label>
     <button data-d="fake">가짜 병 +1 (선택 시간대)</button>
     <button data-d="reset">전체 초기화</button>`;
   document.body.append(el);
   const sel = el.querySelector('select');
   sel.value = flags.get('debugSlot') || '';
   sel.onchange = () => { flags.set('debugSlot', sel.value); location.reload(); };
+  const tierSel = el.querySelector('.debug__tier');
+  tierSel.value = flags.get('debugTier') || '';
+  tierSel.onchange = () => flags.set('debugTier', tierSel.value);
 
   el.onclick = async (e) => {
     const d = e.target.dataset.d;

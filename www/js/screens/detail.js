@@ -3,12 +3,14 @@ import { db, photoURL } from '../db.js';
 import { back, go } from '../nav.js';
 import { dexNo, recipe, slotName, speciesById } from '../species.js';
 import { rename } from '../store.js';
+import { lookOf, stars, tierById } from '../look.js';
 import { $, ICON, esc, face, hm, longDate, dateKey, shortDate } from '../ui.js';
 
 export async function render(root, [id]) {
   const bol = await db.get('boltagus', id);
   if (!bol) return go('storage', { replace: true });
   const sp = speciesById(bol.species);
+  const look = lookOf(bol);
   const skies = await Promise.all(bol.photoIds.map((pid) => db.get('photos', pid)));
   root.style.setProperty('--c', bol.color);
 
@@ -20,11 +22,12 @@ export async function render(root, [id]) {
     </header>
     <article class="card">
       <p class="card__no">No.${dexNo(sp.id)} · ${sp.name}${sp.kind === 'hidden' ? ' <em>HIDDEN</em>' : ''}</p>
-      <div class="card__hero">${face(sp.id, { color: bol.color, size: 'xl' })}</div>
+      <div class="card__hero">${face(look, { size: 'xl' })}</div>
       <button class="card__name" data-act="rename" title="이름 바꾸기">${esc(bol.name)}</button>
       <dl class="card__facts">
         <div><dt>탄생일</dt><dd>${longDate(dateKey(new Date(bol.born)))}</dd></div>
         <div><dt>재료</dt><dd>${recipe(sp)}</dd></div>
+        <div><dt>생김새</dt><dd class="rarity rarity--${look.tier}"><span>${stars(look.tier)}</span>${tierById(look.tier).name}</dd></div>
         <div><dt>빛깔</dt><dd><span class="mini-drop" style="--c:${bol.color}"></span>${bol.color.toUpperCase()}</dd></div>
       </dl>
       <p class="card__desc">${sp.desc}</p>
