@@ -22,18 +22,18 @@ export async function sellBottle(id) {
 
 // ── 꾸미기 템 ── (x, y: 놀이터 안 위치 %, y 는 위에서부터 / layer: sky 하늘 · floor 바닥)
 export const DECOR = [
-  { id: 'zabuton', name: '툇마루 방석', price: 30, x: 14, y: 84, w: 18, layer: 'floor', desc: '낮잠 자리 1순위' },
-  { id: 'yarn', name: '털실 공', price: 30, x: 70, y: 90, w: 10, layer: 'floor', desc: '굴리면 어딘가로 가버려요' },
-  { id: 'watermelon', name: '수박 한 조각', price: 40, x: 44, y: 92, w: 13, layer: 'floor', desc: '여름 하늘 맛' },
-  { id: 'katori', name: '모기향', price: 40, x: 88, y: 80, w: 10, layer: 'floor', desc: '시골 여름밤 냄새' },
-  { id: 'sunflower', name: '해바라기', price: 60, x: 6, y: 66, w: 13, layer: 'floor', desc: '하늘만 바라보는 꽃' },
-  { id: 'box', name: '종이 상자', price: 80, x: 78, y: 66, w: 19, layer: 'floor', desc: '들어가 보고 싶어지는 크기' },
-  { id: 'furin', name: '풍경', price: 80, x: 22, y: 8, w: 10, layer: 'sky', desc: '바람이 불면 딸랑' },
-  { id: 'lights', name: '별 전구 줄', price: 150, x: 50, y: 3, w: 100, layer: 'sky', desc: '밤이 오면 반짝' },
-  { id: 'postbox', name: '빨간 우체통', price: 150, x: 90, y: 50, w: 13, layer: 'floor', desc: '하늘에 보내는 편지' },
-  { id: 'busstop', name: '시골 버스 정류장', price: 250, x: 8, y: 44, w: 14, layer: 'floor', desc: '하루에 두 번 오는 버스' },
-  { id: 'toro', name: '돌 등롱', price: 300, x: 64, y: 46, w: 13, layer: 'floor', desc: '신사 가는 길' },
-  { id: 'vending', name: '자판기', price: 450, x: 36, y: 42, w: 17, layer: 'floor', desc: '논길 끝에 하나쯤 있는' },
+  { id: 'zabuton', name: '툇마루 방석', price: 40, x: 14, y: 84, w: 18, layer: 'floor', desc: '낮잠 자리 1순위' },
+  { id: 'yarn', name: '털실 공', price: 40, x: 70, y: 90, w: 10, layer: 'floor', desc: '굴리면 어딘가로 가버려요' },
+  { id: 'watermelon', name: '수박 한 조각', price: 50, x: 44, y: 92, w: 13, layer: 'floor', desc: '여름 하늘 맛' },
+  { id: 'katori', name: '모기향', price: 60, x: 88, y: 80, w: 10, layer: 'floor', desc: '시골 여름밤 냄새' },
+  { id: 'sunflower', name: '해바라기', price: 80, x: 6, y: 66, w: 13, layer: 'floor', desc: '하늘만 바라보는 꽃' },
+  { id: 'box', name: '종이 상자', price: 100, x: 78, y: 66, w: 19, layer: 'floor', desc: '들어가 보고 싶어지는 크기' },
+  { id: 'furin', name: '풍경', price: 120, x: 22, y: 8, w: 10, layer: 'sky', desc: '바람이 불면 딸랑' },
+  { id: 'lights', name: '별 전구 줄', price: 180, x: 50, y: 3, w: 100, layer: 'sky', desc: '밤이 오면 반짝' },
+  { id: 'postbox', name: '빨간 우체통', price: 200, x: 90, y: 50, w: 13, layer: 'floor', desc: '하늘에 보내는 편지' },
+  { id: 'busstop', name: '시골 버스 정류장', price: 300, x: 8, y: 44, w: 14, layer: 'floor', desc: '하루에 두 번 오는 버스' },
+  { id: 'toro', name: '돌 등롱', price: 380, x: 64, y: 46, w: 13, layer: 'floor', desc: '신사 가는 길' },
+  { id: 'vending', name: '자판기', price: 550, x: 36, y: 42, w: 17, layer: 'floor', desc: '논길 끝에 하나쯤 있는' },
 ];
 export const decorById = (id) => DECOR.find((d) => d.id === id);
 
