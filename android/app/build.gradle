@@ -16,7 +16,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // 테스트 빌드용 고정 서명 키. GitHub 빌드 서버는 매번 새 디버그 키를 만들어서,
+    // 이게 없으면 새 APK 를 기존 앱 위에 덮어 설치할 수 없다("앱이 설치되지 않았습니다").
+    // 플레이스토어 업로드용 키와는 별개 — 그 키는 절대 저장소에 넣지 말 것.
+    signingConfigs {
+        debug {
+            storeFile file('test-signing.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
