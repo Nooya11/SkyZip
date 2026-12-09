@@ -4,7 +4,7 @@ import { back, go } from '../nav.js';
 import { dexNo, recipe, slotName, speciesById } from '../species.js';
 import { rename } from '../store.js';
 import { lookOf, stars, tierById } from '../look.js';
-import { $, ICON, esc, face, hm, longDate, dateKey, shortDate } from '../ui.js';
+import { $, ICON, esc, face, hm, longDate, dateKey, rareMark, shortDate } from '../ui.js';
 
 export async function render(root, [id]) {
   const bol = await db.get('boltagus', id);
@@ -23,7 +23,7 @@ export async function render(root, [id]) {
     <article class="card">
       <p class="card__no">No.${dexNo(sp.id)} · ${sp.name}${sp.kind === 'hidden' ? ' <em>HIDDEN</em>' : ''}</p>
       <div class="card__hero">${face(look, { size: 'xl' })}</div>
-      <button class="card__name" data-act="rename" title="이름 바꾸기">${esc(bol.name)}</button>
+      <button class="card__name" data-act="rename" title="이름 바꾸기">${rareMark(look)}${esc(bol.name)}</button>
       <dl class="card__facts">
         <div><dt>탄생일</dt><dd>${longDate(dateKey(new Date(bol.born)))}</dd></div>
         <div><dt>재료</dt><dd>${recipe(sp)}</dd></div>
@@ -47,7 +47,7 @@ export async function render(root, [id]) {
     if (t.dataset.act === 'back') back('storage');
     if (t.dataset.act === 'rename') {
       const name = prompt('새 이름', bol.name)?.trim();
-      if (name) { bol.name = name.slice(0, 10); await rename(bol.id, bol.name); t.textContent = bol.name; }
+      if (name) { bol.name = name.slice(0, 10); await rename(bol.id, bol.name); t.innerHTML = rareMark(look) + esc(bol.name); }
     }
   });
   $('.card__hero .face', root).addEventListener('click', (e) => {

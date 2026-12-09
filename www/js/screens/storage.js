@@ -2,7 +2,7 @@
 import { back, go } from '../nav.js';
 import { slotName, speciesById } from '../species.js';
 import { boltagus, freeBottles, state } from '../store.js';
-import { $, $$, ICON, bottle, esc, face, shortDate, toast } from '../ui.js';
+import { $, $$, ICON, bottle, esc, face, rareMark, shortDate, toast } from '../ui.js';
 import { lookOf } from '../look.js';
 
 const PET_LINES = ['헤헤', '쫀득', '더 해줘', '간지러워', '좋아…', '♪'];
@@ -33,7 +33,7 @@ export async function render(root, [page]) {
         ${bols.length ? `<div class="bol-grid">
           ${bols.slice().reverse().map((b) => `<button class="bol" data-bol="${b.id}">
             ${face(lookOf(b), { size: 'sm' })}
-            <span>${esc(b.name)}</span>
+            <span>${rareMark(lookOf(b))}${esc(b.name)}</span>
           </button>`).join('')}
         </div>` : '<p class="empty">병 세 개로 첫 번째 하늘냥이를 만들어보세요.</p>'}
 
@@ -108,7 +108,7 @@ function playground(field, bols) {
   field.innerHTML = bols.map((b, i) => `<div class="critter" data-i="${i}" style="--x:${10 + ((i * 37) % 70)}%;--y:${(i * 23) % 40}%">
       <span class="critter__say"></span>
       ${face(lookOf(b), { size: 'md' })}
-      <span class="critter__name">${esc(b.name)}</span>
+      <span class="critter__name">${rareMark(lookOf(b))}${esc(b.name)}</span>
     </div>`).join('');
 
   $$('.critter', field).forEach((el, i) => {

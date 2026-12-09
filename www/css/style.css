@@ -196,12 +196,6 @@ svg { display: block; }
 .face--xl { --size: 200px; }
 .face--md { --size: 84px; }
 .face--sm { --size: 64px; }
-.face__star {
-  position: absolute; top: -2%; right: 2%; z-index: 2;
-  font-style: normal; font-size: calc(var(--size) * 0.2); line-height: 1;
-  color: #E7B54A; text-shadow: 0 0 calc(var(--size) * 0.04) #fff, 0 1px 0 #fff;
-  transform: rotate(14deg);
-}
 .face__body, .face__pat, .face__line {
   position: absolute; inset: 0; width: 100%; height: 100%;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
@@ -773,13 +767,16 @@ svg { display: block; }
 }
 
 /* ── 생김새 등급 ── */
+/* 희귀(무늬) 표시: 이름 앞 작은 반짝이 */
+.rare-mark { font-style: normal; color: #D9A441; font-size: 0.78em; margin-right: 0.25em; vertical-align: 0.06em; }
+
 .rarity { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--ink-2); justify-content: center; }
 .rarity span { font-size: 11px; letter-spacing: 1px; color: var(--rose); }
-.rarity--photo-pattern span { color: #C9963E; }
-.rarity--photo-pattern { color: var(--ink); font-weight: 500; }
+.rarity--photo-pattern span, .rarity--gradient-pattern span { color: #C9963E; }
+.rarity--photo-pattern, .rarity--gradient-pattern { color: var(--ink); font-weight: 500; }
 /* 무늬가 있는 아이가 태어나면 반짝이도 금빛으로 */
-.tier--photo-pattern .birth__sparkles i { background: #F3D48B; box-shadow: 0 0 8px #F3D48B; }
-.tier--photo-pattern .birth__badge::after { content: ' · 무늬가 생겼어요'; }
+.tier--photo-pattern .birth__sparkles i, .tier--gradient-pattern .birth__sparkles i { background: #F3D48B; box-shadow: 0 0 8px #F3D48B; }
+.tier--photo-pattern .birth__badge::after, .tier--gradient-pattern .birth__badge::after { content: ' · 무늬가 생겼어요'; }
 
 .dex-sheet__kids { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-height: 150px; overflow-y: auto; }
 .tier-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; }

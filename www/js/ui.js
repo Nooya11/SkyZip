@@ -1,5 +1,6 @@
 // 공용 컴포넌트 · 유틸
 import { mix } from './color.js';
+import { isRare } from './look.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -53,9 +54,11 @@ export function face(look = SAMPLE, { size = 'md', silhouette = false, cls = '',
       style="--fill:${fill};--pat:${look.pattern?.color ?? 'transparent'}" ${attrs}>
     <span class="face__body"></span>${look.pattern ? '<span class="face__pat"></span>' : ''}
     <img class="face__line" src="img/boltagu/${look.pose}-line.png" alt="" draggable="false">
-    ${look.tier === 'photo-pattern' && !silhouette ? '<i class="face__star" aria-label="희귀">★</i>' : ''}
   </div>`;
 }
+
+// 무늬가 생긴 희귀한 아이는 이름 앞에 작은 별
+export const rareMark = (look) => (isRare(look?.tier) ? '<i class="rare-mark" aria-label="무늬 있는 아이">✦</i>' : '');
 
 // ── 토스트 / 모달 ────────────────────────────────
 export function toast(msg) {

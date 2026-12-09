@@ -1,19 +1,23 @@
 // 하늘냥이 생김새: 종은 규칙이 정하고, 생김새(사진 · 무늬 · 꼬리)는 태어나는 순간 굴려서 정한다.
-// 몸에는 언제나 재료가 된 하늘 사진 한 장이 그대로 담기고, 가끔(20%) 그 위에 무늬가 생긴다.
+// 몸은 둘 중 하나: 재료 하늘 사진 한 장 그대로(50%) 또는 세 하늘 색 그라데이션(50%).
+// 그 위에 따로 20% 확률로 무늬가 생긴다 → 네 가지 생김새.
 import { deltaE, fromHsl, hsl } from './color.js';
 
-export const TIERS = [
-  { id: 'photo', name: '하늘 그대로', weight: 80 },
-  { id: 'photo-pattern', name: '하늘 + 무늬', weight: 20 },
+export const BASES = [
+  { id: 'photo', name: '하늘 그대로', weight: 50 },
+  { id: 'gradient', name: '하늘 그라데이션', weight: 50 },
 ];
+export const PATTERN_CHANCE = 0.2;
+export const TIERS = BASES.flatMap((b) => [
+  { id: b.id, name: b.name, weight: b.weight * (1 - PATTERN_CHANCE) },
+  { id: `${b.id}-pattern`, name: `${b.name} + 무늬`, weight: b.weight * PATTERN_CHANCE },
+]);
 // 이전 버전에서 태어난 아이들의 생김새 이름 (지금은 새로 나오지 않음)
-const LEGACY = {
-  solid: '단색', gradient: '그라데이션', pattern: '무늬 단색', 'pattern-gradient': '무늬 그라데이션',
-};
+const LEGACY = { solid: '단색', pattern: '무늬 단색', 'pattern-gradient': '무늬 그라데이션' };
 export const tierById = (id) => TIERS.find((t) => t.id === id) ?? { id, name: LEGACY[id] ?? '단색', weight: 0 };
-// 별은 하나만: 희귀한 '하늘 + 무늬'에게만 붙는 작은 훈장
-export const isRare = (id) => id === 'photo-pattern';
-export const stars = (id) => (isRare(id) ? '★' : '');
+// 별은 하나만: 무늬가 생긴 희귀한 아이에게만
+export const isRare = (id) => /pattern/.test(id ?? '');
+export const stars = (id) => (isRare(id) ? '✦' : '');
 
 const POSES = [1, 2]; // 1: 긴 S자 꼬리, 2: 말린 꼬리
 const PATTERNS = [1, 2]; // 포즈마다 무늬 두 가지 (PSD 의 n-1, n-2)
@@ -47,14 +51,17 @@ function patternColor(body, skies, rand) {
 // skies: 재료가 된 세 병의 색, blended: 세 색을 섞은 색
 export function rollLook(skies, blended, { rand = Math.random, tier } = {}) {
   const t = tier ? tierById(tier) : rollTier(rand);
-  const photoFrom = Math.floor(rand() * skies.length); // 세 장 중 어느 하늘이 몸이 될지
-  const body = soften(skies[photoFrom]);
+  const isPhoto = t.id.startsWith('photo');
+  const photoFrom = isPhoto ? Math.floor(rand() * skies.length) : null; // 세 장 중 어느 하늘이 몸이 될지
+  const body = soften(isPhoto ? skies[photoFrom] : blended);
+  // 그라데이션은 진짜 하늘처럼 위가 짙고 아래(지평선 쪽)가 옅게
+  const sky3 = [...skies].sort((a, b) => hsl(a)[2] - hsl(b)[2]).map(soften);
   return {
     tier: t.id,
     pose: pick(POSES, rand),
-    fill: [soften(blended)], // 사진을 못 읽을 때 대신 칠할 색
-    pattern: t.id === 'photo-pattern' ? { n: pick(PATTERNS, rand), ...patternColor(body, skies, rand) } : null,
-    photo: null, // store.preview 가 재료 사진 조각(data URL)으로 채운다
+    fill: isPhoto ? [soften(blended)] : sky3, // 사진: 못 읽을 때 대신 칠할 색
+    pattern: isRare(t.id) ? { n: pick(PATTERNS, rand), ...patternColor(body, skies, rand) } : null,
+    photo: null, // 사진 몸이면 store.preview 가 재료 사진 조각(data URL)으로 채운다
     photoFrom,
   };
 }
