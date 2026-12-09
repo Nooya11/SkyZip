@@ -3,7 +3,7 @@ import { mix } from '../color.js';
 import { back, go } from '../nav.js';
 import { dexNo, speciesById } from '../species.js';
 import { boltagus, hatch, preview, state } from '../store.js';
-import { $, ICON, bottle, face, josa, wait } from '../ui.js';
+import { $, ICON, bottle, face, josa, toast, wait } from '../ui.js';
 import { stars, tierById } from '../look.js';
 
 export async function render(root) {
@@ -50,6 +50,7 @@ export async function render(root) {
     const bol = await hatch(result, name);
     state.selected = [];
     go(`boltagu/${bol.id}`, { replace: true });
+    setTimeout(() => toast(isNew ? `새 친구 발견! 코인 +${bol.reward}` : `코인 +${bol.reward}`), 500);
   };
 
   // 연출은 화면이 뜬 뒤 흘러가도록 기다리지 않고 돌린다

@@ -22,6 +22,7 @@ export function mountDebug() {
       `<option value="${id}">${id ? TIERS.find((t) => t.id === id).name : '확률대로'}</option>`).join('')}</select></label>
     <button data-d="fake">가짜 병 +1 (선택 시간대)</button>
     <button data-d="twins">같은 종 3마리 태어나기</button>
+    <button data-d="coins">코인 +500</button>
     <button data-d="off">테스트 모드 끄기</button>
     <button data-d="reset">전체 초기화</button>`;
   document.body.append(el);
@@ -71,6 +72,7 @@ export function mountDebug() {
       location.hash = '#/storage';
       location.reload();
     }
+    if (d === 'coins') { const { addCoins } = await import('./shop.js'); addCoins(500); }
     if (d === 'off') { flags.set('debug', '0'); location.replace(location.pathname + '#/home'); location.reload(); }
     if (d === 'reset' && confirm('모든 데이터를 지울까요?')) {
       await db.clear();

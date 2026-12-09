@@ -1,7 +1,8 @@
 // 앱 데이터 로직: 채집 · 병 · 하늘냥이 탄생
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
-import { judge, slotOf } from './species.js';
+import { judge, slotOf, speciesById } from './species.js';
+import { PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
 import { rollLook } from './look.js';
 import { dateKey } from './ui.js';
 
@@ -83,8 +84,14 @@ export async function hatch({ bottles: list, species, color, look }, name) {
     id: uid(), species, name, born: Date.now(), color, look,
     bottleIds: list.map((b) => b.id), photoIds: list.map((b) => b.photoId),
   };
+  const isNew = !(await boltagus()).some((b) => b.species === species);
   await db.put('boltagus', bol);
   for (const b of list) await db.put('bottles', { ...b, usedBy: bol.id });
+  // 코인: 탄생 + 새 종 발견 보너스
+  bol.reward = REWARD.hatch + (isNew ? (speciesById(species).kind === 'hidden' ? REWARD.newHidden : REWARD.newSpecies) : 0);
+  addCoins(bol.reward);
+  // 놀이터 자리가 남아 있으면 바로 데려간다
+  if (playIds().length < PLAY_MAX) setPlayIds([...playIds(), bol.id]);
   return bol;
 }
 

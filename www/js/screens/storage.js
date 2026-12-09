@@ -2,20 +2,22 @@
 import { back, go } from '../nav.js';
 import { slotName, speciesById } from '../species.js';
 import { boltagus, freeBottles, state } from '../store.js';
-import { $, $$, ICON, bottle, esc, face, rareMark, shortDate, toast } from '../ui.js';
+import { $, $$, COIN, ICON, bottle, esc, face, josa, modal, rareMark, shortDate, toast } from '../ui.js';
 import { lookOf } from '../look.js';
+import { DECOR, PLAY_MAX, REWARD, buy, coins, decorById, owned, placed, playIds, sellBottle, setPlayIds, togglePlaced } from '../shop.js';
+import { ART } from '../decor-art.js';
 
 const PET_LINES = ['헤헤', '쫀득', '더 해줘', '간지러워', '좋아…', '♪'];
 
 export async function render(root, [page]) {
-  const [free, bols] = await Promise.all([freeBottles(), boltagus()]);
+  let [free, bols] = await Promise.all([freeBottles(), boltagus()]);
   state.selected = state.selected.filter((id) => free.some((b) => b.id === id));
 
   root.innerHTML = `
     <header class="bar bar--paper">
       <button class="bar__btn" data-act="back">${ICON.back}</button>
       <nav class="tabs"><button data-page="0">보관함</button><button data-page="1">놀이터</button></nav>
-      <span class="bar__btn"></span>
+      <span class="bar__btn coin-chip">${COIN}<b>${coins()}</b></span>
     </header>
 
     <div class="pager">
@@ -37,17 +39,36 @@ export async function render(root, [page]) {
           </button>`).join('')}
         </div>` : '<p class="empty">병 세 개로 첫 번째 하늘냥이를 만들어보세요.</p>'}
 
+        <div class="backup-row">
+          <button data-act="backup">백업 파일 만들기</button><span>·</span><button data-act="restore">백업 불러오기</button>
+          <input type="file" accept=".json,application/json" hidden class="backup-file">
+        </div>
+
         <div class="actionbar">
           <div class="actionbar__picked"></div>
+          <button class="btn btn--sell" data-act="sell" hidden>팔기</button>
           <button class="btn btn--primary" data-act="make">하늘냥이 만들기</button>
         </div>
       </section>
 
       <section class="pager__page playground">
-        <div class="playground__sky"></div>
-        <div class="playground__field"></div>
-        ${bols.length ? '' : '<p class="empty playground__empty">여기는 하늘냥이들이 노는 곳이에요.<br>아직은 조용하네요.</p>'}
-        <button class="dex-btn" data-act="dex" aria-label="하늘냥이 도감">${ICON.book}<span>도감</span></button>
+        <div class="playground__scene">
+          <div class="playground__sky"></div>
+          <div class="playground__decor"></div>
+          <div class="playground__field"></div>
+          ${bols.length ? '' : '<p class="empty playground__empty">여기는 하늘냥이들이 노는 곳이에요.<br>아직은 조용하네요.</p>'}
+        </div>
+        <div class="play-dock">
+          <button class="dex-btn" data-act="dex" aria-label="하늘냥이 도감">${ICON.book}<span>도감</span></button>
+          <button class="dex-btn" data-act="friends" aria-label="놀이터 친구 고르기">${ICON.paw}<span>친구들</span></button>
+          <button class="dex-btn" data-act="decor" aria-label="꾸미기">${ICON.brush}<span>꾸미기</span></button>
+        </div>
+        <div class="sheet" hidden>
+          <div class="sheet__head"><b class="sheet__title"></b><span class="coin-chip">${COIN}<b>${coins()}</b></span>
+            <button class="icon-btn" data-act="close-sheet" aria-label="닫기">${ICON.close}</button></div>
+          <p class="sheet__hint"></p>
+          <div class="sheet__grid"></div>
+        </div>
       </section>
     </div>`;
 
@@ -76,6 +97,10 @@ export async function render(root, [page]) {
       + `<em>${picked.length}/3</em>`;
     const make = $('[data-act="make"]', root);
     make.disabled = picked.length !== 3;
+    const sell = $('[data-act="sell"]', root);
+    sell.hidden = picked.length === 0;
+    sell.innerHTML = `팔기 ${COIN}${REWARD.sellBottle * picked.length}`;
+    make.textContent = picked.length ? '만들기' : '하늘냥이 만들기';
     root.classList.toggle('has-picked', picked.length > 0);
   };
   refresh();
@@ -95,17 +120,160 @@ export async function render(root, [page]) {
     if (act === 'back') back();
     if (act === 'dex') go('dex');
     if (act === 'make' && state.selected.length === 3) go('birth');
+    if (act === 'sell') sellPicked();
+    if (act === 'backup') doBackup();
+    if (act === 'restore') $('.backup-file', root).click();
   });
 
+  // 안 쓰는 병 팔기: 병은 사라지고 사진은 다이어리에 남는다
+  async function sellPicked() {
+    const n = state.selected.length;
+    const ok = await modal({
+      title: `병 ${n}개를 팔까요?`,
+      body: `코인 ${REWARD.sellBottle * n}개를 받아요.<br><small>사진은 다이어리에 그대로 남아요.</small>`,
+      actions: [{ label: '그만두기', value: false }, { label: '팔기', value: true, primary: true }],
+    });
+    if (!ok) return;
+    for (const id of state.selected) {
+      await sellBottle(id);
+      root.querySelector(`.jar[data-id="${id}"]`)?.remove();
+    }
+    free = free.filter((b) => !state.selected.includes(b.id));
+    state.selected = [];
+    $('.shelfroom .section-title small', root).textContent = free.length;
+    toast(`코인 +${REWARD.sellBottle * n}`);
+    refresh();
+  }
+
+  // 백업 · 불러오기 (다른 폰으로 이어하기)
+  async function doBackup() {
+    const { exportBackup } = await import('../backup.js');
+    toast('백업 파일을 만드는 중…');
+    try { await exportBackup(); } catch (err) {
+      if (!/cancel/i.test(err?.message ?? '')) toast('백업을 만들지 못했어요');
+    }
+  }
+  $('.backup-file', root).onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const { readBackup, restoreBackup } = await import('../backup.js');
+    let data;
+    try { data = await readBackup(file); } catch { return toast('하늘냥이 ZIP 백업 파일이 아니에요'); }
+    const ok = await modal({
+      title: '이 백업으로 바꿀까요?',
+      body: `하늘냥이 ${data.boltagus.length}마리 · 사진 ${data.photos.length}장<br><small>지금 이 폰에 있는 기록은 지워져요.</small>`,
+      actions: [{ label: '그만두기', value: false }, { label: '불러오기', value: true, primary: true }],
+    });
+    if (!ok) return;
+    toast('불러오는 중…');
+    await restoreBackup(data);
+    location.hash = '#/home';
+    location.reload();
+  };
+
+  // 코인 숫자는 어디서 바뀌든 따라간다
+  const onCoins = (e) => $$('.coin-chip b', root).forEach((b) => (b.textContent = e.detail));
+  document.addEventListener('coins', onCoins);
+
   // ── 놀이터 ──
-  const stopPlay = playground($('.playground__field', root), bols.slice(-8));
-  return stopPlay;
+  let ids = playIds().filter((id) => bols.some((b) => b.id === id));
+  if (!ids.length && bols.length) { ids = bols.slice(-PLAY_MAX).map((b) => b.id); setPlayIds(ids); }
+  const field = $('.playground__field', root);
+  let stopPlay = playground(field, ids.map((id) => bols.find((b) => b.id === id)));
+  const replay = () => { stopPlay(); stopPlay = playground(field, playIds().map((id) => bols.find((b) => b.id === id)).filter(Boolean)); };
+
+  // ── 꾸미기 · 친구들 시트 ──
+  const pg = $('.playground', root);
+  const sheet = $('.sheet', root);
+  let mode = null; // 'decor' | 'friends'
+  let preview = null; // 아직 안 산 템 미리보기
+  const drawDecor = () => {
+    const on = placed();
+    const list = preview && !on.includes(preview) ? [...on, preview] : on;
+    $('.playground__decor', root).innerHTML = list.map((id) => {
+      const d = decorById(id);
+      return `<div class="decor decor--${d.layer} ${id === preview && !owned().includes(id) ? 'is-preview' : ''}"
+        style="--x:${d.x}%;--y:${d.y}%;--w:${d.w}%">${ART[id]}</div>`;
+    }).join('');
+  };
+  const drawSheet = () => {
+    const grid = $('.sheet__grid', sheet);
+    if (mode === 'decor') {
+      $('.sheet__title', sheet).textContent = '꾸미기';
+      $('.sheet__hint', sheet).textContent = '눌러서 놓고, 한 번 더 누르면 치워요. 안 가진 건 미리 놓아볼 수 있어요.';
+      const has = owned(), on = placed();
+      grid.innerHTML = DECOR.map((d) => {
+        const own = has.includes(d.id);
+        const state = own ? (on.includes(d.id) ? 'is-on' : '') : (preview === d.id ? 'is-preview' : 'is-locked');
+        return `<button class="item ${state}" data-item="${d.id}">
+          <span class="item__art">${ART[d.id]}</span>
+          <span class="item__name">${d.name}</span>
+          ${own ? `<span class="item__tag">${on.includes(d.id) ? '놓는 중' : '보관 중'}</span>`
+            : preview === d.id ? `<span class="item__buy" data-buy="${d.id}">${COIN}${d.price} 사기</span>`
+              : `<span class="item__price">${COIN}${d.price}</span>`}
+        </button>`;
+      }).join('');
+      const p = preview && decorById(preview);
+      if (p) $('.sheet__hint', sheet).textContent = `미리보기 · ${p.name} — ${p.desc}`;
+    } else {
+      $('.sheet__title', sheet).textContent = `놀이터 친구들 ${playIds().length}/${PLAY_MAX}`;
+      $('.sheet__hint', sheet).textContent = `놀이터에 나올 아이를 ${PLAY_MAX}마리까지 골라요.`;
+      const pick = playIds();
+      grid.innerHTML = bols.length ? bols.slice().reverse().map((b) => `<button class="item item--cat ${pick.includes(b.id) ? 'is-on' : ''}" data-cat="${b.id}">
+          <span class="item__art">${face(lookOf(b), { size: 'sm' })}</span>
+          <span class="item__name">${rareMark(lookOf(b))}${esc(b.name)}</span>
+          <i class="item__check">${pick.includes(b.id) ? pick.indexOf(b.id) + 1 : ''}</i>
+        </button>`).join('') : '<p class="empty">아직 태어난 하늘냥이가 없어요.</p>';
+    }
+  };
+  const openSheet = (m) => {
+    mode = m; preview = null;
+    sheet.hidden = false;
+    requestAnimationFrame(() => pg.classList.add('is-sheet'));
+    drawSheet(); drawDecor();
+  };
+  const closeSheet = () => {
+    pg.classList.remove('is-sheet');
+    preview = null; drawDecor();
+    setTimeout(() => { if (!pg.classList.contains('is-sheet')) sheet.hidden = true; }, 300);
+  };
+  pg.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'decor' || act === 'friends') return openSheet(act);
+    if (act === 'close-sheet') return closeSheet();
+    const buyId = e.target.closest('[data-buy]')?.dataset.buy;
+    if (buyId) {
+      const d = decorById(buyId);
+      if (coins() < d.price) return toast(`코인이 ${d.price - coins()}개 모자라요`);
+      buy(buyId); preview = null;
+      toast(`${josa(d.name, '을', '를')} 놀이터에 놓았어요`);
+      return (drawSheet(), drawDecor());
+    }
+    const item = e.target.closest('[data-item]')?.dataset.item;
+    if (item) {
+      if (owned().includes(item)) togglePlaced(item);
+      else preview = preview === item ? null : item; // 한 번 더 누르면 미리보기 끄기
+      return (drawSheet(), drawDecor());
+    }
+    const cat = e.target.closest('[data-cat]')?.dataset.cat;
+    if (cat) {
+      const pick = playIds();
+      if (pick.includes(cat)) setPlayIds(pick.filter((x) => x !== cat));
+      else if (pick.length >= PLAY_MAX) return toast(`놀이터에는 ${PLAY_MAX}마리까지 나올 수 있어요`);
+      else setPlayIds([...pick, cat]);
+      drawSheet(); replay();
+    }
+  });
+  drawDecor();
+
+  return () => { stopPlay(); document.removeEventListener('coins', onCoins); };
 }
 
 // 하늘냥이들이 어슬렁거리는 곳. 톡 치면 쓰다듬기, 옆으로 끌면 볼이 쭈욱 늘어난다.
 function playground(field, bols) {
   const timers = new Map(); // 하늘냥이별 다음 산책 타이머
-  field.innerHTML = bols.map((b, i) => `<div class="critter" data-i="${i}" style="--x:${10 + ((i * 37) % 70)}%;--y:${(i * 23) % 40}%">
+  field.innerHTML = bols.map((b, i) => `<div class="critter" data-i="${i}" style="--x:${8 + ((i * 41) % 80)}%;--y:${(i * 29) % 60}%">
       <span class="critter__say"></span>
       ${face(lookOf(b), { size: 'md' })}
       <span class="critter__name">${rareMark(lookOf(b))}${esc(b.name)}</span>
@@ -116,11 +284,11 @@ function playground(field, bols) {
     // 어슬렁
     const wander = () => {
       if (!el.classList.contains('is-held')) {
-        const x = 6 + Math.random() * 74;
+        const x = 4 + Math.random() * 84;
         const cur = parseFloat(el.style.getPropertyValue('--x'));
         el.classList.toggle('is-left', x < cur);
         el.style.setProperty('--x', x + '%');
-        el.style.setProperty('--y', Math.random() * 45 + '%');
+        el.style.setProperty('--y', Math.random() * 62 + '%');
       }
       timers.set(i, setTimeout(wander, 3500 + Math.random() * 4000));
     };

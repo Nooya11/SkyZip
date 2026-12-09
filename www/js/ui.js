@@ -117,7 +117,12 @@ export const ICON = {
   pen: svg('<path d="M7 25l2-6L21 7l4 4-12 12-6 2zM18 10l4 4"/>'),
   image: svg('<rect x="5" y="7" width="22" height="18" rx="2"/><circle cx="12" cy="13" r="2"/><path d="M27 21l-6-6-12 10"/>'),
   sparkle: svg('<path d="M16 5v6M16 21v6M5 16h6M21 16h6M9 9l3 3M20 20l3 3M23 9l-3 3M12 20l-3 3"/>'),
+  paw: svg('<ellipse cx="16" cy="20.5" rx="6" ry="5"/><circle cx="8.5" cy="13" r="2.4"/><circle cx="13" cy="8.5" r="2.4"/><circle cx="19" cy="8.5" r="2.4"/><circle cx="23.5" cy="13" r="2.4"/>'),
+  brush: svg('<path d="M20 5l7 7-9 9-7-7zM11 14l7 7M11 14c-4 0-6 3-6 6 0 2-1 4-2 5 5 0 9-1 10-4l1-2"/>'),
 };
+
+// 하늘 코인: 금빛 동전에 작은 구름
+export const COIN = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="#F3D48B" stroke="#C9963E" stroke-width="1.4"/><path d="M5.6 12.8h8.6a2.1 2.1 0 00-.4-4.2 3.1 3.1 0 00-5.9.7 1.8 1.8 0 00-2.3 3.5z" fill="#FFFBEF" stroke="#C9963E" stroke-width="1"/></svg>';
 
 // 날씨는 이미지로 고른다
 export const WEATHER = [
