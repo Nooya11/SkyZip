@@ -42,12 +42,12 @@ export async function render(root, [dateParam]) {
           </button>`).join('')}
         </div>` : `<p class="page__empty">이 날은 아직 채집한 하늘이 없어요.<br>고개를 들어 하늘을 한 번 봐 주세요.</p>`}
 
-        <textarea class="page__note write" placeholder="오늘의 하늘을 적어두는 곳${d.date === dateKey() && !d.coinPaid ? '\n(오늘 일기를 열 글자 넘게 쓰면 코인 +5)' : ''}">${esc(d.note)}</textarea>
+        <textarea class="page__note write" placeholder="오늘의 하늘을 적어두는 곳${d.date === dateKey() && !d.coinPaid ? '\n(오늘을 기록하면 코인 +5)' : ''}">${esc(d.note)}</textarea>
       </article>
     </div>`;
 
   let timer, dirty = false;
-  const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(() => saveDay(d).then((c) => c && toast(`오늘의 일기 완성! 코인 +${c}`)), 350); };
+  const save = () => { dirty = true; clearTimeout(timer); timer = setTimeout(() => saveDay(d).then((c) => c && toast(`오늘을 기록했어요! 코인 +${c}`)), 350); };
 
   $('[data-act="back"]', root).onclick = () => back();
   $$('[data-step]', root).forEach((b) => (b.onclick = () => go(`diary/${dates[idx + Number(b.dataset.step)]}`, { replace: true })));

@@ -2,7 +2,7 @@
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
 import { judge, slotOf, speciesById } from './species.js';
-import { DIARY_MIN, PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
+import { PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
 import { rollLook } from './look.js';
 import { dateKey } from './ui.js';
 
@@ -54,10 +54,10 @@ export async function updateMemo(photoId, memo) {
 }
 
 export async function day(date) { return (await db.get('days', date)) ?? { date, weather: null, mood: '', note: '' }; }
-// 저장하면서, 오늘 일기를 처음으로 충분히 썼다면 코인을 준다 (지난 날짜는 소급 X). 준 코인 수를 돌려준다.
+// 저장하면서, 오늘을 처음 기록했다면(날씨 · 기분 · 일기 중 무엇이든) 코인을 준다 (지난 날짜는 소급 X). 준 코인 수를 돌려준다.
 export async function saveDay(d) {
   let reward = 0;
-  if (d.date === dateKey() && !d.coinPaid && (d.note ?? '').trim().length >= DIARY_MIN) {
+  if (d.date === dateKey() && !d.coinPaid && (d.weather || (d.mood ?? '').trim() || (d.note ?? '').trim())) {
     d.coinPaid = true;
     reward = REWARD.diary;
     addCoins(reward);
