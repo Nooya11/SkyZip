@@ -54,10 +54,10 @@ export async function updateMemo(photoId, memo) {
 }
 
 export async function day(date) { return (await db.get('days', date)) ?? { date, weather: null, mood: '', note: '' }; }
-// 저장하면서, 오늘을 처음 기록했다면(날씨 · 기분 · 일기 중 무엇이든) 코인을 준다 (지난 날짜는 소급 X). 준 코인 수를 돌려준다.
+// 저장하면서, 오늘 처음 글을 적었다면(기분이나 일기에 한 단어라도) 코인을 준다. 날씨 아이콘만으로는 X (지난 날짜는 소급 X). 준 코인 수를 돌려준다.
 export async function saveDay(d) {
   let reward = 0;
-  if (d.date === dateKey() && !d.coinPaid && (d.weather || (d.mood ?? '').trim() || (d.note ?? '').trim())) {
+  if (d.date === dateKey() && !d.coinPaid && ((d.mood ?? '').trim() || (d.note ?? '').trim())) {
     d.coinPaid = true;
     reward = REWARD.diary;
     addCoins(reward);

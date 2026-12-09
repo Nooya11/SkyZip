@@ -42,7 +42,7 @@ export async function render(root, [dateParam]) {
           </button>`).join('')}
         </div>` : `<p class="page__empty">이 날은 아직 채집한 하늘이 없어요.<br>고개를 들어 하늘을 한 번 봐 주세요.</p>`}
 
-        <textarea class="page__note write" placeholder="오늘의 하늘을 적어두는 곳${d.date === dateKey() && !d.coinPaid ? '\n(오늘을 기록하면 코인 +5)' : ''}">${esc(d.note)}</textarea>
+        <textarea class="page__note write" placeholder="오늘의 하늘을 적어두는 곳${d.date === dateKey() && !d.coinPaid ? '\n(오늘을 한 단어라도 적으면 코인 +5)' : ''}">${esc(d.note)}</textarea>
       </article>
     </div>`;
 
