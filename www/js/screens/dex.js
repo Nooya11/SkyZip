@@ -1,6 +1,6 @@
-// 도감: 17종. 못 만난 종은 검은 실루엣 + 물음표, 히든은 실루엣조차 숨긴다.
+// 도감: 18종. 못 만난 종은 검은 실루엣 + 물음표, 히든은 실루엣조차 숨긴다.
 import { back, go } from '../nav.js';
-import { SPECIES, dexNo, recipe } from '../species.js';
+import { SPECIES, dexNo, posesOf, recipe } from '../species.js';
 import { boltagus } from '../store.js';
 import { ICON, esc, face, modal } from '../ui.js';
 import { TIERS, lookOf } from '../look.js';
@@ -26,7 +26,7 @@ export async function render(root) {
         if (sp.kind === 'hidden') return `<button class="dex__cell is-hidden" data-sp="${sp.id}">
           <span class="dex__no">${dexNo(sp.id)}</span><span class="dex__secret">?</span><span class="dex__name">???</span></button>`;
         return `<button class="dex__cell is-unknown" data-sp="${sp.id}">
-          <span class="dex__no">${dexNo(sp.id)}</span>${face(undefined, { size: 'sm', silhouette: true })}<b class="dex__q">?</b><span class="dex__name">???</span></button>`;
+          <span class="dex__no">${dexNo(sp.id)}</span>${face({ tier: 'solid', pose: posesOf(sp.id)[0], fill: ['#9DB7CC'], pattern: null, photo: null }, { size: 'sm', silhouette: true })}<b class="dex__q">?</b><span class="dex__name">???</span></button>`;
       }).join('')}
     </div>`;
 
@@ -49,7 +49,7 @@ export async function render(root) {
     } else {
       modal({
         title: `No.${dexNo(sp.id)} ???`,
-        body: sp.kind === 'hidden'
+        body: sp.secret ? `<p>${sp.secret}</p>` : sp.kind === 'hidden'
           ? '<p>아직 아무도 본 적 없는 하늘냥이예요.<br>시간이 아니라, 하늘의 <b>색</b>이 부른대요.</p>'
           : `<p>이 아이는 <b>${recipe(sp)}</b>의 하늘을 좋아한대요.</p>`,
         actions: [{ label: '닫기', value: null, primary: true }],

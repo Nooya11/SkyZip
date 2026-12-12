@@ -205,10 +205,25 @@ svg { display: block; }
 .face__pat { background: var(--pat); }
 .face--p1 .face__body { -webkit-mask-image: url(../img/boltagu/1-body.png); mask-image: url(../img/boltagu/1-body.png); }
 .face--p2 .face__body { -webkit-mask-image: url(../img/boltagu/2-body.png); mask-image: url(../img/boltagu/2-body.png); }
+.face--p3 .face__body { -webkit-mask-image: url(../img/boltagu/3-body.png); mask-image: url(../img/boltagu/3-body.png); }
+.face--p4 .face__body { -webkit-mask-image: url(../img/boltagu/4-body.png); mask-image: url(../img/boltagu/4-body.png); }
+.face--p5 .face__body { -webkit-mask-image: url(../img/boltagu/5-body.png); mask-image: url(../img/boltagu/5-body.png); }
+.face--p6 .face__body { -webkit-mask-image: url(../img/boltagu/6-body.png); mask-image: url(../img/boltagu/6-body.png); }
+.face--p7 .face__body { -webkit-mask-image: url(../img/boltagu/7-body.png); mask-image: url(../img/boltagu/7-body.png); }
 .face--p1.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/1-pattern-1.png); mask-image: url(../img/boltagu/1-pattern-1.png); }
 .face--p1.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/1-pattern-2.png); mask-image: url(../img/boltagu/1-pattern-2.png); }
 .face--p2.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/2-pattern-1.png); mask-image: url(../img/boltagu/2-pattern-1.png); }
 .face--p2.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/2-pattern-2.png); mask-image: url(../img/boltagu/2-pattern-2.png); }
+.face--p3.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/3-pattern-1.png); mask-image: url(../img/boltagu/3-pattern-1.png); }
+.face--p3.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/3-pattern-2.png); mask-image: url(../img/boltagu/3-pattern-2.png); }
+.face--p4.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/4-pattern-1.png); mask-image: url(../img/boltagu/4-pattern-1.png); }
+.face--p4.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/4-pattern-2.png); mask-image: url(../img/boltagu/4-pattern-2.png); }
+.face--p5.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/5-pattern-1.png); mask-image: url(../img/boltagu/5-pattern-1.png); }
+.face--p5.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/5-pattern-2.png); mask-image: url(../img/boltagu/5-pattern-2.png); }
+.face--p6.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/6-pattern-1.png); mask-image: url(../img/boltagu/6-pattern-1.png); }
+.face--p6.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/6-pattern-2.png); mask-image: url(../img/boltagu/6-pattern-2.png); }
+.face--p7.face--m1 .face__pat { -webkit-mask-image: url(../img/boltagu/7-pattern-1.png); mask-image: url(../img/boltagu/7-pattern-1.png); }
+.face--p7.face--m2 .face__pat { -webkit-mask-image: url(../img/boltagu/7-pattern-2.png); mask-image: url(../img/boltagu/7-pattern-2.png); }
 .face--silhouette { filter: brightness(0); opacity: 0.8; }
 .face.boing { transition: transform 0.7s var(--ease-boing); }
 .face.petted { animation: squish 0.55s ease; }
@@ -847,3 +862,23 @@ svg { display: block; }
 .tier-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; }
 .tier-chips span { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--line); color: var(--ink-2); opacity: 0.6; }
 .tier-chips span.on { border-style: solid; border-color: var(--rose); color: var(--rose); background: var(--rose-soft); opacity: 1; }
+
+/* 함께한 시간 · 애정 */
+.card__bond { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 4px; }
+.card__bond b { font-family: var(--f-stamp); color: var(--ink); font-size: 15px; }
+.bond { display: inline-flex; align-items: center; gap: 2px; }
+.bond i { font-style: normal; color: var(--line); font-size: 15px; }
+.bond i.on { color: #E58A8A; }
+.bond em { font-style: normal; margin-left: 6px; font-size: 12.5px; }
+.card__cert { margin-top: 18px; gap: 6px; }
+.card__cert svg { width: 20px; height: 20px; }
+
+/* 탄생 증명서 */
+.cert { position: fixed; inset: 0; z-index: 60; background: rgba(30, 28, 24, 0.62); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(var(--safe-t, 0px) + 16px) 16px calc(var(--safe-b) + 16px); opacity: 0; transition: opacity 0.3s; }
+.cert.is-in { opacity: 1; }
+.cert__paper { flex: 0 1 auto; min-height: 0; max-width: 100%; display: grid; place-items: center; }
+.cert__paper img { display: block; max-width: 100%; max-height: calc(100dvh - 120px); border-radius: 6px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6); transform: translateY(12px) scale(0.97); transition: transform 0.4s var(--ease-boing); }
+.cert.is-in .cert__paper img { transform: none; }
+.cert__paper .muted { color: #fff; }
+.cert__actions { display: flex; gap: 10px; }
+.cert__actions .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.4); }

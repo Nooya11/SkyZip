@@ -6,7 +6,7 @@ import { db, flags } from './db.js';
 
 const VERSION = 1;
 const STORES = ['bottles', 'boltagus', 'days']; // photos 는 Blob 이라 따로
-const SKIP_FLAGS = ['debug', 'debugSlot', 'debugTier'];
+const SKIP_FLAGS = ['debug', 'debugSlot', 'debugTier', 'debugSpecies'];
 
 const cap = window.Capacitor;
 const native = cap?.isNativePlatform?.();

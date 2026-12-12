@@ -1,7 +1,7 @@
 // 앱 데이터 로직: 채집 · 병 · 하늘냥이 탄생
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
-import { judge, slotOf, speciesById } from './species.js';
+import { firstSnowDay, judge, posesOf, slotOf, speciesById } from './species.js';
 import { PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
 import { rollLook } from './look.js';
 import { dateKey } from './ui.js';
@@ -72,9 +72,10 @@ export async function preview(bottleIds) {
   const list = await Promise.all(bottleIds.map((id) => db.get('bottles', id)));
   const skies = list.map((b) => b.color);
   const color = blend(skies);
-  const look = rollLook(skies, color, { tier: (debug && flags.get('debugTier')) || undefined });
+  const species = (debug && flags.get('debugSpecies')) || judge(list, { snowDay: firstSnowDay(await db.all('days')) });
+  const look = rollLook(skies, color, { tier: (debug && flags.get('debugTier')) || undefined, poses: posesOf(species) });
   if (look.photoFrom != null) look.photo = await skyPatch(list[look.photoFrom].photoId); // 못 읽으면 null → 섞은 색으로 칠해진다
-  return { bottles: list, species: judge(list), color, look };
+  return { bottles: list, species, color, look };
 }
 
 // 사진 가운데를 정사각형으로 잘라 작은 JPEG 로. 하늘냥이 몸에 담길 한 조각의 하늘.
@@ -103,6 +104,28 @@ export async function hatch({ bottles: list, species, color, look }, name) {
   // 놀이터 자리가 남아 있으면 바로 데려간다
   if (playIds().length < PLAY_MAX) setPlayIds([...playIds(), bol.id]);
   return bol;
+}
+
+// 쓰다듬기: 하루 20번까지만 애정으로 센다
+export const PET_DAILY = 20;
+export async function pet(id) {
+  const b = await db.get('boltagus', id);
+  if (!b) return;
+  const today = dateKey();
+  if (b.petDay !== today) { b.petDay = today; b.petToday = 0; }
+  if (b.petToday >= PET_DAILY) return;
+  b.petToday += 1;
+  b.pets = (b.pets ?? 0) + 1;
+  await db.put('boltagus', b);
+}
+
+// 함께한 시간: 태어난 날이 D+1. 애정은 함께한 날 + 쓰다듬은 횟수로 5단계
+export function together(bol, now = Date.now()) {
+  const day0 = new Date(bol.born); day0.setHours(0, 0, 0, 0);
+  const days = Math.floor((now - day0) / 864e5) + 1;
+  const score = days + Math.floor((bol.pets ?? 0) / 5);
+  const level = [0, 4, 12, 30, 60].filter((t) => score >= t).length; // 1–5
+  return { days, level, label: ['낯가리는 중', '조금 친해짐', '단짝', '가족', '영원한 짝꿍'][level - 1] };
 }
 
 export async function rename(id, name) {

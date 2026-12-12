@@ -1,7 +1,7 @@
 // 보관함 ⇄ 놀이터 (옆으로 넘기기)
 import { back, go } from '../nav.js';
 import { slotName, speciesById } from '../species.js';
-import { boltagus, freeBottles, state } from '../store.js';
+import { boltagus, freeBottles, pet, state } from '../store.js';
 import { $, $$, COIN, ICON, bottle, esc, face, josa, modal, rareMark, shortDate, toast } from '../ui.js';
 import { lookOf } from '../look.js';
 import { DECOR, PLAY_MAX, REWARD, buy, coins, decorById, owned, placed, playIds, sellBottle, setPlayIds, togglePlaced } from '../shop.js';
@@ -327,6 +327,7 @@ function playground(field, bols) {
       } else {
         body.classList.remove('petted'); void body.offsetWidth; body.classList.add('petted');
         heart(el);
+        pet(bols[i].id);
         say(el, PET_LINES[Math.floor(Math.random() * PET_LINES.length)]);
       }
     };

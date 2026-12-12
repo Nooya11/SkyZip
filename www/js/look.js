@@ -2,6 +2,7 @@
 // 몸은 둘 중 하나: 재료 하늘 사진 한 장 그대로(50%) 또는 세 하늘 색 그라데이션(50%).
 // 그 위에 따로 20% 확률로 무늬가 생긴다 → 네 가지 생김새.
 import { deltaE, fromHsl, hsl } from './color.js';
+import { BASIC_POSES, posesOf } from './species.js';
 
 export const BASES = [
   { id: 'photo', name: '하늘 그대로', weight: 50 },
@@ -19,8 +20,8 @@ export const tierById = (id) => TIERS.find((t) => t.id === id) ?? { id, name: LE
 export const isRare = (id) => /pattern/.test(id ?? '');
 export const stars = (id) => (isRare(id) ? '★' : '');
 
-const POSES = [1, 2]; // 1: 긴 S자 꼬리, 2: 말린 꼬리
-const PATTERNS = [1, 2]; // 포즈마다 무늬 두 가지 (PSD 의 n-1, n-2)
+// 디자인(pose)은 종이 정한다 → species.js. 기본 1: 긴 S자 꼬리, 2: 말린 꼬리
+const PATTERNS = [1, 2]; // 디자인마다 무늬 두 가지 (같은 꼬리 계열 PSD 의 n-1, n-2)
 const SKY_PATTERN_CHANCE = 0.6; // 무늬 색: 60% 하늘에서, 40% 랜덤
 
 const pick = (list, rand) => list[Math.floor(rand() * list.length)];
@@ -49,7 +50,7 @@ function patternColor(body, skies, rand) {
 }
 
 // skies: 재료가 된 세 병의 색, blended: 세 색을 섞은 색
-export function rollLook(skies, blended, { rand = Math.random, tier } = {}) {
+export function rollLook(skies, blended, { rand = Math.random, tier, poses = BASIC_POSES } = {}) {
   const t = tier ? tierById(tier) : rollTier(rand);
   const isPhoto = t.id.startsWith('photo');
   const photoFrom = isPhoto ? Math.floor(rand() * skies.length) : null; // 세 장 중 어느 하늘이 몸이 될지
@@ -58,7 +59,7 @@ export function rollLook(skies, blended, { rand = Math.random, tier } = {}) {
   const sky3 = [...skies].sort((a, b) => hsl(a)[2] - hsl(b)[2]).map(soften);
   return {
     tier: t.id,
-    pose: pick(POSES, rand),
+    pose: pick(poses, rand),
     fill: isPhoto ? [soften(blended)] : sky3, // 사진: 못 읽을 때 대신 칠할 색
     pattern: isRare(t.id) ? { n: pick(PATTERNS, rand), ...patternColor(body, skies, rand) } : null,
     photo: null, // 사진 몸이면 store.preview 가 재료 사진 조각(data URL)으로 채운다
@@ -67,4 +68,9 @@ export function rollLook(skies, blended, { rand = Math.random, tier } = {}) {
 }
 
 // 생김새가 생기기 전에 태어난 하늘냥이는 예전처럼 단색으로 본다
-export const lookOf = (bol) => bol.look ?? { tier: 'solid', pose: 1, fill: [soften(bol.color)], pattern: null, photo: null };
+// 종 디자인이 생기기 전에 태어난 아이는 지금 종 디자인으로 입혀 준다 (저장값은 그대로)
+export function lookOf(bol) {
+  const look = bol.look ?? { tier: 'solid', pose: 1, fill: [soften(bol.color)], pattern: null, photo: null };
+  const poses = posesOf(bol.species);
+  return poses.includes(look.pose) ? look : { ...look, pose: poses[(look.pose - 1) % poses.length] };
+}

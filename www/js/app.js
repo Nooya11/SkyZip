@@ -45,6 +45,8 @@ if (debug) mountDebug();
 // 안드로이드 뒤로가기: 모달 닫기 → 이전 화면 → (홈에서만) 앱 종료
 const App = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.registerPlugin('App') : null;
 App?.addListener('backButton', () => {
+  const cert = document.querySelector('.cert.is-in [data-c="close"]');
+  if (cert) return cert.click();
   const m = document.querySelector('.modal.is-in');
   if (m) return m.querySelector('[data-i="0"]')?.click();
   const name = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';

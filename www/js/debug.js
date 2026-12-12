@@ -1,7 +1,7 @@
 // ?debug 로 열거나 홈 제목 7번 탭으로 켜는 테스트 패널: 시간대 강제 · 가짜 하늘 병 만들기 · 초기화
 import { db, flags, uid } from './db.js';
 import { hex } from './color.js';
-import { SLOTS } from './species.js';
+import { SLOTS, SPECIES } from './species.js';
 import { TIERS } from './look.js';
 import { dateKey } from './ui.js';
 
@@ -20,6 +20,8 @@ export function mountDebug() {
       `<option value="${id}">${id ? SLOTS.find((s) => s.id === id).name : '실제 시각'}</option>`).join('')}</select></label>
     <label>생김새 <select class="debug__tier">${['', ...TIERS.map((t) => t.id)].map((id) =>
       `<option value="${id}">${id ? TIERS.find((t) => t.id === id).name : '확률대로'}</option>`).join('')}</select></label>
+    <label>종 <select class="debug__sp">${['', ...SPECIES.map((t) => t.id)].map((id) =>
+      `<option value="${id}">${id ? SPECIES.find((t) => t.id === id).name : '규칙대로'}</option>`).join('')}</select></label>
     <button data-d="fake">가짜 병 +1 (선택 시간대)</button>
     <button data-d="twins">같은 종 3마리 태어나기</button>
     <button data-d="coins">코인 +500</button>
@@ -32,6 +34,9 @@ export function mountDebug() {
   const tierSel = el.querySelector('.debug__tier');
   tierSel.value = flags.get('debugTier') || '';
   tierSel.onchange = () => flags.set('debugTier', tierSel.value);
+  const spSel = el.querySelector('.debug__sp');
+  spSel.value = flags.get('debugSpecies') || '';
+  spSel.onchange = () => flags.set('debugSpecies', spSel.value);
 
   // 선택 시간대의 가짜 하늘 사진 + 병 하나를 만든다
   async function fakeBottle(slot) {
