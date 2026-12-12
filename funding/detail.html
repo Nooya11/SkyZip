@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=860">
+<title>하늘냥이 ZIP 펀딩 상세</title>
+<link rel="stylesheet" href="../www/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=block">
+<style>
+:root {
+  --paper: #F6F1E6; --paper-2: #ECE6D9; --paper-3: #E2D9C6;
+  --ink: #38332C; --ink-2: #7A7067; --rose: #936070; --rose-soft: #EBDADD;
+  --gold: #D9A441; --gold-soft: #FBF1DA;
+  --t: 'Gowun Batang', serif; --b: 'Noto Sans KR', sans-serif; --h: 'Gaegu', cursive; --m: 'Cutive Mono', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d8d0c0; }
+body { font-family: var(--b); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+.sec { width: 860px; margin: 0 auto; position: relative; overflow: hidden; background: var(--paper); padding: 96px 70px; }
+.sec--alt { background: var(--paper-2); }
+.kicker { font-family: var(--m); font-size: 14px; letter-spacing: 0.18em; color: var(--rose); text-transform: uppercase; margin: 0 0 14px; }
+h2 { font-family: var(--t); font-weight: 700; font-size: 38px; line-height: 1.38; margin: 0 0 26px; letter-spacing: -0.01em; }
+h3 { font-family: var(--t); font-weight: 700; font-size: 25px; line-height: 1.4; margin: 0 0 12px; }
+p { font-size: 18px; line-height: 1.85; margin: 0 0 18px; }
+.lead { font-size: 19px; color: var(--ink); }
+.muted { color: var(--ink-2); }
+.hand { font-family: var(--h); }
+.center { text-align: center; }
+sup { font-size: 0.62em; color: var(--rose); font-weight: 700; margin-left: 1px; }
+b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 700; }
+
+/* 폰 프레임 */
+.phone { width: 270px; padding: 9px; border-radius: 38px; background: #2B2723; box-shadow: 0 30px 50px -28px rgba(56, 51, 44, 0.65), inset 0 0 0 1.5px #4a443c; flex: none; }
+.phone img { display: block; width: 100%; border-radius: 30px; }
+.phone--sm { width: 205px; border-radius: 31px; padding: 8px; } .phone--sm img { border-radius: 26px; }
+.phone--lg { width: 300px; }
+.phones { display: flex; gap: 16px; justify-content: center; align-items: flex-start; }
+.tilt-l { transform: rotate(-4deg); } .tilt-r { transform: rotate(4deg); }
+
+/* ── HERO ── */
+.hero { padding: 0; height: 1240px; color: #FFF8EE; background: linear-gradient(180deg, #2E3566 0%, #5E5490 26%, #A97399 46%, #E6927A 64%, #F6C38E 80%, #F8DDB0 100%); }
+.hero canvas.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__copy { position: relative; text-align: center; padding-top: 92px; }
+.hero__kicker { font-family: var(--h); font-size: 26px; opacity: 0.92; margin: 0 0 6px; }
+.hero__title { font-family: var(--t); font-weight: 700; font-size: 84px; margin: 0; letter-spacing: 0.01em; text-shadow: 0 4px 24px rgba(40, 30, 70, 0.35); }
+.hero__title small { font-size: 0.5em; vertical-align: 0.5em; margin-left: 4px; }
+.hero__sub { font-family: var(--t); font-size: 27px; margin: 18px 0 0; }
+.hero__phone { position: absolute; left: 50%; top: 380px; transform: translateX(-50%); }
+.hero__cat { position: absolute; filter: drop-shadow(0 14px 16px rgba(56, 40, 60, 0.35)); }
+.hero__ground { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, rgba(56, 40, 50, 0.18)); }
+.hero__badge { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font-size: 17px; color: #5a3d3d; font-weight: 500; }
+.hero__badge span { background: rgba(255, 248, 238, 0.82); padding: 9px 22px; border-radius: 999px; }
+
+/* ── STORY ── */
+.letter { background: #FFFDF8; border-radius: 6px; padding: 54px 56px 46px; box-shadow: 0 18px 40px -26px rgba(56, 51, 44, 0.5); position: relative;
+  background-image: repeating-linear-gradient(transparent 0 41px, #EDE5D6 41px 42px); background-position: 0 30px; }
+.letter p { font-size: 18.5px; line-height: 42px; margin: 0 0 0; }
+.letter p + p { margin-top: 42px; }
+.letter .sign { font-family: var(--h); font-size: 25px; text-align: right; margin-top: 30px; color: var(--rose); }
+.tape { position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; transform: translateX(-50%) rotate(-2deg); background: rgba(232, 206, 170, 0.75); }
+.skyrow { display: flex; gap: 12px; margin: 46px 0 0; }
+.skyrow figure { margin: 0; flex: 1; background: #fff; padding: 7px 7px 10px; box-shadow: 0 10px 20px -14px rgba(56, 51, 44, 0.6); }
+.skyrow figure:nth-child(odd) { transform: rotate(-1.6deg); } .skyrow figure:nth-child(even) { transform: rotate(1.4deg) translateY(6px); }
+.skyrow canvas { display: block; width: 100%; aspect-ratio: 3/4; }
+.skyrow figcaption { font-family: var(--m); font-size: 12.5px; text-align: center; margin-top: 7px; color: var(--ink-2); }
+
+/* ── WHY ── */
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+.why__card { background: var(--paper); border-radius: 22px; padding: 30px 28px 26px; }
+.why__icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 16px; background: var(--gold-soft); }
+.why__icon svg { width: 30px; height: 30px; }
+.why__card h3 { font-size: 21px; }
+.why__card p { font-size: 16px; line-height: 1.75; margin: 0; color: #4b453d; }
+.why__src { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 12px; line-height: 1.5; }
+.note { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; margin: 26px 0 0; padding: 14px 18px; border: 1px dashed #CFC4B0; border-radius: 12px; }
+
+/* ── HOW ── */
+.step { display: flex; align-items: center; gap: 44px; margin-top: 70px; }
+.step:first-of-type { margin-top: 40px; }
+.step--rev { flex-direction: row-reverse; }
+.step__text { flex: 1 1 300px; min-width: 300px; }
+.step__no { font-family: var(--m); font-size: 15px; color: var(--rose); letter-spacing: 0.16em; margin: 0 0 8px; }
+.step__text p { font-size: 17px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chip { font-size: 14px; padding: 6px 13px; border-radius: 999px; background: var(--paper); border: 1px solid var(--paper-3); }
+.chip--rose { background: var(--rose-soft); border-color: transparent; color: var(--rose); }
+
+/* ── CATS ── */
+.catrow { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin: 34px -30px 10px; }
+.catrow img { width: 104px; filter: drop-shadow(0 8px 8px rgba(56, 51, 44, 0.2)); }
+.catrow img:nth-child(odd) { transform: translateY(-10px); }
+.recipes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.recipe { background: var(--paper); border-radius: 18px; padding: 20px 20px 18px; }
+.recipe b { font-family: var(--t); font-size: 19px; display: block; margin-bottom: 4px; }
+.recipe .slots { font-size: 14px; color: var(--rose); font-weight: 500; }
+.recipe p { font-size: 14px; line-height: 1.65; margin: 8px 0 0; color: #4b453d; }
+.recipe--hidden { background: #2E3566; color: #F6F1E6; }
+.recipe--hidden .slots { color: #F3D48B; } .recipe--hidden p { color: #D8D6E8; }
+.looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.look { text-align: center; background: var(--paper); border-radius: 18px; padding: 16px 8px 14px; }
+.look img { width: 100px; }
+.look b { display: block; font-size: 15px; margin-top: 6px; }
+.look span { font-size: 13px; color: var(--ink-2); }
+.look .star { color: #E0AE45; }
+
+/* ── DIARY ── */
+.quote { font-family: var(--h); font-size: 30px; line-height: 1.5; color: var(--rose); margin: 0 0 22px; }
+
+/* ── REWARD ── */
+.coin { width: 20px; height: 20px; vertical-align: -4px; }
+.earn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 40px 0 0; }
+.earn div { display: flex; justify-content: space-between; align-items: center; background: var(--paper); border-radius: 14px; padding: 15px 20px; font-size: 16px; }
+.earn b { font-family: var(--m); font-weight: 400; font-size: 19px; color: var(--rose); }
+.earn::before { content: '코인 모으는 법'; grid-column: 1 / -1; font-family: var(--t); font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+.decor-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 30px 0 0; }
+.decor-row div { background: var(--paper); border-radius: 16px; padding: 12px 6px 10px; text-align: center; font-size: 12.5px; }
+.decor-row svg { height: 56px; width: auto; max-width: 80%; display: block; margin: 0 auto 6px; }
+.decor-row i { font-style: normal; display: block; font-family: var(--m); color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+
+/* ── FOR ── */
+.forgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.for { background: #FFFDF8; border-radius: 22px; padding: 26px 26px 24px; display: flex; gap: 18px; align-items: flex-start; box-shadow: 0 12px 26px -22px rgba(56, 51, 44, 0.6); }
+.for img { width: 70px; flex: none; }
+.for b { font-family: var(--t); font-size: 19px; display: block; margin-bottom: 6px; line-height: 1.45; }
+.for p { font-size: 15px; line-height: 1.7; margin: 0; color: #4b453d; }
+
+/* ── FAQ ── */
+.info { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 30px 0 46px; }
+.info div { background: var(--paper); border-radius: 18px; padding: 22px 20px; }
+.info small { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.info b { font-size: 17px; line-height: 1.5; }
+.qa { border-top: 1px solid var(--paper-3); padding: 22px 0; }
+.qa h4 { font-family: var(--t); font-size: 20px; margin: 0 0 8px; }
+.qa h4::before { content: 'Q. '; color: var(--rose); }
+.qa p { font-size: 16px; margin: 0; color: #4b453d; }
+
+/* ── END ── */
+.end { text-align: center; background: linear-gradient(180deg, var(--paper) 0%, #F3D9C2 55%, #E7A890 100%); padding-bottom: 0; }
+.end .catrow { margin-top: 40px; margin-bottom: -6px; }
+.refs { background: var(--paper-2); padding: 46px 70px 56px; }
+.refs h4 { font-size: 15px; margin: 0 0 12px; }
+.refs ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+.refs p { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+
+<!-- 01 HERO -->
+<section class="sec hero" id="s01">
+  <canvas class="bg" width="1720" height="2480"></canvas>
+  <div class="hero__copy">
+    <p class="hero__kicker">하늘을 채집하는 고양이 다이어리</p>
+    <h1 class="hero__title">하늘냥이 ZIP</h1>
+    <p class="hero__sub">오늘, 하늘 한 번 올려다봤나요?</p>
+  </div>
+  <div class="hero__phone phone phone--lg"><img src="screens/01-home.png" alt=""></div>
+  <img class="hero__cat" src="assets/cat-2.png" style="width:190px;left:44px;top:760px;transform:rotate(-8deg)" alt="">
+  <img class="hero__cat" src="assets/cat-3.png" style="width:150px;right:52px;top:560px;transform:rotate(7deg)" alt="">
+  <img class="hero__cat" src="assets/cat-1.png" style="width:130px;right:96px;top:930px" alt="">
+  <img class="hero__cat" src="assets/cat-5.png" style="width:110px;left:96px;top:520px;transform:rotate(-4deg)" alt="">
+  <div class="hero__ground"></div>
+  <p class="hero__badge"><span>하루 한 번 고개를 들면, 내가 본 하늘로 작은 고양이가 태어나요</span></p>
+</section>
+
+<!-- 02 STORY -->
+<section class="sec" id="s02">
+  <p class="kicker">Story</p>
+  <h2>고개를 들 이유가<br>하나쯤 필요했어요</h2>
+  <div class="letter">
+    <i class="tape"></i>
+    <p>사람은 밖에 나가 햇빛을 받아야 한다고들 하잖아요. 저는 시시각각 바뀌는 하늘을, 특히 노을 지는 하늘을 보는 걸 좋아해요. 신기하게도 하늘을 보고 나면 기분이 조금 나아지더라고요.</p>
+    <p>그런데 바쁘고 지친 날에는 하루 종일 고개 한 번 들지 않을 때가 많았어요. 휴대폰 화면, 모니터, 발밑만 보다가 끝나는 하루.</p>
+    <p>그래서 만들었어요. 하늘을 한 번 더 올려다볼 이유가 되어주는 앱. 삶이 조금 버겁고 지친 분들에게, 하늘이 건네는 작은 위로와 소소한 행복을 전하고 싶었어요.</p>
+    <p class="sign">— 하늘냥이 ZIP을 만든 사람</p>
+  </div>
+  <div class="skyrow">
+    <figure><canvas data-sky="dawn" data-seed="4" width="300" height="400"></canvas><figcaption>새벽 05:40</figcaption></figure>
+    <figure><canvas data-sky="morning" data-seed="7" width="300" height="400"></canvas><figcaption>아침 08:12</figcaption></figure>
+    <figure><canvas data-sky="noon" data-seed="2" width="300" height="400"></canvas><figcaption>점심 12:51</figcaption></figure>
+    <figure><canvas data-sky="evening" data-seed="9" width="300" height="400"></canvas><figcaption>저녁 17:42</figcaption></figure>
+    <figure><canvas data-sky="night" data-seed="5" width="300" height="400"></canvas><figcaption>밤 21:30</figcaption></figure>
+  </div>
+</section>
+
+<!-- 03 WHY -->
+<section class="sec sec--alt" id="s03">
+  <p class="kicker">Why the sky</p>
+  <h2>하늘을 보면 기분이 좋아지는 건,<br>기분 탓만은 아니에요</h2>
+  <p class="lead muted">하늘과 햇빛, 자연이 마음에 주는 영향은 여러 연구에서 다뤄져 왔어요.</p>
+  <div class="why">
+    <div class="why__card">
+      <div class="why__icon"><svg viewBox="0 0 32 32" fill="none" stroke="#C9963E" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="5.5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M24.5 7.5l-2 2M9.5 22.5l-2 2"/></svg></div>
+      <h3>햇빛을 받은 날</h3>
+      <p>맑고 햇빛이 긴 날일수록 뇌의 세로토닌 생성이 활발했다는 연구가 있어요. 세로토닌은 기분과 관련된 신경전달물질이에요.<sup>1</sup></p>
+      <span class="why__src">Lambert et al., 2002, The Lancet</span>
+    </div>
+    <div class="why__card">
+      <div class="why__icon"><svg viewBox="0 0 32 32" fill="none" stroke="#C9963E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5l2.8 6.6 7.2.6-5.5 4.7 1.7 7-6.2-3.8-6.2 3.8 1.7-7L6 12.2l7.2-.6z"/></svg></div>
+      <h3>탁 트인 풍경 앞의 ‘와’</h3>
+      <p>8주 동안 주변 풍경에 감탄하며 걷는 ‘경외 산책’을 한 사람들은 일상의 기쁨과 따뜻한 감정이 더 커졌어요.<sup>2</sup></p>
+      <span class="why__src">Sturm et al., 2022, Emotion</span>
+    </div>
+    <div class="why__card">
+      <div class="why__icon"><svg viewBox="0 0 32 32" fill="none" stroke="#C9963E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25C8 14 14 7 26 6c0 12-6 19-17 19zM8 25l9-9"/></svg></div>
+      <h3>일주일에 120분, 바깥</h3>
+      <p>약 2만 명을 조사한 결과, 일주일에 120분 이상 자연에서 시간을 보낸 사람들이 건강과 행복감을 더 높게 응답했어요.<sup>3</sup></p>
+      <span class="why__src">White et al., 2019, Scientific Reports</span>
+    </div>
+    <div class="why__card">
+      <div class="why__icon"><svg viewBox="0 0 32 32" fill="none" stroke="#C9963E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8" r="3.5"/><path d="M16 12v9M11 27l5-6 5 6M10 15l6-2 6 2"/></svg></div>
+      <h3>고개를 드는 순간</h3>
+      <p>고개를 60° 숙이면 목이 버티는 무게는 약 27kg이라고 해요.<sup>4</sup> 하늘을 올려다보는 그 몇 초 동안, 자연스럽게 목과 어깨를 쭉 펴게 돼요.</p>
+      <span class="why__src">Hansraj, 2014, Surgical Technology International</span>
+    </div>
+  </div>
+  <p class="note">하늘냥이 ZIP은 의료기기나 치료 앱이 아니에요. 소개한 연구는 하늘·햇빛·자연과 마음의 관계를 다룬 것으로, 이 앱의 효과를 직접 검증한 결과는 아니에요. 다만 이 앱이 하루에 몇 번 더 하늘을 올려다보게 만드는 계기가 되었으면 해요.</p>
+</section>
+
+<!-- 04 HOW (1~3) -->
+<section class="sec" id="s04">
+  <p class="kicker">How it works</p>
+  <h2>하루 1분이면 충분해요</h2>
+  <div class="step">
+    <div class="step__text">
+      <p class="step__no">STEP 01</p>
+      <h3>구름 창으로 하늘을 채집해요</h3>
+      <p>앱을 열면 구름 모양 카메라 창이 열려요. 지금 머리 위 하늘을 찰칵. 스포이드가 사진에서 <b class="hl">오늘의 한 방울</b> 색을 뽑아주고, 하늘에게 한 줄을 남길 수도 있어요.</p>
+      <div class="chips"><span class="chip">새벽</span><span class="chip">아침</span><span class="chip">점심</span><span class="chip">저녁</span><span class="chip">밤</span></div>
+    </div>
+    <div class="phones"><div class="phone phone--sm tilt-l"><img src="screens/01-home.png" alt=""></div><div class="phone phone--sm tilt-r" style="margin-top:40px"><img src="screens/02-capture.png" alt=""></div></div>
+  </div>
+  <div class="step step--rev">
+    <div class="step__text">
+      <p class="step__no">STEP 02</p>
+      <h3>하루 세 병, 유리병에 담아요</h3>
+      <p>채집한 하늘은 유리병에 담겨 선반에 놓여요. 하루에 담을 수 있는 병은 <b class="hl">딱 세 개</b>. 그래서 오늘은 어떤 하늘을 담을지, 조금 더 자주 고개를 들게 돼요.</p>
+      <p class="muted" style="font-size:15px">병에 못 담은 하늘도 사진으로 다이어리에 남아요.</p>
+    </div>
+    <div class="phone"><img src="screens/04-storage.png" alt=""></div>
+  </div>
+  <div class="step">
+    <div class="step__text">
+      <p class="step__no">STEP 03</p>
+      <h3>세 병을 섞으면, 하늘냥이가 태어나요</h3>
+      <p>모은 병 세 개를 기울여 섞으면 알이 흔들리고 작은 고양이가 태어나요. 몸에는 <b class="hl">내가 찍은 하늘이 그대로</b> 담기고, 어떤 시간대 하늘을 섞었는지에 따라 종이 달라져요.</p>
+      <p class="muted" style="font-size:15px">이름을 지어주면 나만의 하늘냥이 카드가 생겨요.</p>
+    </div>
+    <div class="phones"><div class="phone phone--sm tilt-l"><img src="screens/10-birth.png" alt=""></div><div class="phone phone--sm tilt-r" style="margin-top:40px"><img src="screens/08-card.png" alt=""></div></div>
+  </div>
+</section>
+
+<!-- 05 CATS -->
+<section class="sec sec--alt" id="s05">
+  <p class="kicker">17 kinds of sky cats</p>
+  <h2>내가 본 하늘로 태어나는<br>17종의 하늘냥이</h2>
+  <p class="lead muted">같은 종이어도 똑같은 아이는 없어요. 그날 내가 본 하늘이 몸의 색이 되니까요.</p>
+  <div class="catrow">
+    <img src="assets/cat-5.png" alt=""><img src="assets/cat-3.png" alt=""><img src="assets/cat-2.png" alt=""><img src="assets/cat-1.png" alt=""><img src="assets/cat-4.png" alt=""><img src="assets/cat-0.png" alt=""><img src="assets/cat-6.png" alt="">
+  </div>
+  <div class="recipes">
+    <div class="recipe"><b>노을하늘냥이</b><span class="slots">저녁 × 3</span><p>노을이 질 때만 조용히 나타나요. 하루가 끝나가는 게 조금 아쉬운 얼굴.</p></div>
+    <div class="recipe"><b>퇴근하늘냥이</b><span class="slots">아침 + 저녁 + 밤</span><p>출근길 하늘과 퇴근길 하늘을 모아 둔 아이. 퇴근 후가 제일 행복해요.</p></div>
+    <div class="recipe"><b>부지런하늘냥이</b><span class="slots">새벽 + 아침 + 점심</span><p>해보다 먼저 일어나 점심까지 쉬지 않은 날에 태어나요.</p></div>
+    <div class="recipe"><b>잠꾸러기하늘냥이</b><span class="slots">밤 × 3</span><p>밤하늘을 이불처럼 덮고 자는 아이. 깨우면 볼이 말랑하게 부어요.</p></div>
+    <div class="recipe"><b>먹보하늘냥이</b><span class="slots">점심 × 3</span><p>점심 하늘을 꼭꼭 씹어 먹고 자란 아이. 구름을 보면 솜사탕인 줄 알아요.</p></div>
+    <div class="recipe recipe--hidden"><b>??? 히든 2종</b><span class="slots">색으로만 만날 수 있어요</span><p>시간대가 아니라 하늘의 ‘색’이 조건인 아이들. 힌트는 도감에서.</p></div>
+  </div>
+  <h3 style="margin-top:56px">생김새도 네 가지예요</h3>
+  <p class="muted" style="font-size:16px">몸은 내가 찍은 하늘 사진 그대로, 혹은 세 하늘의 그라데이션. 가끔 무늬가 생기는 아이에게는 이름 앞에 작은 별이 붙어요.</p>
+  <div class="looks">
+    <div class="look"><img src="assets/cat-3.png" alt=""><b>하늘 그대로</b><span>40%</span></div>
+    <div class="look"><img src="assets/cat-2.png" alt=""><b>하늘 그라데이션</b><span>40%</span></div>
+    <div class="look"><img src="assets/cat-4.png" alt=""><b><span class="star">★</span> 하늘 + 무늬</b><span>10%</span></div>
+    <div class="look"><img src="assets/cat-1.png" alt=""><b><span class="star">★</span> 그라데이션 + 무늬</b><span>10%</span></div>
+  </div>
+</section>
+
+<!-- 06 DIARY -->
+<section class="sec" id="s06">
+  <p class="kicker">STEP 04 · Diary</p>
+  <h2>오늘의 하늘 옆에,<br>오늘의 나를 한 줄</h2>
+  <div class="step" style="margin-top:20px">
+    <div class="step__text">
+      <p class="quote">“퇴근길에 고개를 들었더니<br>하늘이 분홍색이었다.”</p>
+      <p>다이어리를 펼치면 그날 채집한 하늘 사진이 먼저 붙어 있어요. 날씨를 고르고, 기분을 한 단어로, 하고 싶은 말은 한 줄로. <b class="hl">길게 쓰지 않아도 괜찮아요.</b></p>
+      <p>감정을 글로 옮기는 것만으로도 마음을 정리하는 데 도움이 된다는 연구는 오래전부터 이어져 왔어요.<sup>5</sup> 쌓인 페이지를 넘기다 보면, 그날의 하늘과 함께 그날의 내가 보여요.</p>
+      <div class="chips"><span class="chip chip--rose">오늘 기록하면 코인 +5</span><span class="chip">날씨 · 기분 · 한 줄</span></div>
+    </div>
+    <div class="phones"><div class="phone phone--sm tilt-l"><img src="screens/03-diary.png" alt=""></div><div class="phone phone--sm tilt-r" style="margin-top:40px"><img src="screens/09-viewer.png" alt=""></div></div>
+  </div>
+</section>
+
+<!-- 07 PLAYGROUND -->
+<section class="sec sec--alt" id="s07">
+  <p class="kicker">STEP 05 · Playground</p>
+  <h2>귀여운 걸 보면,<br>기분이 좋아지니까</h2>
+  <p>태어난 하늘냥이들은 놀이터에서 어슬렁거려요. 톡 치면 쓰다듬어지고, 옆으로 끌면 볼이 쭈욱 늘어나요. 귀여운 사진을 본 뒤에 집중력과 세심함이 좋아졌다는 일본 히로시마대학의 연구도 있어요.<sup>6</sup></p>
+  <div class="step" style="margin-top:34px">
+    <div class="phones"><div class="phone phone--sm tilt-l"><img src="screens/05-playground.png" alt=""></div><div class="phone phone--sm tilt-r" style="margin-top:40px"><img src="screens/06-decor.png" alt=""></div></div>
+    <div class="step__text">
+      <h3>하늘을 볼수록,<br>놀이터가 채워져요</h3>
+      <p style="font-size:16px">코인으로 시골 여름 감성 꾸미기 템을 모아요. 누르면 놀이터에 바로 놓이고, 사기 전에 미리 놓아볼 수도 있어요.</p>
+      <p style="font-size:16px">놀이터에는 좋아하는 하늘냥이 다섯 마리를 데려올 수 있어요.</p>
+    </div>
+  </div>
+  <div class="earn">
+    <div><span>하늘냥이가 태어나면</span><b>+10</b></div>
+    <div><span>새로운 종을 처음 만나면</span><b>+50</b></div>
+    <div><span>히든 하늘냥이를 만나면</span><b>+100</b></div>
+    <div><span>오늘을 기록하면</span><b>+5</b></div>
+  </div>
+  <div class="decor-row" id="decor-row"></div>
+</section>
+
+<!-- 08 FOR -->
+<section class="sec" id="s08">
+  <p class="kicker">For you</p>
+  <h2>이런 분께 추천해요</h2>
+  <div class="forgrid">
+    <div class="for"><img src="assets/cat-1.png" alt=""><div><b>하루 종일 모니터만 보다<br>퇴근하는 분</b><p>출근길, 점심, 퇴근길. 하루 세 번만 고개를 들어도 하늘냥이가 태어나요.</p></div></div>
+    <div class="for"><img src="assets/cat-6.png" alt=""><div><b>노을이 지면 괜히<br>사진부터 찍는 분</b><p>그냥 앨범에 쌓이던 하늘 사진이 시간과 색, 한 줄과 함께 모여요.</p></div></div>
+    <div class="for"><img src="assets/cat-3.png" alt=""><div><b>다이어리를 사도<br>3일을 못 넘기는 분</b><p>기분 한 단어면 충분해요. 사진이 먼저 붙어 있어서 쓰기 시작하기도 쉬워요.</p></div></div>
+    <div class="for"><img src="assets/cat-5.png" alt=""><div><b>요즘 좀 지쳐서<br>작은 위로가 필요한 분</b><p>잘하지 않아도 되는 앱이에요. 하늘을 한 번 보는 것, 그거면 돼요.</p></div></div>
+    <div class="for"><img src="assets/cat-2.png" alt=""><div><b>귀여운 것, 모으는 재미를<br>좋아하는 분</b><p>17종 도감, 네 가지 생김새, 별이 붙은 희귀한 아이까지.</p></div></div>
+    <div class="for"><img src="assets/cat-4.png" alt=""><div><b>산책하고 햇빛 쬐는 습관을<br>만들고 싶은 분</b><p>새벽 하늘이 필요한 하늘냥이도 있어요. 하늘을 핑계로 한 번 더 밖으로.</p></div></div>
+  </div>
+</section>
+
+<!-- 09 INFO / FAQ -->
+<section class="sec sec--alt" id="s09">
+  <p class="kicker">Info &amp; FAQ</p>
+  <h2>알아두면 좋은 것들</h2>
+  <div class="info">
+    <div><small>플랫폼</small><b>안드로이드<br>(구글 플레이) 출시 예정</b></div>
+    <div><small>내 기록은</small><b>사진과 일기 모두<br>내 폰에만 저장</b></div>
+    <div><small>폰을 바꾸면</small><b>백업 파일 하나로<br>그대로 이어하기</b></div>
+  </div>
+  <div class="qa"><h4>하루에 얼마나 써야 하나요?</h4><p>하늘 한 장 찍는 데 10초면 충분해요. 병은 하루 세 개까지라, 길게 붙잡고 있을 필요가 없어요.</p></div>
+  <div class="qa"><h4>카메라 권한은 왜 필요한가요?</h4><p>하늘을 찍는 데에만 써요. 찍은 사진은 서버로 보내지 않고 내 폰 안에만 저장돼요.</p></div>
+  <div class="qa"><h4>사진을 잘 못 찍어도 괜찮나요?</h4><p>그럼요. 흐린 날, 비 오는 날, 전깃줄이 걸린 하늘도 전부 그날의 하늘이에요. 오히려 그런 날의 하늘냥이가 더 기억에 남아요.</p></div>
+  <div class="qa" style="border-bottom:1px solid var(--paper-3)"><h4>매일 못 하면 어떡하죠?</h4><p>밀린다고 사라지는 건 없어요. 모아둔 병은 기다려주고, 하늘은 내일도 거기 있으니까요.</p></div>
+</section>
+
+<!-- 10 END -->
+<section class="sec end" id="s10">
+  <p class="kicker">하늘냥이 ZIP</p>
+  <h2>오늘 하늘은<br>어떤 색이었나요?</h2>
+  <p class="lead">바쁜 하루 사이, 잠깐 고개를 드는 시간.<br>그 시간이 당신에게 작은 쉼이 되기를 바라요.</p>
+  <div class="catrow">
+    <img src="assets/cat-0.png" alt=""><img src="assets/cat-4.png" alt=""><img src="assets/cat-6.png" alt=""><img src="assets/cat-2.png" alt=""><img src="assets/cat-3.png" alt="">
+  </div>
+</section>
+<section class="refs" style="width:860px;margin:0 auto" id="s11">
+  <h4>참고한 연구</h4>
+  <ol>
+    <li>Lambert, G. W. et al. (2002). Effect of sunlight and season on serotonin turnover in the brain. <i>The Lancet</i>, 360(9348), 1840–1842.</li>
+    <li>Sturm, V. E. et al. (2022). Big smile, small self: Awe walks promote prosocial positive emotions in older adults. <i>Emotion</i>, 22(5), 1044–1058.</li>
+    <li>White, M. P. et al. (2019). Spending at least 120 minutes a week in nature is associated with good health and wellbeing. <i>Scientific Reports</i>, 9, 7730.</li>
+    <li>Hansraj, K. K. (2014). Assessment of stresses in the cervical spine caused by posture and position of the head. <i>Surgical Technology International</i>, 25, 277–279.</li>
+    <li>Pennebaker, J. W., &amp; Beall, S. K. (1986). Confronting a traumatic event: Toward an understanding of inhibition and disease. <i>Journal of Abnormal Psychology</i>, 95(3), 274–281.</li>
+    <li>Nittono, H. et al. (2012). The power of kawaii: Viewing cute images promotes a careful behavior and narrows attentional focus. <i>PLoS ONE</i>, 7(9), e46362.</li>
+  </ol>
+  <p>앱 화면은 개발 중인 실제 앱에서 촬영했으며, 정식 출시 버전과 일부 다를 수 있어요. 화면 속 하늘 사진은 시연용 이미지예요.</p>
+</section>
+
+<script src="assets/sky.js"></script>
+<script type="module">
+  import { ART } from '../www/js/decor-art.js';
+  // 히어로 배경: 별 + 구름
+  const hero = document.querySelector('.hero canvas.bg');
+  { const x = hero.getContext('2d'), W = hero.width, H = hero.height;
+    let s = 7; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < 120; i++) { x.fillStyle = `rgba(255,250,235,${0.25 + r() * 0.6})`; x.beginPath(); x.arc(r() * W, r() * H * 0.32, r() * 2.4 + 0.6, 0, 7); x.fill(); }
+    x.filter = 'blur(14px)';
+    for (const [cx, cy, sc] of [[260, 1420, 1], [1460, 1180, 1.2], [1180, 1700, 0.9], [380, 1960, 1.1], [1500, 2160, 0.8]]) {
+      for (let j = 0; j < 8; j++) { const px = cx + (r() - 0.5) * 300 * sc, py = cy + (r() - 0.5) * 60 * sc, pr = (60 + r() * 60) * sc;
+        const g = x.createRadialGradient(px, py - pr * 0.3, 4, px, py, pr); g.addColorStop(0, 'rgba(255,214,190,0.85)'); g.addColorStop(1, 'rgba(255,200,180,0)');
+        x.fillStyle = g; x.save(); x.translate(px, py); x.scale(1.8, 1); x.beginPath(); x.arc(0, 0, pr, 0, 7); x.restore(); x.fill(); } }
+  }
+  document.querySelectorAll('canvas[data-sky]').forEach((c) => window.paintSky(c, c.dataset.sky, +c.dataset.seed));
+  const items = [['zabuton', '툇마루 방석', 40], ['watermelon', '수박 한 조각', 50], ['sunflower', '해바라기', 80], ['furin', '풍경', 120], ['postbox', '빨간 우체통', 200], ['vending', '자판기', 550]];
+  document.getElementById('decor-row').innerHTML = items.map(([id, n, p]) => `<div>${ART[id]}${n}<i>${p} 코인</i></div>`).join('');
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
