@@ -1,9 +1,9 @@
 # 펀딩 상세페이지
 
-- `images/` — 업로드용 섹션 이미지 11장 (1720px 폭)
+- `images/` — 업로드용 섹션 이미지 12장 (1720px 폭)
 - `copy.md` — 본문 글, 참고문헌, 리워드 아이디어, 올리기 전 체크리스트
 - `detail.html` — 이미지의 원본 페이지 (글/배치 수정 후 다시 렌더링)
-- `screens/` — 실제 앱 화면 캡처 (시연용 하늘 데이터), `assets/` — 고양이 이미지, 시연용 하늘 그림
+- `screens/` — 실제 앱 화면 캡처 (직접 찍은 하늘 사진으로 채운 데이터), `assets/` — 고양이 이미지(cat-종이름.png, cat-design-N.png), 탄생 증명서 샘플, `assets/skies/` — 시간대별로 고른 하늘 사진 (dawn·morning·noon·evening·night·snow)
 
 ## 다시 렌더링하기
 1. 저장소 루트에서 `python3 -m http.server 5174`
