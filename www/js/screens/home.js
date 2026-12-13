@@ -12,8 +12,8 @@ export async function render(root) {
   const slot = currentSlot();
   root.innerHTML = `
     <header class="home-head">
-      <h1 class="home-title">하늘냥이 ZIP</h1>
       <p class="home-date">${longDate(dateKey())} · <span class="slot-chip">${slotName(slot)}</span></p>
+      <h1 class="home-title">하늘냥이 ZIP</h1>
     </header>
 
     <section class="shelf" aria-label="오늘의 채집 선반">
