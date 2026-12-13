@@ -877,8 +877,19 @@ svg { display: block; }
 .cert { position: fixed; inset: 0; z-index: 60; background: rgba(30, 28, 24, 0.62); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(var(--safe-t, 0px) + 16px) 16px calc(var(--safe-b) + 16px); opacity: 0; transition: opacity 0.3s; }
 .cert.is-in { opacity: 1; }
 .cert__paper { flex: 0 1 auto; min-height: 0; max-width: 100%; display: grid; place-items: center; }
-.cert__paper img { display: block; max-width: 100%; max-height: calc(100dvh - 120px); border-radius: 6px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6); transform: translateY(12px) scale(0.97); transition: transform 0.4s var(--ease-boing); }
-.cert.is-in .cert__paper img { transform: none; }
+.cert__sheet { position: relative; line-height: 0; max-width: 100%; transform: translateY(12px) scale(0.97); transition: transform 0.4s var(--ease-boing); }
+.cert.is-in .cert__sheet { transform: none; }
+.cert__img { display: block; max-width: 100%; max-height: calc(100dvh - 120px); border-radius: 6px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6); }
+/* 발도장: 위에서 내려와 꾹 눌리고, 살짝 퍼졌다가 자리 잡는다 */
+.cert__paw { position: absolute; opacity: 0; transform-origin: 50% 70%; pointer-events: none; }
+.cert__paw.is-pressed { animation: paw-press 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+@keyframes paw-press {
+  0% { opacity: 0; transform: translateY(-28%) scale(1.5) rotate(-6deg); filter: drop-shadow(0 18px 10px rgba(0, 0, 0, 0.25)); }
+  45% { opacity: 0.9; transform: translateY(-4%) scale(1.12) rotate(-2deg); filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.2)); }
+  58% { opacity: 1; transform: scale(0.9); filter: none; }
+  75% { transform: scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
 .cert__paper .muted { color: #fff; }
 .cert__actions { display: flex; gap: 10px; }
 .cert__actions .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.4); }

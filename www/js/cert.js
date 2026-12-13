@@ -107,7 +107,8 @@ function drawPaw(colors, size) {
 
 const center = (ctx, text, y, font, color = INK) => { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(text, W / 2, y); };
 
-export async function drawCert(bol) {
+// paw: false 면 발도장 자리만 비워 둔다 (화면에서는 마지막에 따로 꾹 찍으려고). 발도장 정보는 c.paw 에.
+export async function drawCert(bol, { paw = true } = {}) {
   await Promise.all([`700 64px ${TITLE}`, `400 30px ${TITLE}`, `400 34px ${HAND}`, `400 26px ${STAMP}`].map((f) => document.fonts.load(f, '하늘냥이ZIP0')));
   const sp = speciesById(bol.species);
   const look = lookOf(bol);
@@ -152,7 +153,8 @@ export async function drawCert(bol) {
   ctx.beginPath(); ctx.moveTo(right - 300, ly + 8); ctx.lineTo(right, ly + 8); ctx.stroke();
   ctx.font = `700 30px ${TITLE}`; ctx.fillStyle = INK; ctx.textAlign = 'right';
   ctx.fillText('하늘냥이 발도장', right - 320, ly);
-  ctx.drawImage(drawPaw(colors, 190), right - 245, ly - 165);
+  c.paw = { img: drawPaw(colors, 190), x: right - 245, y: ly - 165, size: 190 };
+  if (paw) ctx.drawImage(c.paw.img, c.paw.x, c.paw.y);
 
   imgs.forEach((im) => im && URL.revokeObjectURL(im.src));
   return c;
@@ -184,10 +186,25 @@ export async function openCert(bol) {
   const close = () => { el.classList.remove('is-in'); setTimeout(() => el.remove(), 300); };
   el.addEventListener('click', (e) => { if (e.target === el) close(); });
   window.addEventListener('hashchange', close, { once: true }); // 다른 화면으로 가면 같이 닫힌다
-  const canvas = await drawCert(bol);
-  el.innerHTML = `<div class="cert__paper"><img src="${canvas.toDataURL('image/png')}" alt="${bol.name} 탄생 증명서"></div>
+  const base = await drawCert(bol, { paw: false });
+  const { img: pawImg, x, y, size } = base.paw;
+  const canvas = document.createElement('canvas'); // 저장용: 발도장까지 찍힌 완성본
+  canvas.width = base.width; canvas.height = base.height;
+  canvas.getContext('2d').drawImage(base, 0, 0);
+  canvas.getContext('2d').drawImage(pawImg, x, y);
+  const pct = (v, of) => `${(v / of) * 100}%`;
+  el.innerHTML = `<div class="cert__paper"><div class="cert__sheet">
+      <img class="cert__img" src="${base.toDataURL('image/png')}" alt="${bol.name} 탄생 증명서">
+      <img class="cert__paw" src="${pawImg.toDataURL('image/png')}" alt="" style="left:${pct(x, base.width)};top:${pct(y, base.height)};width:${pct(size, base.width)}">
+    </div></div>
     <div class="cert__actions"><button class="btn btn--ghost" data-c="close">닫기</button><button class="btn btn--primary" data-c="save">저장 · 공유</button></div>`;
   el.querySelector('[data-c="close"]').onclick = close;
   el.querySelector('[data-c="save"]').onclick = () => saveCert(canvas, bol.name).catch(() => {});
+  // 증명서가 자리 잡고 나면 마지막에 발도장을 꾹
+  const paw = el.querySelector('.cert__paw');
+  el.querySelector('.cert__img').decode().catch(() => {}).then(() => setTimeout(() => {
+    paw.classList.add('is-pressed');
+    setTimeout(() => navigator.vibrate?.(18), 380);
+  }, 700));
   return close;
 }
