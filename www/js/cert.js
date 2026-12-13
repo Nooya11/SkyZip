@@ -3,7 +3,6 @@
 import { db } from './db.js';
 import { lookOf } from './look.js';
 import { dexNo, slotName, speciesById } from './species.js';
-import { together } from './store.js';
 import { hm, longDate, dateKey } from './ui.js';
 
 const cap = window.Capacitor;
@@ -65,6 +64,49 @@ function cover(ctx, img, x, y, w, h, r) {
   ctx.restore();
 }
 
+// 고양이 발자국 도장: 세 하늘 색 그라데이션 + 젤리마다 지문 결
+function drawPaw(colors, size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const x = c.getContext('2d');
+  const u = size / 100;
+  x.translate(size / 2, size / 2); x.rotate(-0.22); x.translate(-size / 2, -size / 2);
+  // 발바닥 큰 젤리 + 발가락 젤리 넷 (cx, cy, rx, ry, 기울기)
+  const pads = [[50, 67, 22, 17, 0], [22, 40, 9.5, 12, -0.35], [39, 24, 10, 13, -0.1], [61, 24, 10, 13, 0.1], [78, 40, 9.5, 12, 0.35]];
+  const shape = (cx, cy, rx, ry, rot, big) => {
+    x.beginPath();
+    if (big) { // 위가 살짝 좁은 말랑한 젤리
+      x.moveTo(cx, cy - ry * u);
+      x.bezierCurveTo(cx + rx * 0.75 * u, cy - ry * u, cx + rx * u, cy - ry * 0.1 * u, cx + rx * u, cy + ry * 0.35 * u);
+      x.bezierCurveTo(cx + rx * u, cy + ry * 0.9 * u, cx + rx * 0.5 * u, cy + ry * u, cx, cy + ry * u);
+      x.bezierCurveTo(cx - rx * 0.5 * u, cy + ry * u, cx - rx * u, cy + ry * 0.9 * u, cx - rx * u, cy + ry * 0.35 * u);
+      x.bezierCurveTo(cx - rx * u, cy - ry * 0.1 * u, cx - rx * 0.75 * u, cy - ry * u, cx, cy - ry * u);
+    } else x.ellipse(cx, cy, rx * u, ry * u, rot, 0, Math.PI * 2);
+  };
+  const g = x.createLinearGradient(0, 14 * u, 0, 86 * u);
+  colors.forEach((col, i) => g.addColorStop(i / Math.max(1, colors.length - 1), col));
+  pads.forEach(([cx, cy, rx, ry, rot], i) => {
+    cx *= u; cy *= u;
+    x.save();
+    shape(cx, cy, rx, ry, rot, i === 0);
+    x.fillStyle = g; x.globalAlpha = 0.92; x.fill(); x.clip();
+    // 지문 결: 살짝 비껴 둔 동심 타원을 종이 색으로 긁어낸다
+    x.globalAlpha = 0.55; x.strokeStyle = PAPER; x.lineWidth = 0.9 * u;
+    const ox = cx + (i % 2 ? 1.5 : -1.5) * u, oy = cy + 2 * u;
+    for (let r = 1.6; r < Math.max(rx, ry) * 1.6; r += 2.6) {
+      x.beginPath(); x.ellipse(ox, oy, r * u * (rx / ry), r * u, rot, 0.25, Math.PI * 2 - 0.1); x.stroke();
+    }
+    x.restore();
+  });
+  // 도장 찍힌 결: 잉크가 덜 묻은 점들
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'destination-out';
+  let sd = colors.join('').length * 97;
+  const rnd = () => ((sd = (sd * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 160; i++) { x.globalAlpha = 0.2 + rnd() * 0.5; x.beginPath(); x.arc(rnd() * size, rnd() * size, rnd() * 1.6 * u, 0, 7); x.fill(); }
+  return c;
+}
+
 const center = (ctx, text, y, font, color = INK) => { ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(text, W / 2, y); };
 
 export async function drawCert(bol) {
@@ -74,7 +116,6 @@ export async function drawCert(bol) {
   const photos = await Promise.all(bol.photoIds.map((id) => db.get('photos', id)));
   const imgs = await Promise.all(photos.map((p) => (p?.blob ? loadImg(URL.createObjectURL(p.blob)) : null)));
   const born = new Date(bol.born);
-  const { days, level, label } = together(bol);
 
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
@@ -106,30 +147,14 @@ export async function drawCert(bol) {
     if (p) ctx.fillText(`${p.date.slice(2).replaceAll('-', '.')} ${slotName(p.slot)} ${hm(p.ts)}`, x + tw / 2, 1244);
   });
 
-  // 하늘 지문: 세 병의 색
-  center(ctx, '하늘 지문', 1312, `700 30px ${TITLE}`);
+  // 하늘냥이 지문: 서명란 끝에 세 하늘 색 발자국을 쿡
   const colors = photos.map((p) => p?.color ?? bol.color);
-  const cw = 250, cx0 = (W - cw * 3) / 2;
-  colors.forEach((col, i) => {
-    const x = cx0 + i * cw + cw / 2;
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x - 70, 1360, 18, 0, Math.PI * 2); ctx.fill();
-    ctx.font = `400 26px ${STAMP}`; ctx.fillStyle = INK; ctx.textAlign = 'left';
-    ctx.fillText(col.toUpperCase(), x - 40, 1369);
-  });
-
-  center(ctx, '같은 하늘은 다시 오지 않아요. 그래서 이 아이도 세상에 하나뿐이에요.', 1438, `400 34px ${HAND}`, INK);
-  center(ctx, `함께한 지 D+${days} · ${'♥'.repeat(level)}${'♡'.repeat(5 - level)} ${label}`, 1484, `400 26px ${TITLE}`, INK2);
-
-  // 도장
-  ctx.save();
-  ctx.translate(W - 170, 200); ctx.rotate(-0.18);
-  ctx.strokeStyle = '#C2553F'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, 60, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#C2553F'; ctx.textAlign = 'center';
-  ctx.font = `700 26px ${TITLE}`; ctx.fillText('하늘냥이', 0, -4);
-  ctx.font = `400 20px ${STAMP}`; ctx.fillText('ZIP', 0, 26);
-  ctx.restore();
+  const ly = 1440;
+  ctx.font = `700 30px ${TITLE}`; ctx.fillStyle = INK; ctx.textAlign = 'left';
+  ctx.fillText('하늘냥이 지문', 150, ly);
+  ctx.strokeStyle = INK2; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(360, ly + 8); ctx.lineTo(930, ly + 8); ctx.stroke();
+  ctx.drawImage(drawPaw(colors, 210), 715, ly - 168);
 
   imgs.forEach((im) => im && URL.revokeObjectURL(im.src));
   return c;
