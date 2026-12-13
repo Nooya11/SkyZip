@@ -70,29 +70,29 @@ function drawPaw(colors, size) {
   c.width = c.height = size;
   const x = c.getContext('2d');
   const u = size / 100;
-  x.translate(size / 2, size / 2); x.rotate(-0.18); x.translate(-size / 2, -size / 2);
-  // 발바닥 큰 젤리 + 발가락 젤리 넷 (cx, cy, rx, ry, 기울기)
-  const pads = [[50, 67, 22, 17, 0], [22, 40, 9.5, 12, -0.35], [39, 24, 10, 13, -0.1], [61, 24, 10, 13, 0.1], [78, 40, 9.5, 12, 0.35]];
-  const path = (cx, cy, rx, ry, rot, big, dx = 0, dy = 0) => {
+  x.translate(size / 2, size / 2); x.rotate(-0.14); x.translate(-size / 2, -size / 2);
+  // 발바닥: 뒤집어진 하트 (위는 동그란 꼭지, 아래는 말랑한 두 볼) + 통통한 발가락 넷
+  const pads = [null, [17, 47, 10.5, 13, -0.5], [38, 23, 11, 14, -0.12], [62, 23, 11, 14, 0.12], [83, 47, 10.5, 13, 0.5]];
+  const heart = [[50, 47], [[59, 47, 67, 57, 74, 65], [81, 73, 83, 89, 68, 91], [60, 92, 55, 88, 50, 88], [45, 88, 40, 92, 32, 91], [17, 89, 19, 73, 26, 65], [33, 57, 41, 47, 50, 47]]];
+  const path = (i, dx = 0, dy = 0) => {
     const p = new Path2D();
-    cx = cx * u + dx; cy = cy * u + dy;
-    if (big) { // 위가 살짝 좁은 말랑한 젤리
-      p.moveTo(cx, cy - ry * u);
-      p.bezierCurveTo(cx + rx * 0.75 * u, cy - ry * u, cx + rx * u, cy - ry * 0.1 * u, cx + rx * u, cy + ry * 0.35 * u);
-      p.bezierCurveTo(cx + rx * u, cy + ry * 0.9 * u, cx + rx * 0.5 * u, cy + ry * u, cx, cy + ry * u);
-      p.bezierCurveTo(cx - rx * 0.5 * u, cy + ry * u, cx - rx * u, cy + ry * 0.9 * u, cx - rx * u, cy + ry * 0.35 * u);
-      p.bezierCurveTo(cx - rx * u, cy - ry * 0.1 * u, cx - rx * 0.75 * u, cy - ry * u, cx, cy - ry * u);
-    } else p.ellipse(cx, cy, rx * u, ry * u, rot, 0, Math.PI * 2);
+    const X = (v) => v * u + dx, Y = (v) => v * u + dy;
+    if (i === 0) {
+      p.moveTo(X(heart[0][0]), Y(heart[0][1]));
+      for (const [a1, b1, a2, b2, a3, b3] of heart[1]) p.bezierCurveTo(X(a1), Y(b1), X(a2), Y(b2), X(a3), Y(b3));
+    } else {
+      const [cx, cy, rx, ry, rot] = pads[i];
+      p.ellipse(X(cx), Y(cy), rx * u, ry * u, rot, 0, Math.PI * 2);
+    }
     return p;
   };
   const g = x.createLinearGradient(0, 12 * u, 0, 86 * u);
   colors.forEach((col, i) => g.addColorStop(i / Math.max(1, colors.length - 1), col));
-  pads.forEach(([cx, cy, rx, ry, rot], i) => {
-    const big = i === 0;
-    const shape = path(cx, cy, rx, ry, rot, big);
+  pads.forEach((_, i) => {
+    const shape = path(i);
     // 눌린 자국의 가장자리: 아래·오른쪽은 빛을 받아 밝고, 위·왼쪽은 살짝 어둡다
-    x.fillStyle = 'rgba(60, 50, 40, 0.16)'; x.fill(path(cx, cy, rx, ry, rot, big, -0.7 * u, -1 * u));
-    x.fillStyle = 'rgba(255, 255, 255, 0.95)'; x.fill(path(cx, cy, rx, ry, rot, big, 0.8 * u, 1.3 * u));
+    x.fillStyle = 'rgba(60, 50, 40, 0.16)'; x.fill(path(i, -0.7 * u, -1 * u));
+    x.fillStyle = 'rgba(255, 255, 255, 0.95)'; x.fill(path(i, 0.8 * u, 1.3 * u));
     x.fillStyle = g; x.globalAlpha = 0.88; x.fill(shape); x.globalAlpha = 1;
     // 안쪽 그림자: 위·왼쪽 벽이 드리우는 그늘
     x.save();
@@ -152,7 +152,7 @@ export async function drawCert(bol) {
   ctx.beginPath(); ctx.moveTo(right - 300, ly + 8); ctx.lineTo(right, ly + 8); ctx.stroke();
   ctx.font = `700 30px ${TITLE}`; ctx.fillStyle = INK; ctx.textAlign = 'right';
   ctx.fillText('하늘냥이 발도장', right - 320, ly);
-  ctx.drawImage(drawPaw(colors, 190), right - 245, ly - 150);
+  ctx.drawImage(drawPaw(colors, 190), right - 245, ly - 165);
 
   imgs.forEach((im) => im && URL.revokeObjectURL(im.src));
   return c;
