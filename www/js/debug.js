@@ -72,7 +72,7 @@ export function mountDebug() {
         const ids = [await fakeBottle(slot), await fakeBottle(slot), await fakeBottle(slot)];
         const res = await preview(ids);
         species ??= res.species; // 세 마리 모두 첫 번째와 같은 종으로
-        await hatch({ ...res, species }, `${speciesById(species).name.replace('하늘냥이', '')}${i + 1}`);
+        await hatch({ ...res, species }, `${speciesById(species).name.replace('하늘냥이', '').trim()}${i + 1}`);
       }
       location.hash = '#/storage';
       location.reload();
