@@ -5,6 +5,7 @@ import { go } from '../nav.js';
 import { slotName } from '../species.js';
 import { DAILY_LIMIT, currentSlot, photos, state, todayBottles } from '../store.js';
 import { $, ICON, bottle, dateKey, filmStamp, longDate, modal, toast } from '../ui.js';
+import { FORTUNE_ICON, fortuneButton } from '../fortune.js';
 
 const CLOUD = 'M22 31C20 15 40 5 52 15C60 3 85 7 83 27C97 29 101 49 91 58C101 70 93 91 76 86C68 99 45 99 41 89C27 99 4 91 11 74C-1 66 1 44 14 41C10 36 15 30 22 31Z';
 
@@ -14,6 +15,7 @@ export async function render(root) {
     <header class="home-head">
       <p class="home-date">${longDate(dateKey())} · <span class="slot-chip">${slotName(slot)}</span></p>
       <h1 class="home-title">하늘냥이 ZIP</h1>
+      <button class="fortune-btn" aria-label="오늘의 하늘 운세">${FORTUNE_ICON}<span>운세</span></button>
     </header>
 
     <section class="shelf" aria-label="오늘의 채집 선반">
@@ -46,6 +48,7 @@ export async function render(root) {
     <input type="file" accept="image/*" capture="environment" hidden class="cam__file">`;
 
   root.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go)));
+  const offFortune = fortuneButton(root);
   // 숨은 테스트 모드: 제목을 7번 연속 탭
   let taps = 0, tapT = 0;
   $('.home-title', root).onclick = () => {
@@ -103,7 +106,7 @@ export async function render(root) {
     setTimeout(guide, 900);
   }
 
-  return () => { alive = false; stop(); document.removeEventListener('visibilitychange', onVis); };
+  return () => { alive = false; stop(); offFortune?.(); document.removeEventListener('visibilitychange', onVis); };
 }
 
 async function renderShelf(root) {

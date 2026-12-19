@@ -119,6 +119,11 @@ npm run android      # Android Studio 열기
 - minSdk 24 / targetSdk 36 (Capacitor 8 기본값)
 - 앱 아이콘은 아직 Capacitor 기본 아이콘입니다. `android/app/src/main/res/mipmap-*` 교체 필요 (Android Studio의 Image Asset 도구 추천)
 
+## 오늘의 하늘 운세 · 창문 하늘
+
+- **오늘의 하늘 운세** (`www/js/fortune.js`): 홈 오른쪽 위 오미쿠지 버튼. 하루 한 장(날짜 + 설치 때 뽑은 소금으로 정해져서 같은 날 다시 열어도 같음), 등급은 대길·중길·소길·길·말길(흉 없음). 문구 + 행운의 하늘(시간대) + 행운의 색 + 내 하늘냥이 한 마리의 한마디. 오늘 처음 열면 종이가 펼쳐지는 연출, 안 본 날엔 버튼에 빨간 점. 행운의 시간대에 하늘을 담으면 하루 한 번 코인 +5 (`REWARD.lucky`).
+- **창문 하늘**: 놀이터 방 창문 유리에 오늘 마지막으로 담은 하늘 사진이 비친다(`www/img/decor/window-mask.png` 로 유리 모양만 남김). 오늘 사진이 없으면 그려 둔 파란 하늘 그대로.
+
 ## 코인 · 꾸미기 · 백업
 
 | 코인 얻기 | 양 |

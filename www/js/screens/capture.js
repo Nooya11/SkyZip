@@ -2,6 +2,7 @@
 import { go, back } from '../nav.js';
 import { slotName } from '../species.js';
 import { DAILY_LIMIT, collect, state, todayBottles } from '../store.js';
+import { luckyBonus } from '../fortune.js';
 import { $, ICON, bottle, esc, hm, toast, wait } from '../ui.js';
 
 export async function render(root) {
@@ -75,12 +76,14 @@ export async function render(root) {
       if (input) memo = input.value.trim();
       const { bottle: b } = await collect({ blob: p.blob, ts: p.ts, slot: p.slot, color: p.color, memo });
       state.pending = null;
+      const lucky = luckyBonus(p.slot);
       if (b) {
         await pour(p, b);
         state.newBottleId = b.id;
       } else {
         toast('사진을 다이어리에 저장했어요');
       }
+      if (lucky) setTimeout(() => toast(`행운의 하늘이에요! 코인 +${lucky}`), b ? 200 : 1600);
       go('home', { replace: true });
     }
   });

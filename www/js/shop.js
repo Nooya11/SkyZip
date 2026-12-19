@@ -2,7 +2,7 @@
 import { db, flags } from './db.js';
 
 // ── 코인 ──
-export const REWARD = { hatch: 10, newSpecies: 50, newHidden: 100, sellBottle: 5, diary: 5 };
+export const REWARD = { hatch: 10, newSpecies: 50, newHidden: 100, sellBottle: 5, diary: 5, lucky: 5 };
 export const coins = () => Number(flags.get('coins') ?? 0);
 export function addCoins(n) {
   const v = Math.max(0, coins() + n);

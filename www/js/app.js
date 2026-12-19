@@ -47,6 +47,8 @@ const App = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.registerPl
 App?.addListener('backButton', () => {
   const cert = document.querySelector('.cert.is-in [data-c="close"]');
   if (cert) return cert.click();
+  const fortune = document.querySelector('.fortune.is-in .fortune__ok');
+  if (fortune) return fortune.click();
   const m = document.querySelector('.modal.is-in');
   if (m) return m.querySelector('[data-i="0"]')?.click();
   const name = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';

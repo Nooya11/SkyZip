@@ -124,6 +124,12 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
 .decor-row i { font-style: normal; display: block; font-family: var(--m); color: var(--ink-2); font-size: 12px; margin-top: 2px; }
 
 /* ── FOR ── */
+.road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.road__card { position: relative; background: #FFFDF8; border-radius: 22px; padding: 26px 22px 24px; box-shadow: 0 12px 26px -22px rgba(56, 51, 44, 0.6); }
+.road__card svg { width: 44px; height: 44px; display: block; margin-bottom: 14px; }
+.road__card b { font-family: var(--t); font-size: 19px; display: block; margin-bottom: 6px; }
+.road__card p { font-size: 15px; line-height: 1.7; margin: 0; color: #4b453d; word-break: keep-all; }
+.road__tag { position: absolute; top: 22px; right: 20px; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose); }
 .forgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
 .for { background: #FFFDF8; border-radius: 22px; padding: 26px 26px 24px; display: flex; gap: 18px; align-items: flex-start; box-shadow: 0 12px 26px -22px rgba(56, 51, 44, 0.6); }
 .for img { width: 70px; flex: none; }
@@ -339,6 +345,7 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     <div class="step__text">
       <h3>하늘을 볼수록,<br>놀이터가 채워져요</h3>
       <p style="font-size:16px">코인으로 꾸미기 템을 모아요. 창문 있는 작은 방에 러그, 쿠션, 책장, 캣타워를 하나씩 들여놓고, 사기 전에 미리 놓아볼 수도 있어요.</p>
+      <p style="font-size:16px">창문 밖에는 오늘 내가 담은 하늘이 비쳐요. 노을을 담은 날엔 방 안에도 노을이 들어요.</p>
       <p style="font-size:16px">놀이터에는 좋아하는 하늘냥이 다섯 마리를 데려올 수 있어요.</p>
     </div>
   </div>
@@ -347,6 +354,20 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     <div><span>새로운 종을 처음 만나면</span></div>
     <div><span>히든 하늘냥이를 만나면</span></div>
     <div><span>오늘을 기록하면</span></div>
+  </div>
+</section>
+
+<!-- 07-2 FORTUNE -->
+<section class="sec" id="s13">
+  <p class="kicker">Bonus · Fortune</p>
+  <h2>하늘냥이가 물어다 주는<br>오늘의 운세</h2>
+  <div class="step" style="margin-top:20px">
+    <div class="step__text">
+      <p>홈 오른쪽 위의 작은 종이를 펼치면, 하늘냥이 한 마리가 오늘의 운세를 물어다 줘요. 일본 신사의 오미쿠지처럼 <b class="hl">하루에 딱 한 장</b>, 그리고 흉은 없어요.</p>
+      <p>운세에는 오늘의 행운의 하늘과 행운의 색이 적혀 있어요. 그 시간대에 하늘을 담으면 코인을 조금 더 받아요. 하늘을 한 번 더 올려다볼 작은 핑계예요.</p>
+      <div class="chips"><span class="chip chip--rose">하루 한 장, 흉은 없어요</span><span class="chip">행운의 하늘 · 행운의 색</span></div>
+    </div>
+    <div class="phones"><div class="phone phone--sm tilt-r"><img src="screens/12-fortune.png" alt=""></div></div>
   </div>
 </section>
 
@@ -361,6 +382,24 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     <div class="for"><img src="assets/cat-insomnia.png" alt=""><div><b>요즘 좀 지쳐서<br>작은 위로가 필요한 분</b><p>잘하지 않아도 되는 앱이에요. 하늘을 한 번 보는 것, 그거면 돼요.</p></div></div>
     <div class="for"><img src="assets/cat-glutton.png" alt=""><div><b>귀여운 것, 모으는 재미를<br>좋아하는 분</b><p>18종 도감, 종마다 다른 얼굴, 별이 붙은 희귀한 아이, 일 년에 하루뿐인 첫눈 하늘냥이까지.</p></div></div>
     <div class="for"><img src="assets/cat-chirp.png" alt=""><div><b>산책하고 햇빛 쬐는 습관을<br>만들고 싶은 분</b><p>새벽 하늘이 필요한 하늘냥이도 있어요. 하늘을 핑계로 한 번 더 밖으로.</p></div></div>
+  </div>
+</section>
+
+<!-- 08-2 ROADMAP -->
+<section class="sec sec--alt" id="s14">
+  <p class="kicker">Coming soon</p>
+  <h2>출시 후에도,<br>하늘냥이는 계속 자라요</h2>
+  <p>지금 준비하고 있는 업데이트예요. 후원해 주신 분들께 가장 먼저 소식을 전할게요.</p>
+  <div class="road">
+    <div class="road__card"><span class="road__tag">업데이트 예정</span>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12a4 4 0 1 1 4 4c-2 0-4 1.4-4 3v2L6 33a3 3 0 0 0 2 5h32a3 3 0 0 0 2-5L24 21" fill="none" stroke="#38332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>하늘냥이 옷 입히기</b><p>모자, 목도리, 비 오는 날의 우비까지. 계절과 날씨에 맞춰 내 하늘냥이를 입혀줘요.</p></div>
+    <div class="road__card"><span class="road__tag">업데이트 예정</span>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="30" rx="5" fill="none" stroke="#38332C" stroke-width="2.4"/><path d="M7 19h34M16 6v8M32 6v8" stroke="#38332C" stroke-width="2.4" stroke-linecap="round"/><rect x="12" y="24" width="7" height="5" rx="1.5" fill="#F2A06C"/><rect x="21" y="24" width="7" height="5" rx="1.5" fill="#8EC5EC"/><rect x="30" y="24" width="7" height="5" rx="1.5" fill="#B9A6D8"/><rect x="12" y="31" width="7" height="5" rx="1.5" fill="#F4D97A"/></svg>
+      <b>캘린더 다이어리</b><p>한 달을 한눈에. 날마다 그날 담은 하늘의 색으로 칸이 채워져요.</p></div>
+    <div class="road__card"><span class="road__tag">업데이트 예정</span>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V22a16 16 0 0 1 32 0v18Z" fill="none" stroke="#38332C" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 6v34M8 24h32" stroke="#38332C" stroke-width="2.4"/><path d="M4 40h40" stroke="#38332C" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <b>꾸미기 템 · 새로운 방</b><p>작은 방에 놓을 새 가구들, 그리고 시골집 툇마루나 첫눈 내린 코타츠 같은 새로운 공간도 열려요.</p></div>
   </div>
 </section>
 

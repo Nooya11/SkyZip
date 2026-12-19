@@ -1,8 +1,8 @@
 // 보관함 ⇄ 놀이터 (옆으로 넘기기)
 import { back, go } from '../nav.js';
 import { slotName, speciesById } from '../species.js';
-import { boltagus, freeBottles, pet, state } from '../store.js';
-import { $, $$, COIN, ICON, bottle, esc, face, josa, modal, rareMark, shortDate, toast } from '../ui.js';
+import { boltagus, freeBottles, pet, photos, state } from '../store.js';
+import { $, $$, COIN, ICON, bottle, dateKey, esc, face, josa, modal, rareMark, shortDate, toast } from '../ui.js';
 import { lookOf } from '../look.js';
 import { DECOR, PLAY_MAX, REWARD, buy, coins, decorById, owned, placed, playIds, sellBottle, setPlayIds, togglePlaced } from '../shop.js';
 import { ART } from '../decor-art.js';
@@ -53,6 +53,7 @@ export async function render(root, [page]) {
 
       <section class="pager__page playground">
         <div class="playground__scene">
+          <div class="playground__window" hidden></div>
           <div class="playground__decor"></div>
           <div class="playground__field"></div>
           ${bols.length ? '' : '<p class="empty playground__empty">여기는 하늘냥이들이 노는 곳이에요.<br>아직은 조용하네요.</p>'}
@@ -182,6 +183,18 @@ export async function render(root, [page]) {
   let stopPlay = playground(field, ids.map((id) => bols.find((b) => b.id === id)));
   const replay = () => { stopPlay(); stopPlay = playground(field, playIds().map((id) => bols.find((b) => b.id === id)).filter(Boolean)); };
 
+  // ── 창문: 오늘 채집한 하늘이 비친다 (오늘 사진이 없으면 그려 둔 파란 하늘 그대로) ──
+  let skyUrl = null;
+  const today = (await photos()).filter((ph) => ph.date === dateKey() && ph.blob);
+  if (today.length) {
+    const last = today[today.length - 1];
+    skyUrl = URL.createObjectURL(last.blob);
+    const win = $('.playground__window', root);
+    win.style.backgroundImage = `url("${skyUrl}")`;
+    win.title = `오늘 ${slotName(last.slot)}의 하늘`;
+    win.hidden = false;
+  }
+
   // ── 꾸미기 · 친구들 시트 ──
   const pg = $('.playground', root);
   const sheet = $('.sheet', root);
@@ -266,7 +279,7 @@ export async function render(root, [page]) {
   });
   drawDecor();
 
-  return () => { stopPlay(); document.removeEventListener('coins', onCoins); };
+  return () => { stopPlay(); document.removeEventListener('coins', onCoins); if (skyUrl) URL.revokeObjectURL(skyUrl); };
 }
 
 // 하늘냥이들이 어슬렁거리는 곳. 톡 치면 쓰다듬기, 옆으로 끌면 볼이 쭈욱 늘어난다.
