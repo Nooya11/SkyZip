@@ -580,30 +580,17 @@ svg { display: block; }
 .mini-drop.is-empty { background: none; border: 1.5px dashed rgba(246, 241, 230, 0.4); }
 
 .playground { overflow: hidden; position: relative; background: var(--paper-3); }
-/* 하늘은 더 맑게, 바닥은 더 넓게 (지평선 40%) */
+/* 하늘냥이 방 — 벽과 마루가 만나는 선이 40% */
 .playground__scene {
   position: absolute; inset: 0; overflow: hidden;
-  background: linear-gradient(#D6E6F3, #EEF3F4 34%, #F6F1E4 40%, #EFE5CF 40.4%, #E8DCC1 75%, #E2D4B6);
+  background: #EBBCA8 url(../img/decor/room.jpg) 0 0 / 100% 100% no-repeat; /* 손그림 방: 벽·창문(위 40%) + 마루 */
   transform-origin: 50% 0; transition: transform 0.35s var(--ease-soft, ease), border-radius 0.35s, box-shadow 0.35s;
 }
-.playground__scene::after { /* 지평선 풀숲 */
-  content: ''; position: absolute; left: 0; right: 0; top: 39%; height: 10px;
-  background: radial-gradient(circle at 10px 10px, #CFD8B6 9px, transparent 10px) 0 0 / 22px 10px repeat-x; opacity: 0.8;
-}
 .playground.is-sheet .playground__scene { transform: scale(0.58); border-radius: 22px; box-shadow: 0 16px 30px -18px rgba(56, 51, 44, 0.6); }
-.playground__sky::before, .playground__sky::after { /* 느리게 흐르는 구름 */
-  content: ''; position: absolute; top: 14%; left: -30%;
-  width: 120px; height: 60px; border-radius: 60px;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: 40px -18px 0 6px rgba(255, 255, 255, 0.55);
-  animation: drift 40s linear infinite;
-}
-.playground__sky::after { top: 28%; animation-duration: 60s; animation-delay: -25s; transform: scale(0.7); }
-@keyframes drift { to { left: 120%; } }
 .playground__field { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-b) + 96px); height: 40%; z-index: 2; }
 .playground__decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .decor { position: absolute; left: var(--x); width: var(--w); transform: translateX(-50%); transition: opacity 0.3s; }
-.decor svg { width: 100%; height: auto; overflow: visible; }
+.decor img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
 .decor--floor { bottom: calc(100% - var(--y)); }
 .decor--sky { top: var(--y); }
 .decor.is-preview { opacity: 0.62; animation: preview 1.4s ease-in-out infinite; }
@@ -640,7 +627,7 @@ svg { display: block; }
   transition: border-color 0.2s, background 0.2s;
 }
 .item__art { height: 52px; width: 100%; display: flex; align-items: center; justify-content: center; }
-.item__art svg { max-height: 52px; max-width: 70%; width: auto; height: auto; }
+.item__art img { max-height: 52px; max-width: 80%; width: auto; height: auto; object-fit: contain; }
 .item--cat .item__art { height: 64px; }
 .item__name { font-size: 12px; text-align: center; line-height: 1.25; }
 .item__price, .item__tag { font-size: 11.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 2px; font-family: var(--f-stamp); }

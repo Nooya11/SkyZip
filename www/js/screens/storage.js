@@ -53,7 +53,6 @@ export async function render(root, [page]) {
 
       <section class="pager__page playground">
         <div class="playground__scene">
-          <div class="playground__sky"></div>
           <div class="playground__decor"></div>
           <div class="playground__field"></div>
           ${bols.length ? '' : '<p class="empty playground__empty">여기는 하늘냥이들이 노는 곳이에요.<br>아직은 조용하네요.</p>'}
@@ -191,8 +190,8 @@ export async function render(root, [page]) {
   const drawDecor = () => {
     const on = placed();
     const list = preview && !on.includes(preview) ? [...on, preview] : on;
-    $('.playground__decor', root).innerHTML = list.map((id) => {
-      const d = decorById(id);
+    $('.playground__decor', root).innerHTML = list.map(decorById).filter(Boolean).sort((a, b) => a.z - b.z).map((d) => {
+      const id = d.id;
       return `<div class="decor decor--${d.layer} ${id === preview && !owned().includes(id) ? 'is-preview' : ''}"
         style="--x:${d.x}%;--y:${d.y}%;--w:${d.w}%">${ART[id]}</div>`;
     }).join('');

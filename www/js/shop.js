@@ -20,27 +20,33 @@ export async function sellBottle(id) {
   return true;
 }
 
-// ── 꾸미기 템 ── (x, y: 놀이터 안 위치 %, y 는 위에서부터 / layer: sky 하늘 · floor 바닥)
+// ── 꾸미기 템 ── (x: 가운데 %, y: 아래끝 % (위에서부터), w: 너비 % — 손그림 원본 924×2000 캔버스 자리 그대로)
+// z 가 작을수록 아래에 깔린다 (러그가 맨 아래)
 export const DECOR = [
-  { id: 'zabuton', name: '툇마루 방석', price: 40, x: 14, y: 84, w: 18, layer: 'floor', desc: '낮잠 자리 1순위' },
-  { id: 'yarn', name: '털실 공', price: 40, x: 70, y: 90, w: 10, layer: 'floor', desc: '굴리면 어딘가로 가버려요' },
-  { id: 'watermelon', name: '수박 한 조각', price: 50, x: 44, y: 92, w: 13, layer: 'floor', desc: '여름 하늘 맛' },
-  { id: 'katori', name: '모기향', price: 60, x: 88, y: 80, w: 10, layer: 'floor', desc: '시골 여름밤 냄새' },
-  { id: 'sunflower', name: '해바라기', price: 80, x: 6, y: 66, w: 13, layer: 'floor', desc: '하늘만 바라보는 꽃' },
-  { id: 'box', name: '종이 상자', price: 100, x: 78, y: 66, w: 19, layer: 'floor', desc: '들어가 보고 싶어지는 크기' },
-  { id: 'furin', name: '풍경', price: 120, x: 22, y: 8, w: 10, layer: 'sky', desc: '바람이 불면 딸랑' },
-  { id: 'lights', name: '별 전구 줄', price: 180, x: 50, y: 3, w: 100, layer: 'sky', desc: '밤이 오면 반짝' },
-  { id: 'postbox', name: '빨간 우체통', price: 200, x: 90, y: 50, w: 13, layer: 'floor', desc: '하늘에 보내는 편지' },
-  { id: 'busstop', name: '시골 버스 정류장', price: 300, x: 8, y: 44, w: 14, layer: 'floor', desc: '하루에 두 번 오는 버스' },
-  { id: 'toro', name: '돌 등롱', price: 380, x: 64, y: 46, w: 13, layer: 'floor', desc: '신사 가는 길' },
-  { id: 'vending', name: '자판기', price: 550, x: 36, y: 42, w: 17, layer: 'floor', desc: '논길 끝에 하나쯤 있는' },
+  { id: 'yarn', name: '털실 공', price: 40, x: 21.2, y: 77.6, w: 29.4, z: 3, layer: 'floor', desc: '굴리면 어딘가로 가버려요' },
+  { id: 'bowls', name: '밥그릇과 물그릇', price: 60, x: 76.5, y: 83.0, w: 32.3, z: 3, layer: 'floor', desc: '오늘도 남김없이' },
+  { id: 'rug', name: '발도장 러그', price: 90, x: 49.4, y: 71.5, w: 73.9, z: 0, layer: 'floor', desc: '누가 먼저 밟고 지나갔을까' },
+  { id: 'cushion', name: '하늘색 쿠션', price: 120, x: 77.6, y: 53.1, w: 37.4, z: 2, layer: 'floor', desc: '하늘 한 조각을 베고 자요' },
+  { id: 'bookshelf', name: '작은 책장', price: 220, x: 83.3, y: 44.5, w: 33.4, z: 1, layer: 'floor', desc: '읽지는 않지만 기대기 좋아요' },
+  { id: 'tower', name: '캣타워', price: 320, x: 20.1, y: 44.1, w: 37.4, z: 1, layer: 'floor', desc: '꼭대기에선 하늘이 조금 더 가까워요' },
 ];
 export const decorById = (id) => DECOR.find((d) => d.id === id);
 
 const list = (k) => { try { return JSON.parse(flags.get(k) || '[]'); } catch { return []; } };
 const save = (k, v) => flags.set(k, JSON.stringify(v));
 
-export const owned = () => list('decorOwned');
+// 예전 꾸미기 템(첫 시안)은 사라졌으니, 산 만큼 코인으로 돌려준다 (한 번만)
+const OLD_PRICE = { zabuton: 40, yarn: 0, watermelon: 50, katori: 60, sunflower: 80, box: 100, furin: 120, lights: 180, postbox: 200, busstop: 300, toro: 380, vending: 550 };
+if (!flags.get('decorV2')) {
+  const old = list('decorOwned');
+  const back = old.reduce((n, id) => n + (OLD_PRICE[id] ?? 0), 0);
+  save('decorOwned', old.filter((id) => decorById(id)));
+  save('decorPlaced', list('decorPlaced').filter((id) => decorById(id)));
+  flags.set('decorV2', '1');
+  if (back) flags.set('coins', coins() + back);
+}
+
+export const owned = () => list('decorOwned').filter((id) => decorById(id));
 export const placed = () => list('decorPlaced').filter((id) => owned().includes(id));
 export function buy(id) {
   const d = decorById(id);
