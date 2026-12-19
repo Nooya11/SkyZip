@@ -685,6 +685,8 @@ svg { display: block; }
 .item__tag { font-family: var(--f-body); }
 .item__buy { font-size: 11.5px; display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 999px; background: var(--rose); color: var(--paper-2); }
 .item.is-locked .item__art { opacity: 0.55; filter: saturate(0.6); }
+.item--backer { background: linear-gradient(160deg, #FFF7DC, var(--paper)); }
+.item__price--backer { color: #A8781E; font-size: 11px; }
 .item.is-on { border-color: var(--rose); background: var(--rose-soft, #F1E4E6); }
 .item.is-on .item__tag { color: var(--rose); }
 .item.is-preview { border: 1.5px dashed #D9A441; background: #FBF1DA; }
@@ -715,7 +717,7 @@ svg { display: block; }
 @keyframes say { 0% { opacity: 0; transform: translateY(6px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .heart { position: absolute; top: 10px; color: var(--rose); font-size: 18px; pointer-events: none; animation: heart 1.1s ease-out forwards; }
 @keyframes heart { to { transform: translate(var(--dx), -70px) scale(1.4); opacity: 0; } }
-.playground__empty { position: absolute; left: 0; right: 0; top: 36%; }
+.playground__empty { position: absolute; left: 0; right: 0; top: 58%; z-index: 2; }
 .dex-btn {
   width: 62px; height: 62px; border-radius: 50%;
   background: var(--paper-2);

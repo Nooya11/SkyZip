@@ -218,16 +218,17 @@ export async function render(root, [page]) {
       grid.innerHTML = DECOR.map((d) => {
         const own = has.includes(d.id);
         const state = own ? (on.includes(d.id) ? 'is-on' : '') : (preview === d.id ? 'is-preview' : 'is-locked');
-        return `<button class="item ${state}" data-item="${d.id}">
+        return `<button class="item ${state} ${d.backer ? 'item--backer' : ''}" data-item="${d.id}">
           <span class="item__art">${ART[d.id]}</span>
           <span class="item__name">${d.name}</span>
           ${own ? `<span class="item__tag">${on.includes(d.id) ? '놓는 중' : '보관 중'}</span>`
-            : preview === d.id ? `<span class="item__buy" data-buy="${d.id}">${COIN}${d.price} 사기</span>`
-              : `<span class="item__price">${COIN}${d.price}</span>`}
+            : d.backer ? '<span class="item__price item__price--backer">후원자 전용</span>'
+              : preview === d.id ? `<span class="item__buy" data-buy="${d.id}">${COIN}${d.price} 사기</span>`
+                : `<span class="item__price">${COIN}${d.price}</span>`}
         </button>`;
       }).join('');
       const p = preview && decorById(preview);
-      if (p) $('.sheet__hint', sheet).textContent = `미리보기 · ${p.name} — ${p.desc}`;
+      if (p) $('.sheet__hint', sheet).textContent = p.backer ? `미리보기 · ${p.name} — 펀딩 후원자분들께 선물로 드려요` : `미리보기 · ${p.name} — ${p.desc}`;
     } else {
       $('.sheet__title', sheet).textContent = `놀이터 친구들 ${playIds().length}/${PLAY_MAX}`;
       $('.sheet__hint', sheet).textContent = `놀이터에 나올 아이를 ${PLAY_MAX}마리까지 골라요.`;

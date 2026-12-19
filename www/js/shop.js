@@ -29,6 +29,8 @@ export const DECOR = [
   { id: 'cushion', name: '하늘색 쿠션', price: 120, x: 77.6, y: 53.1, w: 37.4, z: 2, layer: 'floor', desc: '하늘 한 조각을 베고 자요' },
   { id: 'bookshelf', name: '작은 책장', price: 220, x: 83.3, y: 44.5, w: 33.4, z: 1, layer: 'floor', desc: '읽지는 않지만 기대기 좋아요' },
   { id: 'tower', name: '캣타워', price: 320, x: 20.1, y: 44.1, w: 37.4, z: 1, layer: 'floor', desc: '꼭대기에선 하늘이 조금 더 가까워요' },
+  // 후원자 전용 — 살 수 없고, 펀딩 후원자에게 선물로 열린다 (창턱 위 자리)
+  { id: 'trophy', name: '1기 채집가 트로피', price: 0, backer: true, x: 53.2, y: 31.4, w: 11.3, z: 1, layer: 'floor', desc: '하늘냥이 ZIP을 처음 함께 키워준 분께' },
 ];
 export const decorById = (id) => DECOR.find((d) => d.id === id);
 
@@ -46,11 +48,20 @@ if (!flags.get('decorV2')) {
   if (back) flags.set('coins', coins() + back);
 }
 
-export const owned = () => list('decorOwned').filter((id) => decorById(id));
+// 후원자 표시 (지급 방식은 출시 때 정함 — 지금은 테스트 모드에서 켤 수 있다)
+export const isBacker = () => flags.get('backer') === '1';
+export function setBacker(on) {
+  flags.set('backer', on ? '1' : '0');
+  const extra = DECOR.filter((d) => d.backer).map((d) => d.id);
+  if (on) save('decorPlaced', [...new Set([...list('decorPlaced'), ...extra])]); // 받자마자 놓아준다
+}
+
+export const owned = () => [...list('decorOwned').filter((id) => decorById(id) && !decorById(id).backer),
+  ...(isBacker() ? DECOR.filter((d) => d.backer).map((d) => d.id) : [])];
 export const placed = () => list('decorPlaced').filter((id) => owned().includes(id));
 export function buy(id) {
   const d = decorById(id);
-  if (!d || owned().includes(id) || coins() < d.price) return false;
+  if (!d || d.backer || owned().includes(id) || coins() < d.price) return false;
   addCoins(-d.price);
   save('decorOwned', [...owned(), id]);
   save('decorPlaced', [...placed(), id]); // 사면 바로 놓아준다
