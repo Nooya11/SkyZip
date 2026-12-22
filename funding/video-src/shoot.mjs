@@ -34,7 +34,7 @@ const shot = async (n, wait = 900) => { await p.waitForTimeout(wait); await p.sc
 
 await p.goto(URL);
 await p.evaluate(() => { localStorage.clear(); indexedDB.deleteDatabase('haneul-chaejip'); });
-await p.evaluate(() => { localStorage.setItem('hc.onboarded', '1'); localStorage.setItem('hc.debug', '1'); localStorage.setItem('hc.debugSlot', 'evening'); localStorage.setItem('hc.guideShown', '1'); });
+await p.evaluate(() => { localStorage.setItem('hc.onboarded', '1'); localStorage.setItem('hc.debug', '1'); localStorage.setItem('hc.debugSlot', 'evening'); localStorage.setItem('hc.guideShown', '1'); localStorage.setItem('hc.pro', '1'); });
 await p.reload(); await p.waitForTimeout(800);
 
 // ── 데이터 심기 ──

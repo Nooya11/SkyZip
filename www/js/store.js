@@ -2,7 +2,7 @@
 import { db, flags, uid } from './db.js';
 import { blend } from './color.js';
 import { firstSnowDay, judge, posesOf, slotOf, speciesById } from './species.js';
-import { PLAY_MAX, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
+import { playMax, REWARD, addCoins, playIds, setPlayIds } from './shop.js';
 import { rollLook } from './look.js';
 import { dateKey } from './ui.js';
 
@@ -102,7 +102,7 @@ export async function hatch({ bottles: list, species, color, look }, name) {
   bol.reward = REWARD.hatch + (isNew ? (speciesById(species).kind === 'hidden' ? REWARD.newHidden : REWARD.newSpecies) : 0);
   addCoins(bol.reward);
   // 놀이터 자리가 남아 있으면 바로 데려간다
-  if (playIds().length < PLAY_MAX) setPlayIds([...playIds(), bol.id]);
+  if (playIds().length < playMax()) setPlayIds([...playIds(), bol.id]);
   return bol;
 }
 

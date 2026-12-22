@@ -26,6 +26,7 @@ export function mountDebug() {
     <button data-d="twins">같은 종 3마리 태어나기</button>
     <button data-d="coins">코인 +500</button>
     <button data-d="backer">후원자 켜기/끄기</button>
+    <button data-d="pro">Pro 켜기/끄기</button>
     <button data-d="off">테스트 모드 끄기</button>
     <button data-d="reset">전체 초기화</button>`;
   document.body.append(el);
@@ -79,6 +80,7 @@ export function mountDebug() {
       location.reload();
     }
     if (d === 'coins') { const { addCoins } = await import('./shop.js'); addCoins(500); }
+    if (d === 'pro') { const { flags } = await import('./db.js'); flags.set('pro', flags.get('pro') === '1' ? '0' : '1'); location.reload(); }
     if (d === 'backer') { const { isBacker, setBacker } = await import('./shop.js'); setBacker(!isBacker()); location.reload(); }
     if (d === 'off') { flags.set('debug', '0'); location.replace(location.pathname + '#/home'); location.reload(); }
     if (d === 'reset' && confirm('모든 데이터를 지울까요?')) {

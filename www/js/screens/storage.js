@@ -4,7 +4,7 @@ import { slotName, speciesById } from '../species.js';
 import { boltagus, freeBottles, pet, photos, state } from '../store.js';
 import { $, $$, COIN, ICON, bottle, dateKey, esc, face, josa, modal, rareMark, shortDate, toast } from '../ui.js';
 import { lookOf } from '../look.js';
-import { DECOR, PLAY_MAX, REWARD, buy, coins, decorById, owned, placed, playIds, sellBottle, setPlayIds, togglePlaced } from '../shop.js';
+import { DECOR, playMax, REWARD, buy, coins, decorById, owned, placed, playIds, sellBottle, setPlayIds, togglePlaced } from '../shop.js';
 import { ART } from '../decor-art.js';
 import { FORTUNE_ICON, fortuneOf, openFortune, seenToday } from '../fortune.js';
 
@@ -179,7 +179,7 @@ export async function render(root, [page]) {
 
   // ── 놀이터 ──
   let ids = playIds().filter((id) => bols.some((b) => b.id === id));
-  if (!ids.length && bols.length) { ids = bols.slice(-PLAY_MAX).map((b) => b.id); setPlayIds(ids); }
+  if (!ids.length && bols.length) { ids = bols.slice(-playMax()).map((b) => b.id); setPlayIds(ids); }
   const field = $('.playground__field', root);
   let stopPlay = playground(field, ids.map((id) => bols.find((b) => b.id === id)));
   const replay = () => { stopPlay(); stopPlay = playground(field, playIds().map((id) => bols.find((b) => b.id === id)).filter(Boolean)); };
@@ -231,8 +231,8 @@ export async function render(root, [page]) {
       const p = preview && decorById(preview);
       if (p) $('.sheet__hint', sheet).textContent = p.backer ? `미리보기 · ${p.name} — 펀딩 후원자분들께 선물로 드려요` : `미리보기 · ${p.name} — ${p.desc}`;
     } else {
-      $('.sheet__title', sheet).textContent = `놀이터 친구들 ${playIds().length}/${PLAY_MAX}`;
-      $('.sheet__hint', sheet).textContent = `놀이터에 나올 아이를 ${PLAY_MAX}마리까지 골라요.`;
+      $('.sheet__title', sheet).textContent = `놀이터 친구들 ${playIds().length}/${playMax()}`;
+      $('.sheet__hint', sheet).textContent = `놀이터에 나올 아이를 ${playMax()}마리까지 골라요.`;
       const pick = playIds();
       grid.innerHTML = bols.length ? bols.slice().reverse().map((b) => `<button class="item item--cat ${pick.includes(b.id) ? 'is-on' : ''}" data-cat="${b.id}">
           <span class="item__art">${face(lookOf(b), { size: 'sm' })}</span>
@@ -274,7 +274,7 @@ export async function render(root, [page]) {
     if (cat) {
       const pick = playIds();
       if (pick.includes(cat)) setPlayIds(pick.filter((x) => x !== cat));
-      else if (pick.length >= PLAY_MAX) return toast(`놀이터에는 ${PLAY_MAX}마리까지 나올 수 있어요`);
+      else if (pick.length >= playMax()) return toast(`놀이터에는 ${playMax()}마리까지 나올 수 있어요`);
       else setPlayIds([...pick, cat]);
       drawSheet(); replay();
     }

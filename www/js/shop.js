@@ -73,7 +73,10 @@ export function togglePlaced(id) {
   return !on;
 }
 
-// ── 놀이터에 나올 하늘냥이 (최대 5) ──
-export const PLAY_MAX = 5;
-export const playIds = () => list('playIds');
-export const setPlayIds = (ids) => save('playIds', ids.slice(0, PLAY_MAX));
+// ── Pro: 1기 채집가(후원자)는 평생 Pro ──
+export const isPro = () => flags.get('pro') === '1' || isBacker();
+
+// ── 놀이터에 나올 하늘냥이 (무료 3 · Pro 5) ──
+export const playMax = () => (isPro() ? 5 : 3);
+export const playIds = () => list('playIds').slice(0, playMax());
+export const setPlayIds = (ids) => save('playIds', ids.slice(0, playMax()));
