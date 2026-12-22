@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하늘냥이 ZIP 썸네일</title>
+<link rel="stylesheet" href="../www/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=block">
+<style>
+:root { --paper:#F6F1E6; --paper-2:#ECE6D9; --ink:#38332C; --ink-2:#7A7067; --rose:#936070;
+  --t:'Gowun Batang',serif; --b:'Noto Sans KR',sans-serif; --h:'Gaegu',cursive; --m:'Cutive Mono',monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#ccc; font-family:var(--b); color:var(--ink); word-break:keep-all; }
+.sq { width:800px; height:800px; position:relative; overflow:hidden; margin:0 auto 20px; }
+.phone { position:absolute; padding:8px; border-radius:36px; background:#2B2723;
+  box-shadow:0 30px 50px -24px rgba(56,51,44,.6), inset 0 0 0 1.5px #4a443c; }
+.phone img { display:block; width:100%; border-radius:29px; }
+.cat { position:absolute; filter:drop-shadow(0 12px 14px rgba(56,40,60,.3)); }
+.sky { color:#FFF8EE; background:linear-gradient(180deg,#2E3566 0%,#5E5490 28%,#A97399 52%,#E6927A 72%,#F6C38E 88%,#F8DDB0 100%); }
+.sky canvas { position:absolute; inset:0; width:100%; height:100%; }
+.k { font-family:var(--h); font-size:25px; opacity:.92; }
+.title { font-family:var(--t); font-weight:700; font-size:72px; line-height:1.1; text-shadow:0 4px 24px rgba(40,30,70,.35); }
+.sub { font-family:var(--t); font-size:24px; }
+.copy { position:absolute; left:0; right:0; text-align:center; }
+.paper { background:var(--paper); }
+.paper2 { background:var(--paper-2); }
+.h2 { font-family:var(--t); font-weight:700; font-size:44px; line-height:1.35; }
+.kick { font-family:var(--m); font-size:15px; letter-spacing:.2em; color:var(--rose); }
+.note { font-size:19px; color:var(--ink-2); }
+.arrow { position:absolute; font-family:var(--h); font-size:30px; color:var(--rose); }
+.grid { position:absolute; left:50px; right:50px; top:255px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px 10px; }
+.grid div { display:flex; flex-direction:column; align-items:center; }
+.grid img { width:150px; height:150px; object-fit:contain; filter:drop-shadow(0 6px 8px rgba(56,40,60,.18)); }
+.grid span { font-family:var(--h); font-size:19px; color:var(--ink-2); margin-top:-4px; }
+.badge { position:absolute; left:0; right:0; text-align:center; }
+.badge span { display:inline-block; background:#C46256; color:#FFFAF4; font-weight:700; font-size:22px; padding:8px 22px; border-radius:999px; }
+.glow { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(255,226,160,.9), rgba(255,226,160,0) 68%); }
+</style>
+</head>
+<body>
+
+<!-- T1 대표 (글자 있음) -->
+<section class="sq sky" id="t1">
+  <canvas width="1600" height="1600"></canvas>
+  <div class="copy" style="top:58px">
+    <p class="k">하늘을 채집하는 고양이 다이어리</p>
+    <h1 class="title" style="margin-top:6px">하늘냥이 ZIP</h1>
+    <p class="sub" style="margin-top:12px">오늘, 하늘 한 번 올려다봤나요?</p>
+  </div>
+  <div class="phone" style="width:290px;left:255px;top:330px"><img src="screens/01-home.png" alt=""></div>
+  <img class="cat" src="assets/cat-firstsnow.png" style="width:170px;left:40px;top:560px;transform:rotate(-8deg)">
+  <img class="cat" src="assets/cat-day.png" style="width:118px;left:96px;top:390px;transform:rotate(-4deg)">
+  <img class="cat" src="assets/cat-glutton.png" style="width:150px;right:52px;top:380px;transform:rotate(7deg)">
+  <img class="cat" src="assets/cat-glow.png" style="width:140px;right:70px;top:600px">
+</section>
+
+<!-- T1b 대표 (글자 없음) -->
+<section class="sq sky" id="t1b">
+  <canvas width="1600" height="1600"></canvas>
+  <div class="phone" style="width:330px;left:235px;top:120px"><img src="screens/01-home.png" alt=""></div>
+  <img class="cat" src="assets/cat-firstsnow.png" style="width:190px;left:30px;top:520px;transform:rotate(-8deg)">
+  <img class="cat" src="assets/cat-day.png" style="width:130px;left:80px;top:200px;transform:rotate(-4deg)">
+  <img class="cat" src="assets/cat-glutton.png" style="width:165px;right:40px;top:230px;transform:rotate(7deg)">
+  <img class="cat" src="assets/cat-glow.png" style="width:155px;right:60px;top:540px">
+</section>
+
+<!-- T2 하늘 → 고양이 -->
+<section class="sq paper" id="t2">
+  <div class="copy" style="top:58px">
+    <p class="kick">HOW IT WORKS</p>
+    <h2 class="h2" style="margin-top:12px">하늘을 담으면<br>고양이가 태어나요</h2>
+  </div>
+  <div class="phone" style="width:250px;left:110px;top:270px;transform:rotate(-4deg)"><img src="screens/02-capture.png" alt=""></div>
+  <div class="phone" style="width:250px;right:110px;top:300px;transform:rotate(4deg)"><img src="screens/10-birth.png" alt=""></div>
+  <p class="arrow" style="left:372px;top:470px">→</p>
+</section>
+
+<!-- T3 도감 -->
+<section class="sq paper2" id="t3">
+  <div class="copy" style="top:58px">
+    <p class="kick">SKY CAT COLLECTION</p>
+    <h2 class="h2" style="margin-top:12px">하늘마다 다른 아이,<br>18종의 하늘냥이</h2>
+  </div>
+  <div class="grid">
+    <div><img src="assets/cat-chirp.png"></div>
+    <div><img src="assets/cat-day.png"></div>
+    <div><img src="assets/cat-glutton.png"></div>
+    <div><img src="assets/cat-firstsnow.png"></div>
+    <div><img src="assets/cat-glow.png"></div>
+    <div><img src="assets/cat-sleepy.png"></div>
+    <div><img src="assets/cat-diligent.png"></div>
+    <div><img src="assets/cat-insomnia.png"></div>
+    <div><img src="assets/cat-offwork.png"></div>
+    <div><img src="assets/cat-design-5.png"></div>
+    <div><img src="assets/icon-cat-rainbow.png" style="width:128px;height:128px"></div>
+    <div><img src="assets/icon-cat-mystery.png" style="width:132px;height:132px"></div>
+  </div>
+</section>
+
+<!-- T4 놀이터 -->
+<section class="sq paper" id="t4">
+  <div class="copy" style="top:58px">
+    <p class="kick">PLAYGROUND</p>
+    <h2 class="h2" style="margin-top:12px">모은 아이들과<br>나만의 방을 꾸며요</h2>
+  </div>
+  <div class="phone" style="width:270px;left:265px;top:285px"><img src="screens/05-playground.png" alt=""></div>
+  <img class="cat" src="../www/img/decor/yarn.webp" style="width:150px;left:70px;top:560px;transform:rotate(-6deg)">
+  <img class="cat" src="../www/img/decor/cushion.webp" style="width:170px;right:50px;top:380px;transform:rotate(5deg)">
+  <img class="cat" src="../www/img/decor/bowls.webp" style="width:160px;right:60px;top:640px">
+  <img class="cat" src="../www/img/decor/tower.webp" style="width:120px;left:90px;top:300px">
+</section>
+
+<!-- T5 1기 한정 -->
+<section class="sq sky" id="t5">
+  <canvas width="1600" height="1600"></canvas>
+  <div class="copy" style="top:58px">
+    <p class="k">이번 펀딩에서만</p>
+    <h2 class="h2" style="margin-top:8px;color:#FFF8EE;text-shadow:0 4px 20px rgba(40,30,70,.35)">1기 하늘 채집가<br>금빛 트로피</h2>
+  </div>
+  <div class="glow" style="width:520px;height:520px;left:140px;top:250px"></div>
+  <img class="cat" src="assets/trophy.webp" style="width:190px;left:180px;top:330px;transform:rotate(-4deg)">
+  <div class="phone" style="width:215px;right:125px;top:250px;transform:rotate(4deg)"><img src="screens/13-trophy.png" alt=""></div>
+  <p class="badge" style="bottom:56px"><span>출시 예정가보다 최대 53% 할인</span></p>
+</section>
+
+<script>
+  for (const cv of document.querySelectorAll('.sky canvas')) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height;
+    let s = 11; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(255,250,235,${0.25 + r() * 0.6})`; x.beginPath(); x.arc(r() * W, r() * H * 0.36, r() * 2.4 + 0.6, 0, 7); x.fill(); }
+    x.filter = 'blur(14px)';
+    for (const [cx, cy, sc] of [[200, 1150, 1], [1420, 1000, 1.1], [1250, 1450, 0.9], [330, 1500, 1]]) {
+      for (let j = 0; j < 8; j++) { const px = cx + (r() - 0.5) * 300 * sc, py = cy + (r() - 0.5) * 60 * sc, pr = (60 + r() * 60) * sc;
+        const g = x.createRadialGradient(px, py - pr * 0.3, 4, px, py, pr); g.addColorStop(0, 'rgba(255,214,190,0.8)'); g.addColorStop(1, 'rgba(255,200,180,0)');
+        x.fillStyle = g; x.save(); x.translate(px, py); x.scale(1.8, 1); x.beginPath(); x.arc(0, 0, pr, 0, 7); x.restore(); x.fill(); } }
+  }
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
