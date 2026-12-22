@@ -19,6 +19,20 @@ body { font-family: var(--b); color: var(--ink); -webkit-font-smoothing: antiali
 .sec { width: 860px; margin: 0 auto; position: relative; overflow: hidden; background: var(--paper); padding: 96px 70px; }
 .sec--alt { background: var(--paper-2); }
 .cmp { margin-top: 30px; background: #FFFDF8; border-radius: 22px; padding: 10px 30px 18px; box-shadow: 0 18px 30px -26px rgba(56,51,44,.5); }
+.first { margin-top: 26px; background: #FBF1DA; border-radius: 24px; padding: 30px 32px 30px; border: 1.5px solid #E9D3A2; }
+.first__k { margin: 0; font-family: var(--h); font-size: 20px; color: #A87B2A; }
+.first h3 { margin: 8px 0 8px; font-family: var(--t); font-size: 26px; }
+.first__lead { margin: 0 0 20px; font-size: 16px; color: var(--ink-2); }
+.first__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.first__card { background: #FFFDF8; border-radius: 18px; padding: 20px 20px 18px; text-align: center; }
+.first__card img { height: 120px; display: block; margin: 0 auto 10px; filter: drop-shadow(0 8px 10px rgba(120,90,20,.25)); }
+.first__card b { display: block; font-family: var(--t); font-size: 19px; margin-bottom: 6px; }
+.first__card p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+.credit { height: 120px; margin: 0 auto 10px; width: 210px; border-radius: 12px; background: #2E3566; color: #F6F1E6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.credit small { font-size: 10.5px; opacity: .75; }
+.credit span { font-family: var(--t); font-size: 14px; color: #F3D48B; margin-bottom: 2px; }
+.credit em { font-style: normal; font-size: 12.5px; opacity: .55; }
+.credit em.me { opacity: 1; color: #fff; font-weight: 700; background: rgba(243,212,139,.25); padding: 0 10px; border-radius: 6px; }
 .price { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
 .price div { flex: 1; background: #FFFDF8; border-radius: 18px; padding: 16px 22px; }
 .price div.me { background: var(--rose); color: #FFF8EE; }
@@ -477,6 +491,15 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     <tr><td>Pro에게만 찾아오는 특별한 하늘냥이 스킨</td><td class="pro">✓</td></tr>
     <tr><td>인앱 구매 할인</td><td class="pro">✓</td></tr>
   </table></div>
+  <div class="first">
+    <p class="first__k">같은 Pro라도, 1기는 달라요</p>
+    <h3>하늘냥이 ZIP을 함께 만들어주신 분</h3>
+    <p class="first__lead">이 앱은 1기 하늘 채집가분들의 후원으로 세상에 나와요. 그 마음이 앱 안에 오래 남도록, 1기에게만 두 가지를 더 드려요.</p>
+    <div class="first__row">
+      <div class="first__card"><img src="assets/trophy.webp" alt=""><b>1기 하늘 채집가 트로피</b><p>놀이터 창턱에 놓이는 금빛 하늘냥이. 구독으로도, 코인으로도 얻을 수 없어요.</p></div>
+      <div class="first__card"><div class="credit"><small>하늘냥이 ZIP을 함께 만든 사람들</small><span>1기 하늘 채집가</span><em>○○○</em><em>○○○</em><em class="me">내 이름</em></div><b>앱 크레딧에 내 이름</b><p>앱을 만드는 데 힘을 보태주신 분으로, 크레딧에 이름이 오래오래 남아요.</p></div>
+    </div>
+  </div>
   <p class="muted" style="font-size:13px;margin-top:18px">* Pro 가격과 혜택의 세부 내용은 출시 과정에서 바뀔 수 있어요.</p>
 </section>
 
