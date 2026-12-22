@@ -32,6 +32,7 @@ body { font-family: var(--b); color: var(--ink); -webkit-font-smoothing: antiali
 .plaque__in { position: relative; height: 100%; border-radius: 5px; background: linear-gradient(135deg, #F6E3A6 0%, #D9B45E 40%, #F3D98E 60%, #C99A3E 100%); box-shadow: inset 0 0 0 1.5px rgba(120,80,20,.45), inset 0 0 0 4px rgba(255,240,200,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #5B3D12; text-shadow: 0 1px 0 rgba(255,245,210,.7); }
 .plaque__in i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFF3C9, #9A7228); }
 .plaque__in i:nth-child(1) { top: 6px; left: 6px; } .plaque__in i:nth-child(2) { top: 6px; right: 6px; } .plaque__in i:nth-child(3) { bottom: 6px; left: 6px; } .plaque__in i:nth-child(4) { bottom: 6px; right: 6px; }
+.first__card p.ref { font-size: 12px; color: #A79C8E; margin-top: 6px; }
 .plaque small { font-family: var(--m); font-size: 9px; letter-spacing: .14em; }
 .plaque em { font-style: normal; font-family: var(--t); font-size: 24px; font-weight: 700; margin: 3px 0 2px; }
 .plaque span { font-size: 10.5px; }
@@ -490,8 +491,8 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     <tr><td>하루에 담을 수 있는 병</td><td class="free">3개</td><td class="pro">5개</td></tr>
     <tr><td>놀이터에 데려올 하늘냥이</td><td class="free">3마리</td><td class="pro">5마리</td></tr>
     <tr><td>캘린더 다이어리 등 업데이트 기능 가장 먼저 써보기</td><td class="free no">–</td><td class="pro">✓</td></tr>
-    <tr><td>Pro에게만 열리는 옷 · 아이템 · 테마</td><td class="free no">–</td><td class="pro">✓</td></tr>
-    <tr><td>Pro에게만 찾아오는 특별한 하늘냥이 스킨</td><td class="free no">–</td><td class="pro">✓</td></tr>
+    <tr><td>Pro 전용 옷 · 아이템 · 테마</td><td class="free no">–</td><td class="pro">✓</td></tr>
+    <tr><td>Pro 전용 하늘냥이 스킨</td><td class="free no">–</td><td class="pro">✓</td></tr>
     <tr><td>인앱 구매 할인</td><td class="free no">–</td><td class="pro">✓</td></tr>
   </table></div>
   <div class="first">
@@ -500,7 +501,7 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     <p class="first__lead">이 앱은 1기 하늘 채집가분들의 후원으로 세상에 나와요. 그 마음이 앱 안에 오래 남도록, 1기에게만 두 가지를 더 드려요.</p>
     <div class="first__row">
       <div class="first__card"><img src="assets/trophy.webp" alt=""><b>1기 하늘 채집가 트로피</b><p>놀이터 창턱에 놓이는 금빛 하늘냥이. 구독으로도, 코인으로도 얻을 수 없어요.</p></div>
-      <div class="first__card"><div class="plaque"><div class="plaque__in"><i></i><i></i><i></i><i></i><small>THANK YOU · 1ST COLLECTOR</small><em>내 이름</em><span>하늘냥이 ZIP을 함께 만든 사람</span></div></div><b>내 이름이 새겨진 명패</b><p>앱을 만드는 데 힘을 보태주신 분으로, 앱 크레딧에 이름이 오래오래 남아요.</p></div>
+      <div class="first__card"><div class="plaque"><div class="plaque__in"><i></i><i></i><i></i><i></i><small>THANK YOU · 1ST COLLECTOR</small><em>내 이름</em><span>하늘냥이 ZIP을 함께 만든 사람</span></div></div><b>앱 크레딧에 내 이름</b><p>앱을 만드는 데 힘을 보태주신 분으로, 크레딧에 이름이 오래오래 남아요.</p><p class="ref">* 이미지는 참고용이며, 실제 디자인은 바뀔 수 있어요.</p></div>
     </div>
   </div>
   <p class="muted" style="font-size:13px;margin-top:18px">* Pro 가격과 혜택의 세부 내용은 출시 과정에서 바뀔 수 있어요.</p>
