@@ -47,18 +47,17 @@ html, body { width:540px; height:960px; overflow:hidden; background:#000; word-b
   <!-- S2~S5 captions -->
   <p class="cap" id="c2" style="top:110px">하늘을 한 장 담으면</p>
   <p class="cap" id="c3" style="top:110px">작은 병에<br>오늘의 하늘이 차곡차곡</p>
-  <p class="cap" id="c4a" style="top:110px">세 병의 하늘이 모이면</p>
   <p class="cap" id="c4" style="top:110px">하늘냥이가<br>태어나요</p>
   <p class="cap" id="c5" style="top:110px">하늘마다 다른 아이,<br>18종의 하늘냥이</p>
   <p class="cap" id="c6" style="top:110px">모은 아이들과<br>나만의 방을 꾸며요</p>
 
   <div class="phone" id="phone"><div class="screen">
     <img id="rec" src="video-src/frames/0001.jpg">
+    <img id="i-birth" src="screens/10-birth.png">
     <img id="i-play" src="screens/05-playground.png">
-    <div id="dim"></div>
+    <div class="flashw" id="flashw"></div>
   </div></div>
 
-  <img class="cat" id="pop" src="video-src/born.png" style="width:120px;left:210px;top:374px;transform-origin:50% 60%">
 
   <div class="grid" id="grid"></div>
 
@@ -106,60 +105,61 @@ const win = (t, a, b, f = 0.5) => Math.min(ease((t - a) / f), ease((b - t) / f))
 const set = (id, o, tf = '') => { const e = $(id); e.style.opacity = o; if (tf !== null) e.style.transform = tf; };
 const rise = (t, a, d = 0.6, dist = 24) => `translateY(${(1 - ease((t - a) / d)) * dist}px)`;
 
-window.DURATION = 44;
 const rec = $('rec');
-const NF = 733;
+const NF = 871;
 const seek = (vt) => new Promise((res) => {
   const n = Math.max(1, Math.min(NF, Math.round(vt * 30) + 1));
   const src = `video-src/frames/${String(n).padStart(4, '0')}.jpg`;
   if (rec.getAttribute('src') === src) return res();
   rec.onload = () => res(); rec.onerror = () => res(); rec.setAttribute('src', src);
 });
-const VEND = 24.4;
+window.DURATION = 41.2;
+const lerpMap = (t, pts) => { // 장면 시간 → 녹화 시간 (구간별 직선)
+  if (t <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb] = pts[i]; return va + (vb - va) * (t - a) / (b - a); }
+  return pts.at(-1)[1];
+};
+// 홈 → (천천히) 찰칵 → 사진 현상 → 한 글자씩 메모 → 병에 담기 → 뚜껑 → 홈 선반
+const VMAP = [[4.4, 1.4], [6.0, 2.95], [7.5, 3.6], [8.2, 5.0], [11.8, 9.6], [12.4, 10.4], [12.5, 12.4], [17.4, 17.3]];
 window.render = async (t) => {
-  $('paper').style.opacity = win(t, 4.0, 34.6, 0.8);
+  const u = t + 2.8; // 도감 이후 장면은 예전 시간표를 2.8초 당겨서 쓴다
+  $('paper').style.opacity = win(t, 4.0, 34.6 - 2.8, 0.8);
   // S1
   set('c1', win(t, 0.3, 4.4, 0.8), rise(t, 0.3, 1));
   set('s1a', win(t, 1.6, 4.4, 0.6), `translateY(${Math.sin(t * 2) * 6}px) scale(${back((t - 1.6) / 0.6)})`);
   set('s1b', win(t, 2.1, 4.4, 0.6), `translateY(${Math.sin(t * 2 + 1) * 6}px) scale(${back((t - 2.1) / 0.6)})`);
-  // phone 4.4–24.4 (app recording), 29.6–34.4 (playground)
-  const ph = Math.max(win(t, 4.4, 24.2, 0.6), win(t, 29.6, 34.4, 0.6));
-  let up = 0; if (t < 6) up = (1 - ease((t - 4.4) / 0.9)) * 260; else if (t > 29 && t < 31) up = (1 - ease((t - 29.6) / 0.8)) * 120;
-  const shrink = t > 20.8 && t < 25 ? 1 - 0.06 * ease((t - 20.8) / 1.2) : 1;
-  set('phone', ph, `translateY(${up}px) scale(${shrink})`);
-  let vt = null;
-  if (t < 9.4) vt = 1.6 + Math.max(0, t - 4.4);
-  else if (t < 14.6) vt = Math.min(12.6, 7.0 + (t - 9.4));
-  else vt = Math.min(VEND, 16.8 + (t - 14.6) * 1.3);
-  if (t < 25) await seek(vt);
-  $('i-play').style.opacity = t > 26 ? 1 : 0;
-  $('dim').style.opacity = 0.93 * ease((t - 20.9) / 0.7) * (t < 24.4 ? 1 : 0);
+  // phone: 4.4–21.6 app, 26.8–31.6 playground
+  const ph = Math.max(win(t, 4.4, 21.4, 0.6), win(t, 29.6 - 2.8, 34.4 - 2.8, 0.6));
+  let up = 0; if (t < 6) up = (1 - ease((t - 4.4) / 0.9)) * 260; else if (u > 29 && u < 31) up = (1 - ease((u - 29.6) / 0.8)) * 120;
+  // 셔터 누를 때 폰이 살짝 눌리는 느낌
+  const press = t > 5.85 && t < 6.5 ? 1 - 0.025 * Math.sin(Math.PI * (t - 5.85) / 0.65) : 1;
+  set('phone', ph, `translateY(${up}px) scale(${press})`);
+  if (t < 17.6) await seek(lerpMap(t, VMAP));
+  $('flashw').style.opacity = t < 6.0 ? ease((t - 5.92) / 0.08) * 0.9 : 0.9 * (1 - ease((t - 6.0) / 0.75));
+  $('i-birth').style.opacity = t > 26 ? 0 : ease((t - 17.3) / 0.5);
+  $('i-play').style.opacity = t > 24 ? 1 : 0;
   // captions
-  set('c2', win(t, 4.8, 9.3, 0.5), rise(t, 4.8));
-  set('c3', win(t, 9.5, 14.5, 0.5), rise(t, 9.5));
-  set('c4a', win(t, 14.8, 19.5, 0.5), rise(t, 14.8));
-  set('c4', win(t, 19.8, 24.3, 0.5), rise(t, 19.8));
-  // 태어난 아이가 폰 화면에서 나에게로
-  const k = ease((t - 20.8) / 1.6);
-  set('pop', win(t, 20.75, 24.3, 0.12), `translate(${k * -20}px, ${k * 150}px) scale(${1 + k * 1.6}) rotate(${Math.sin(t * 3) * 3 * k}deg)`);
+  set('c2', win(t, 4.8, 12.3, 0.5), rise(t, 4.8));
+  set('c3', win(t, 12.5, 17.3, 0.5), rise(t, 12.5));
+  set('c4', win(t, 17.6, 21.4, 0.5), rise(t, 17.6));
   // S4 grid
-  set('c5', win(t, 24.6, 29.5, 0.5), rise(t, 24.6));
-  $('grid').style.opacity = win(t, 24.6, 29.5, 0.4);
-  [...grid.children].forEach((img, i) => { const a = 25.0 + i * 0.18; img.style.opacity = ease((t - a) / 0.25); img.style.transform = `scale(${back((t - a) / 0.5)}) translateY(${Math.sin(t * 2 + i) * 3}px)`; });
+  set('c5', win(u, 24.6, 29.5, 0.5), rise(u, 24.6));
+  $('grid').style.opacity = win(u, 24.6, 29.5, 0.4);
+  [...grid.children].forEach((img, i) => { const a = 25.0 + i * 0.18; img.style.opacity = ease((u - a) / 0.25); img.style.transform = `scale(${back((u - a) / 0.5)}) translateY(${Math.sin(u * 2 + i) * 3}px)`; });
   // S5
-  set('c6', win(t, 29.8, 34.5, 0.5), rise(t, 29.8));
-  ['d1', 'd2', 'd3', 'd4'].forEach((id, i) => { const a = 30.4 + i * 0.3; set(id, win(t, a, 34.5, 0.4), `scale(${back((t - a) / 0.5)}) translateY(${Math.sin(t * 2 + i) * 6}px) rotate(${(i % 2 ? 1 : -1) * 5}deg)`); });
+  set('c6', win(u, 29.8, 34.5, 0.5), rise(u, 29.8));
+  ['d1', 'd2', 'd3', 'd4'].forEach((id, i) => { const a = 30.4 + i * 0.3; set(id, win(u, a, 34.5, 0.4), `scale(${back((u - a) / 0.5)}) translateY(${Math.sin(u * 2 + i) * 6}px) rotate(${(i % 2 ? 1 : -1) * 5}deg)`); });
   // S6
-  set('c7k', win(t, 35.0, 39.6, 0.5), rise(t, 35.0));
-  set('c7', win(t, 35.2, 39.6, 0.5), rise(t, 35.2));
-  set('glow', win(t, 35.4, 39.6, 0.8), `scale(${0.85 + 0.08 * Math.sin(t * 3)})`);
-  set('trophy', win(t, 35.6, 39.6, 0.3), `scale(${back((t - 35.6) / 0.7)}) rotate(${Math.sin(t * 2) * 3}deg)`);
+  set('c7k', win(u, 35.0, 39.6, 0.5), rise(u, 35.0));
+  set('c7', win(u, 35.2, 39.6, 0.5), rise(u, 35.2));
+  set('glow', win(u, 35.4, 39.6, 0.8), `scale(${0.85 + 0.08 * Math.sin(u * 3)})`);
+  set('trophy', win(u, 35.6, 39.6, 0.3), `scale(${back((u - 35.6) / 0.7)}) rotate(${Math.sin(u * 2) * 3}deg)`);
   // S7
-  set('c8k', win(t, 40.0, 60, 0.6), rise(t, 40.0));
-  set('c8', win(t, 40.2, 60, 0.6), `scale(${0.92 + 0.08 * ease((t - 40.2) / 0.8)})`);
-  set('c8s', win(t, 40.9, 60, 0.6), rise(t, 40.9));
-  ['e1', 'e2', 'e3', 'e4'].forEach((id, i) => { const a = 41.2 + i * 0.2; set(id, win(t, a, 60, 0.3), `scale(${back((t - a) / 0.5)}) translateY(${Math.sin(t * 2.4 + i) * 5}px)`); });
-  set('c8e', win(t, 42.0, 60, 0.6), rise(t, 42.0));
+  set('c8k', win(u, 40.0, 60, 0.6), rise(u, 40.0));
+  set('c8', win(u, 40.2, 60, 0.6), `scale(${0.92 + 0.08 * ease((u - 40.2) / 0.8)})`);
+  set('c8s', win(u, 40.9, 60, 0.6), rise(u, 40.9));
+  ['e1', 'e2', 'e3', 'e4'].forEach((id, i) => { const a = 41.2 + i * 0.2; set(id, win(u, a, 60, 0.3), `scale(${back((u - a) / 0.5)}) translateY(${Math.sin(u * 2.4 + i) * 5}px)`); });
+  set('c8e', win(u, 42.0, 60, 0.6), rise(u, 42.0));
 };
 Promise.all([document.fonts.ready, new Promise((r) => rec.complete ? r() : (rec.onload = r))]).then(async () => { await window.render(0); document.body.dataset.ready = '1'; });
 </script>

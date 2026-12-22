@@ -205,7 +205,7 @@ const mark = (k) => { marks[k] = (Date.now() - T0) / 1000; console.log('mark', k
 await q.clock.setFixedTime(new Date('2026-12-12T17:42:00'));
 await q.goto(URL + '#/home'); await q.waitForTimeout(2500); mark('home');
 await q.click('.shutter'); mark('shutter'); await q.waitForTimeout(1600);
-await q.click('[data-act=write]'); await q.fill('.oneline__form input', '오늘 무심코 올려다 본 하늘이 맑고 파래서...'); await q.keyboard.press('Enter');
+await q.click('[data-act=write]'); await q.waitForTimeout(500); mark('typeStart'); await q.type('.oneline__form input', '오늘 무심코 올려다 본 하늘이 맑고 파래서...', { delay: 140 }); mark('typeEnd'); await q.waitForTimeout(500); await q.keyboard.press('Enter');
 await q.waitForTimeout(1200); mark('result'); await q.screenshot({ path: OUT + '02-capture.png' });
 await q.waitForTimeout(800); mark('save'); await q.click('[data-act=save]');
 await q.waitForTimeout(4600); mark('homeBack'); await q.waitForTimeout(1200);
