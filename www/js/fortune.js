@@ -45,8 +45,8 @@ const SAYS = [
 ];
 
 const COLORS = [
-  ['새벽 라벤더', '#B9A6D8'], ['아침 레몬', '#F4D97A'], ['맑은 하늘색', '#8EC5EC'], ['노을 주황', '#F2A06C'],
-  ['분홍 구름', '#F3B3C2'], ['밤의 남색', '#3E4A7A'], ['비 갠 민트', '#A8DCC8'], ['복숭아빛', '#F7C3A1'],
+  ['보라색', '#B9A6D8'], ['노란색', '#F4D97A'], ['하늘색', '#8EC5EC'], ['주황색', '#F2A06C'],
+  ['분홍색', '#F3B3C2'], ['남색', '#3E4A7A'], ['민트색', '#A8DCC8'], ['살구색', '#F7C3A1'],
 ];
 
 // 날짜 + 설치 소금 → 0~1 난수 여러 개 (mulberry32)
@@ -103,7 +103,7 @@ export async function openFortune(bringer = null) {
       <p class="fortune__grade">${f.grade}</p>
       <p class="fortune__line">${f.line}</p>
       <dl class="fortune__luck">
-        <div><dt>행운의 하늘</dt><dd>${slotName(f.slot)}</dd></div>
+        <div><dt>행운의 시간</dt><dd>${slotName(f.slot)}</dd></div>
         <div><dt>행운의 색</dt><dd><i style="background:${f.color[1]}"></i>${f.color[0]}</dd></div>
       </dl>
       <p class="fortune__bonus ${paid ? 'is-done' : ''}">${paid ? `오늘의 행운 코인을 받았어요` : `${slotName(f.slot)} 하늘을 담으면 코인 +${REWARD.lucky}`}</p>

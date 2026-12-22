@@ -83,7 +83,7 @@ export async function render(root) {
       } else {
         toast('사진을 다이어리에 저장했어요');
       }
-      if (lucky) setTimeout(() => toast(`행운의 하늘이에요! 코인 +${lucky}`), b ? 200 : 1600);
+      if (lucky) setTimeout(() => toast(`행운의 시간에 담은 하늘이에요! 코인 +${lucky}`), b ? 200 : 1600);
       go('home', { replace: true });
     }
   });
