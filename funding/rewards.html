@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하늘채집 리워드 표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cutive+Mono&display=swap" rel="stylesheet">
+<style>
+  /* 색상: 바꾸고 싶으면 여기만 고치면 돼요 */
+  :root {
+    --paper: #F6F1E6;      /* 배경 */
+    --card: #FFFDF8;       /* 1기 패키지 카드 */
+    --gold-soft: #FBF1DA;  /* 한정판 카드, 아이콘 원 */
+    --ink: #38332C;        /* 본문 글자 */
+    --ink2: #7A7067;       /* 보조 글자 */
+    --rose: #936070;       /* 가격, 소제목 */
+    --line: #E2D9C6;       /* 카드 테두리 */
+    --lim-line: #E8D6B0;   /* 한정판 카드 테두리 */
+    --strike: #AAA096;     /* 취소선 가격 */
+    --badge: #C46256;      /* 할인율, 수량 배지 */
+    --hl: #709A7C;         /* 추천 리본, 추천 카드 테두리 (세이지 그린) */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); font-family: 'Gowun Batang', serif; color: var(--ink); }
+  .page { width: 860px; margin: 0 auto; padding: 96px 70px 90px; }
+
+  .eyebrow { font-family: 'Cutive Mono', monospace; font-size: 14px; letter-spacing: 2.5px; color: var(--rose); }
+  h1 { margin-top: 22px; font-size: 38px; font-weight: 700; line-height: 53px; }
+  .lead { margin-top: 22px; font-size: 18px; line-height: 34px; color: var(--ink2); }
+
+  .group { display: flex; align-items: baseline; gap: 14px; margin: 40px 0 16px; }
+  .group h2 { font-size: 22px; font-weight: 700; color: var(--rose); }
+  .group span { font-size: 14px; color: var(--ink2); }
+  .group.limited { margin-top: 60px; }
+
+  .card { position: relative; display: flex; gap: 20px; padding: 28px; margin-bottom: 14px;
+          border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+  .card.limited { background: var(--gold-soft); border-color: var(--lim-line); }
+  .card.pick { border: 2px solid var(--hl); margin-top: 22px; }
+  .ribbon { position: absolute; top: -15px; right: 28px; height: 30px; padding: 0 14px; border-radius: 15px;
+            background: var(--hl); color: #FFFAF4; font-size: 14px; font-weight: 700; line-height: 30px; }
+
+  /* 아이콘: 작가가 직접 그린 그림 */
+  .icon { position: relative; flex: 0 0 72px; height: 72px; border-radius: 50%; background: var(--gold-soft);
+          display: flex; align-items: center; justify-content: center; }
+  .card.limited .icon { background: var(--card); }
+  .icon img { max-width: 52px; max-height: 52px; object-fit: contain; }
+  .icon img.cat { max-width: 60px; max-height: 60px; margin-top: 6px; }
+  .icon.duo img { position: absolute; max-width: 40px; max-height: 40px; }
+  .icon.duo img:first-child { left: 7px; top: 12px; }
+  .icon.duo img:last-child { right: 5px; bottom: 14px; }
+
+  .body { flex: 1; min-width: 0; }
+  .name { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; line-height: 34px; }
+  .limit { font-size: 14px; color: #FFFAF4; background: var(--badge); border-radius: 14px; padding: 2px 11px; }
+  .desc { margin-top: 8px; font-size: 15.5px; color: #4B453D; line-height: 28px; }
+  .when { display: inline-block; margin-top: 8px; font-size: 13.5px; color: var(--ink2); }
+  .all { display: inline-block; margin-top: 14px; padding: 2px 10px 2px 8px; border-radius: 8px;
+         background: var(--card); color: var(--rose); font-size: 15.5px; font-weight: 700; }
+  .items { list-style: none; margin-top: 8px; font-size: 16px; line-height: 32px; }
+  .items li::before { content: '+'; margin-right: 12px; }
+  .items li.real::after { content: '실물'; margin-left: 8px; padding: 1px 8px; border-radius: 10px;
+                          font-size: 12.5px; color: var(--rose); border: 1px solid var(--rose); vertical-align: 2px; }
+
+  .price { flex: 0 0 auto; text-align: right; }
+  .price .row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .off { width: 52px; text-align: center; border-radius: 8px; background: var(--badge); color: #FFFAF4;
+         font-size: 16px; font-weight: 700; line-height: 28px; }
+  .now { width: 132px; font-size: 26px; font-weight: 700; color: var(--rose); line-height: 34px; }
+  .was { margin-top: 4px; font-size: 15px; color: var(--strike); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .save { margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--badge); }
+
+  .notes { margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--line);
+           font-size: 13.5px; line-height: 26px; color: var(--ink2); }
+  .notes p { padding-left: 14px; text-indent: -14px; }
+  .notes p::before { content: '·'; display: inline-block; width: 14px; text-indent: 0; }
+  .notes b { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">REWARDS</p>
+  <h1>1기 하늘 채집가에게만 드리는<br>펀딩 한정 선물</h1>
+  <p class="lead">
+    출시 예정가보다 최대 53% 할인된 가격에,<br>
+    1기 하늘 채집가만 가질 수 있는 금빛 트로피를 함께 드려요.<br>
+    해당 트로피는 이번 펀딩이 끝나면 다시는 나오지 않아요.
+  </p>
+
+  <!-- 1기 하늘 채집가 패키지 -->
+  <div class="group"><h2>1기 하늘 채집가 패키지</h2><span>Pro 평생 이용권과 트로피는 모든 선물에 들어 있어요</span></div>
+
+  <div class="card">
+    <div class="icon"><img src="assets/trophy.webp" alt=""></div>
+    <div class="body">
+      <div class="name">1기 하늘 채집가</div>
+      <p class="desc">Pro 평생 이용권 · 1기 하늘 채집가 트로피<br>앱 크레딧에 내 이름</p>
+    </div>
+    <div class="price">
+      <div class="row"><span class="off">51%</span><span class="now">9,800원</span></div>
+      <p class="was">19,800원</p>
+      <p class="save">10,000원 아껴요</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icon"><img src="assets/icon-cushion.webp" alt=""></div>
+    <div class="body">
+      <div class="name">1기 하늘 채집가 + 테마</div>
+      <p class="desc">1기 하늘 채집가 + 첫 테마 평생 소장</p>
+      <span class="when">테마는 출시 후 업데이트로 받아요 · ○○○○년 ○월 예정</span>
+    </div>
+    <div class="price">
+      <div class="row"><span class="off">47%</span><span class="now">14,800원</span></div>
+      <p class="was">27,800원</p>
+      <p class="save">13,000원 아껴요</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icon"><img src="assets/icon-yarn.webp" alt=""></div>
+    <div class="body">
+      <div class="name">1기 하늘 채집가 + 옷</div>
+      <p class="desc">1기 하늘 채집가 + 첫 옷 컬렉션 평생 소장</p>
+      <span class="when">옷은 출시 후 업데이트로 받아요 · ○○○○년 ○월 예정</span>
+    </div>
+    <div class="price">
+      <div class="row"><span class="off">47%</span><span class="now">14,800원</span></div>
+      <p class="was">27,800원</p>
+      <p class="save">13,000원 아껴요</p>
+    </div>
+  </div>
+
+  <div class="card pick">
+    <span class="ribbon">가성비 추천</span>
+    <div class="icon duo"><img src="assets/icon-cushion.webp" alt=""><img src="assets/icon-yarn.webp" alt=""></div>
+    <div class="body">
+      <div class="name">1기 하늘 채집가 + 테마 + 옷</div>
+      <p class="desc">1기 하늘 채집가 + 테마와 첫 옷 컬렉션 모두 평생 소장</p>
+      <span class="when">테마와 옷은 출시 후 업데이트로 받아요 · ○○○○년 ○월 예정</span>
+    </div>
+    <div class="price">
+      <div class="row"><span class="off">53%</span><span class="now">16,900원</span></div>
+      <p class="was">35,800원</p>
+      <p class="save">18,900원 아껴요</p>
+    </div>
+  </div>
+
+  <!-- 한정판 하늘냥이 -->
+  <div class="group limited"><h2>한정판 하늘냥이</h2><span>수량이 다 차면 마감돼요</span></div>
+
+  <div class="card limited pick">
+    <span class="ribbon">작가 추천</span>
+    <div class="icon"><img class="cat" src="assets/cat-glow.png" alt=""></div>
+    <div class="body">
+      <div class="name">나만의 하늘냥이 <span class="limit">12명 한정</span></div>
+      <span class="all">✓ 1기 하늘 채집가 패키지 전부 (35,800원 상당)</span>
+      <ul class="items">
+        <li>내 하늘로 그린 나만의 하늘냥이</li>
+        <li>그 아이만을 위한 옷 한 벌</li>
+        <li>디지털 탄생 증명서</li>
+      </ul>
+    </div>
+    <div class="price"><div class="row"><span class="now">49,000원</span></div></div>
+  </div>
+
+  <div class="card limited">
+    <div class="icon"><img class="cat" src="assets/cat-chirp.png" alt=""></div>
+    <div class="body">
+      <div class="name">손빚은 하늘냥이 <span class="limit">5명 한정</span></div>
+      <span class="all">✓ 1기 하늘 채집가 패키지 전부 (35,800원 상당)</span>
+      <ul class="items">
+        <li class="real">작가가 직접 빚은 하늘냥이 피규어</li>
+        <li class="real">탄생 증명서</li>
+        <li class="real">하늘냥이의 편지</li>
+      </ul>
+    </div>
+    <div class="price"><div class="row"><span class="now">149,000원</span></div></div>
+  </div>
+
+  <div class="card limited">
+    <div class="icon"><img class="cat" src="assets/cat-silhouette.png" alt=""></div>
+    <div class="body">
+      <div class="name">하늘 발견자 <span class="limit">3명 한정</span></div>
+      <span class="all">✓ 1기 하늘 채집가 패키지 전부 (35,800원 상당)</span>
+      <ul class="items">
+        <li>하늘냥이 한 마리와 그 아이의 옷 디자인</li>
+        <li>새 고양이가 나타나는 조건 함께 기획</li>
+        <li>새 고양이 테마 기획 및 디자인</li>
+        <li>도감에 영원히 남는 "발견자 ○○"</li>
+        <li class="real">내가 발견한 하늘냥이 피규어</li>
+      </ul>
+    </div>
+    <div class="price"><div class="row"><span class="now">290,000원</span></div></div>
+  </div>
+
+  <div class="notes">
+    <p>할인율은 출시 후 예정가 기준이에요 (Pro 19,800원 · 테마 8,000원 · 첫 옷 컬렉션 8,000원).</p>
+    <p><b>Pro 평생 이용권</b>은 광고 없이 앱을 쓸 수 있고, 출시 때 Pro에 들어가는 혜택을 모두 받아요. 앱 서비스가 운영되는 동안 쓸 수 있고, 다른 사람에게 넘길 수는 없어요.</p>
+    <p>Pro와 트로피는 앱 출시에 맞춰 텀블벅 메시지로 보내드리는 후원자 코드로 받아요.</p>
+    <p>지금은 안드로이드 앱으로 준비하고 있어요. iOS 출시가 정해지면 업데이트로 가장 먼저 알려드릴게요.</p>
+    <p>실물 선물은 <b>손빚은 하늘냥이</b>와 <b>하늘 발견자</b>에 들어 있어요. ○○월 ○○일부터 순서대로 보내드려요.</p>
+    <p>여러 선물을 함께 후원할 수도 있어요.</p>
+  </div>
+
+</div>
+</body>
+</html>
