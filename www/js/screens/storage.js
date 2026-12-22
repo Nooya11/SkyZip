@@ -6,6 +6,7 @@ import { $, $$, COIN, ICON, bottle, dateKey, esc, face, josa, modal, rareMark, s
 import { lookOf } from '../look.js';
 import { DECOR, PLAY_MAX, REWARD, buy, coins, decorById, owned, placed, playIds, sellBottle, setPlayIds, togglePlaced } from '../shop.js';
 import { ART } from '../decor-art.js';
+import { FORTUNE_ICON, fortuneOf, openFortune, seenToday } from '../fortune.js';
 
 const PET_LINES = ['헤헤', '쫀득', '더 해줘', '간지러워', '좋아…', '♪'];
 
@@ -286,8 +287,11 @@ export async function render(root, [page]) {
 // 하늘냥이들이 어슬렁거리는 곳. 톡 치면 쓰다듬기, 옆으로 끌면 볼이 쭈욱 늘어난다.
 function playground(field, bols) {
   const timers = new Map(); // 하늘냥이별 다음 산책 타이머
+  // 오늘의 운세는 놀이터 친구 중 한 마리가 머리에 이고 온다 (하루 동안 같은 아이)
+  const luckyCat = bols.length ? Math.floor(fortuneOf().catSeed * bols.length) : -1;
   field.innerHTML = bols.map((b, i) => `<div class="critter" data-i="${i}" style="--x:${8 + ((i * 41) % 80)}%;--y:${(i * 29) % 60}%">
       <span class="critter__say"></span>
+      ${i === luckyCat ? `<button class="critter__fortune ${seenToday() ? '' : 'is-new'}" aria-label="오늘의 하늘 운세">${FORTUNE_ICON}</button>` : ''}
       ${face(lookOf(b), { size: 'md' })}
       <span class="critter__name">${rareMark(lookOf(b))}${esc(b.name)}</span>
     </div>`).join('');
@@ -309,6 +313,11 @@ function playground(field, bols) {
 
     // 볼 늘리기 / 쓰다듬기
     let x0 = null, pulled = false;
+    const fb = $('.critter__fortune', el);
+    if (fb) {
+      fb.addEventListener('pointerdown', (e) => e.stopPropagation());
+      fb.addEventListener('click', (e) => { e.stopPropagation(); fb.classList.remove('is-new'); openFortune(bols[i]); });
+    }
     el.addEventListener('pointerdown', (e) => {
       x0 = e.clientX; pulled = false;
       el.setPointerCapture(e.pointerId);

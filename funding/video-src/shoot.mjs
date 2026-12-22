@@ -157,6 +157,7 @@ await p.goto(URL + '#/diary'); await shot('03-diary', 1500);
 await p.goto(URL + '#/storage/0'); await shot('04-storage', 1200);
 // 5 놀이터
 await p.goto(URL + '#/storage/1'); await p.waitForTimeout(800); await p.evaluate(() => { const w = document.querySelector('.playground__window'); w.style.background = 'url(/__skies/evening-glow.jpg) center 35% / cover no-repeat'; w.hidden = false; }); await shot('05-playground', 3500);
+await p.evaluate(() => document.querySelector('.critter__fortune').click()); await shot('12-fortune', 2200); await p.click('.fortune__ok'); await p.waitForTimeout(500);
 // 6 꾸미기 시트 + 미리보기
 await p.click('[data-act=decor]'); await p.waitForTimeout(500); await p.click('[data-item=tower]'); await shot('06-decor', 1200);
 await p.evaluate(async () => { const { setBacker } = await import('/js/shop.js'); setBacker(true); }); await p.goto(URL + '#/storage/0'); await p.goto(URL + '#/storage/1'); await p.waitForTimeout(800); await p.evaluate(() => { const w = document.querySelector('.playground__window'); w.style.background = 'url(/__skies/evening-glow.jpg) center 35% / cover no-repeat'; w.hidden = false; }); await shot('13-trophy', 3500); await p.evaluate(async () => { const { setBacker } = await import('/js/shop.js'); setBacker(false); });

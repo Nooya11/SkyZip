@@ -85,13 +85,13 @@ export function luckyBonus(slot) {
   return REWARD.lucky;
 }
 
-export async function openFortune() {
+export async function openFortune(bringer = null) {
   const f = fortuneOf();
   const first = !seenToday();
   flags.set('fortuneSeen', f.date);
   document.dispatchEvent(new Event('fortune-seen'));
-  const bols = await boltagus();
-  const cat = bols.length ? bols[Math.floor(f.catSeed * bols.length)] : null;
+  const bols = bringer ? [] : await boltagus();
+  const cat = bringer ?? (bols.length ? bols[Math.floor(f.catSeed * bols.length)] : null);
   const paid = flags.get('luckyPaid') === f.date;
 
   const el = document.createElement('div');
@@ -120,15 +120,5 @@ export async function openFortune() {
   window.addEventListener('hashchange', close);
 }
 
-// 홈 머리에 붙는 작은 오미쿠지 버튼 (오늘 아직 안 봤으면 점)
+// 놀이터 하늘냥이 머리 위에 뜨는 작은 오미쿠지
 export const FORTUNE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-2.5-1.6L12 20.5l-2.5-1.6L7 20.5z" fill="#FBF6EA" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 7h10" stroke="#C9483E" stroke-width="2"/><path d="M10 11h4M10 14h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
-
-export function fortuneButton(root) {
-  const b = $('.fortune-btn', root);
-  if (!b) return;
-  const sync = () => b.classList.toggle('is-new', !seenToday());
-  sync();
-  b.onclick = openFortune;
-  document.addEventListener('fortune-seen', sync);
-  return () => document.removeEventListener('fortune-seen', sync);
-}
