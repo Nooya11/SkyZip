@@ -176,7 +176,10 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
 .road__card b { font-family: var(--t); font-size: 19px; display: block; margin-bottom: 6px; }
 .road__card p { font-size: 15px; line-height: 1.7; margin: 0; color: #4b453d; word-break: keep-all; }
 .road__tag { position: absolute; top: 22px; right: 20px; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose); }
-.gift { margin: 0 0 22px; }
+.gift { margin: 0; flex: none; }
+.giftrow { display: flex; align-items: center; gap: 26px; margin: 0 0 18px; }
+.giftrow p { margin: 0; }
+.giftname { display: block; font-family: var(--t); font-size: 21px; margin-bottom: 8px; color: #A87B2A; }
 .gift img { height: 150px; filter: drop-shadow(0 6px 8px rgba(168, 120, 30, 0.35)); }
 .forgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
 .for { background: #FFFDF8; border-radius: 22px; padding: 26px 26px 24px; display: flex; gap: 18px; align-items: flex-start; box-shadow: 0 12px 26px -22px rgba(56, 51, 44, 0.6); }
@@ -466,8 +469,8 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
   <h2>함께해 주신 분께만 드리는<br>1기 채집가 트로피</h2>
   <div class="step" style="margin-top:20px">
     <div class="step__text">
-      <div class="gift"><img src="assets/trophy.webp" alt="금빛 하늘냥이 트로피"></div>
-      <p>놀이터 창턱 위에 놓이는 금빛 하늘냥이예요. 받침대에는 작은 발도장이 새겨져 있어요.</p>
+      <div class="giftrow"><div class="gift"><img src="assets/trophy.webp" alt="금빛 하늘냥이 트로피"></div>
+      <div><b class="giftname">1기 하늘 채집가 트로피</b><p>놀이터 창턱 위에 놓이는 금빛 하늘냥이예요. 받침대에는 작은 발도장이 새겨져 있어요.</p></div></div>
       <p><b class="hl">코인으로는 살 수 없고, 이번 펀딩에 함께해 주신 분만</b> 받을 수 있어요. 창문에 오늘의 하늘이 비치면, 트로피도 그 하늘을 등지고 서 있어요.</p>
       <div class="chips"><span class="chip chip--rose">후원자 전용 · 다시 나오지 않아요</span><span class="chip">받는 방법은 출시 때 안내</span></div>
     </div>
