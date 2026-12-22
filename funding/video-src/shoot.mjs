@@ -47,7 +47,7 @@ await p.evaluate(async () => {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const memos = {
     'evening-0': '퇴근길 노을, 오늘도 수고했어', 'noon-1': '구름이 고양이 모양이었다', 'dawn-3': '알람보다 먼저 깬 아침',
-    'night-2': '달이 웃는 것 같던 밤', 'morning-4': '출근길 횡단보도에서 찰칵', 'evening-12': '우연히 만난 주황빛 하늘',
+    'night-2': '달이 웃는 것 같던 밤', 'morning-4': '출근길 횡단보도에서 찰칵', 'evening-12': '하늘이 불타고 있다.',
   };
   let seed = 1;
   const add = async (daysAgo, slot, bottle = true, img = slot) => {
@@ -121,7 +121,7 @@ await p.evaluate(async () => {
   }
   // 다이어리
   const notes = [
-    [0, 'sun', '조금 지침', '출근길 햇살이 눈부셨고, 점심엔 바다가 유난히 파랬다. 해 질 녘 반짝이는 물결을 보니 그것만으로 조금 괜찮아졌다. 오늘도 수고했어, 나.'],
+    [0, 'sun', '조금 지침', '출근길 햇살이 눈부셨다. 오늘따라 햇살이 유난히 눈부시게 빛나는 것 같다. 물결에 반사되어 반짝이는 햇살이 아름다워서 한참을 바라봤다. 그것만으로 괜히 조금 괜찮아졌다'],
     [1, 'sun', '산책', '점심 먹고 회사 앞을 한 바퀴. 구름이 꼭 고양이 같아서 혼자 웃었다.'],
     [2, 'cloud', '느긋', '주말. 창문 열고 하늘만 오래 봤다.'],
     [3, 'sun', '뿌듯', '새벽에 일어나서 하늘을 담았다. 세상이 아직 자는 시간.'],
@@ -175,7 +175,7 @@ await p.evaluate(async () => {
 const data = await p.evaluate(() => window.__cert);
 (await import('fs')).writeFileSync(OUT + 'cert-full.png', Buffer.from(data.split(',')[1], 'base64'));
 // 9 뷰어 (사진 + 한 줄)
-const pid = await p.evaluate(async () => (await (await import('/js/store.js')).photos()).find((x) => x.memo === '우연히 만난 주황빛 하늘').id);
+const pid = await p.evaluate(async () => (await (await import('/js/store.js')).photos()).find((x) => x.memo === '하늘이 불타고 있다.').id);
 await p.goto(URL + '#/viewer/' + pid); await shot('09-viewer', 1200);
 // 고양이 투명 PNG 뽑기
 await p.setViewportSize({ width: 1000, height: 760 });
