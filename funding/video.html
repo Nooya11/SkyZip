@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하늘냥이 ZIP 대표 영상</title>
+<link rel="stylesheet" href="../www/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=block">
+<style>
+:root { --paper:#F6F1E6; --ink:#38332C; --ink-2:#7A7067; --rose:#936070;
+  --t:'Gowun Batang',serif; --b:'Noto Sans KR',sans-serif; --h:'Gaegu',cursive; --m:'Cutive Mono',monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:540px; height:960px; overflow:hidden; background:#000; word-break:keep-all; }
+#stage { position:relative; width:540px; height:960px; overflow:hidden; font-family:var(--b); color:var(--ink); }
+.layer { position:absolute; inset:0; }
+#sky { background:linear-gradient(180deg,#2E3566 0%,#5E5490 28%,#A97399 52%,#E6927A 72%,#F6C38E 88%,#F8DDB0 100%); }
+#sky canvas { position:absolute; inset:0; width:100%; height:100%; }
+#paper { background:var(--paper); }
+.abs { position:absolute; }
+.cap { position:absolute; left:0; right:0; text-align:center; font-family:var(--t); font-weight:700; font-size:34px; line-height:1.4; }
+.cap.light { color:#FFF8EE; text-shadow:0 3px 18px rgba(40,30,70,.35); }
+.small { font-family:var(--h); font-size:22px; }
+.phone { position:absolute; left:145px; top:250px; width:250px; padding:8px; border-radius:34px; background:#2B2723;
+  box-shadow:0 30px 50px -24px rgba(56,51,44,.6), inset 0 0 0 1.5px #4a443c; }
+.screen { position:relative; border-radius:27px; overflow:hidden; aspect-ratio:780/1688; }
+.screen img { position:absolute; inset:0; width:100%; height:100%; }
+.cat { position:absolute; filter:drop-shadow(0 10px 12px rgba(56,40,60,.28)); }
+.grid { position:absolute; left:20px; top:290px; width:500px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px 0; }
+.grid img { width:118px; height:134px; object-fit:contain; margin:0 auto; display:block; filter:drop-shadow(0 6px 8px rgba(56,40,60,.18)); }
+.badge { position:absolute; left:0; right:0; text-align:center; }
+.badge span { display:inline-block; background:#C46256; color:#FFFAF4; font-weight:700; font-size:20px; padding:8px 20px; border-radius:999px; }
+.glow { position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(255,226,160,.95), rgba(255,226,160,0) 68%); }
+.title { font-family:var(--t); font-weight:700; font-size:60px; color:#FFF8EE; text-shadow:0 4px 24px rgba(40,30,70,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="sky"><canvas width="1080" height="1920"></canvas></div>
+  <div class="layer" id="paper"></div>
+
+  <!-- S1 -->
+  <p class="cap light" id="c1" style="top:330px">오늘, 하늘 한 번<br>올려다봤나요?</p>
+  <img class="cat" id="s1a" src="assets/cat-day.png" style="width:130px;left:60px;top:600px">
+  <img class="cat" id="s1b" src="assets/cat-firstsnow.png" style="width:150px;right:50px;top:640px">
+
+  <!-- S2~S5 captions -->
+  <p class="cap" id="c2" style="top:110px">하늘을 한 장 담으면</p>
+  <p class="cap" id="c3" style="top:110px">작은 병에<br>오늘의 하늘이 차곡차곡</p>
+  <p class="cap" id="c4" style="top:110px">하늘냥이가<br>태어나요</p>
+  <p class="cap" id="c5" style="top:110px">하늘마다 다른 아이,<br>18종의 하늘냥이</p>
+  <p class="cap" id="c6" style="top:110px">모은 아이들과<br>나만의 방을 꾸며요</p>
+
+  <div class="phone" id="phone"><div class="screen">
+    <img id="i-capture" src="screens/02-capture.png">
+    <img id="i-home" src="screens/01-home.png">
+    <img id="i-birth" src="screens/10-birth.png">
+    <img id="i-play" src="screens/05-playground.png">
+  </div></div>
+
+  <img class="cat" id="pop" src="assets/cat-day.png" style="width:150px;left:360px;top:560px">
+
+  <div class="grid" id="grid"></div>
+
+  <img class="cat" id="d1" src="../www/img/decor/yarn.webp" style="width:120px;left:22px;top:690px">
+  <img class="cat" id="d2" src="../www/img/decor/cushion.webp" style="width:130px;right:14px;top:330px">
+  <img class="cat" id="d3" src="../www/img/decor/tower.webp" style="width:95px;left:30px;top:330px">
+  <img class="cat" id="d4" src="../www/img/decor/bowls.webp" style="width:120px;right:20px;top:720px">
+
+  <!-- S6 -->
+  <p class="small abs" id="c7k" style="left:0;right:0;text-align:center;top:118px;color:#FFF8EE">이번 펀딩에서만</p>
+  <p class="cap light" id="c7" style="top:150px">1기 하늘 채집가<br>금빛 트로피</p>
+  <div class="glow" id="glow" style="width:460px;height:460px;left:40px;top:300px"></div>
+  <img class="cat" id="trophy" src="assets/trophy.webp" style="width:200px;left:170px;top:360px">
+  <p class="badge" id="badge" style="top:720px"><span>출시 예정가보다 최대 53% 할인</span></p>
+
+  <!-- S7 -->
+  <p class="small abs" id="c8k" style="left:0;right:0;text-align:center;top:300px;color:#FFF8EE;font-size:24px">하늘을 채집하는 고양이 다이어리</p>
+  <p class="title abs" id="c8" style="left:0;right:0;text-align:center;top:330px">하늘냥이 ZIP</p>
+  <p class="cap light" id="c8s" style="top:440px;font-size:26px;font-weight:400">하늘 봤어요?</p>
+  <p class="small abs" id="c8e" style="left:0;right:0;text-align:center;top:800px;color:#5a3d3d;font-size:24px">텀블벅에서 1기 하늘 채집가를 기다려요</p>
+  <img class="cat" id="e1" src="assets/cat-chirp.png" style="width:110px;left:40px;top:600px">
+  <img class="cat" id="e2" src="assets/cat-glow.png" style="width:120px;left:160px;top:620px">
+  <img class="cat" id="e3" src="assets/cat-sleepy.png" style="width:120px;left:270px;top:615px">
+  <img class="cat" id="e4" src="assets/icon-cat-rainbow.png" style="width:105px;left:395px;top:625px">
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const grid = $('grid');
+for (let k = 0; k < 12; k++) { const i = document.createElement('img'); i.src = `assets/grid/${String(k).padStart(2, '0')}.png`; grid.appendChild(i); }
+// stars + clouds
+{ const cv = document.querySelector('#sky canvas'), x = cv.getContext('2d'), W = cv.width, H = cv.height;
+  let s = 5; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 110; i++) { x.fillStyle = `rgba(255,250,235,${0.25 + r() * 0.6})`; x.beginPath(); x.arc(r() * W, r() * H * 0.4, r() * 2.4 + 0.6, 0, 7); x.fill(); }
+  x.filter = 'blur(14px)';
+  for (const [cx, cy, sc] of [[160, 1250, 1], [900, 1100, 1.1], [800, 1600, 0.9], [250, 1700, 1]]) {
+    for (let j = 0; j < 8; j++) { const px = cx + (r() - 0.5) * 300 * sc, py = cy + (r() - 0.5) * 60 * sc, pr = (60 + r() * 60) * sc;
+      const g = x.createRadialGradient(px, py - pr * 0.3, 4, px, py, pr); g.addColorStop(0, 'rgba(255,214,190,0.8)'); g.addColorStop(1, 'rgba(255,200,180,0)');
+      x.fillStyle = g; x.save(); x.translate(px, py); x.scale(1.8, 1); x.beginPath(); x.arc(0, 0, pr, 0, 7); x.restore(); x.fill(); } } }
+
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const ease = (v) => { v = clamp(v); return v < 0.5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; };
+const back = (v) => { v = clamp(v); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+// visible window with fades
+const win = (t, a, b, f = 0.5) => Math.min(ease((t - a) / f), ease((b - t) / f));
+const set = (id, o, tf = '') => { const e = $(id); e.style.opacity = o; if (tf !== null) e.style.transform = tf; };
+const rise = (t, a, d = 0.6, dist = 24) => `translateY(${(1 - ease((t - a) / d)) * dist}px)`;
+
+window.DURATION = 34;
+window.render = (t) => {
+  // backgrounds: sky 0-4.5, paper 4.5-24.5, sky 24.5-end
+  $('paper').style.opacity = win(t, 4.0, 24.8, 0.8);
+  // S1
+  set('c1', win(t, 0.3, 4.4, 0.8), rise(t, 0.3, 1));
+  set('s1a', win(t, 1.6, 4.4, 0.6), `translateY(${Math.sin(t * 2) * 6}px) scale(${back((t - 1.6) / 0.6)})`);
+  set('s1b', win(t, 2.1, 4.4, 0.6), `translateY(${Math.sin(t * 2 + 1) * 6}px) scale(${back((t - 2.1) / 0.6)})`);
+  // phone: 4.4-14.5 and 19.6-24.6
+  const ph = Math.max(win(t, 4.4, 14.3, 0.6), win(t, 19.6, 24.6, 0.6));
+  const up = t < 10 ? (1 - ease((t - 4.4) / 0.9)) * 260 : (t > 19 && t < 21 ? (1 - ease((t - 19.6) / 0.8)) * 120 : 0);
+  set('phone', ph, `translateY(${up}px)`);
+  $('i-capture').style.opacity = 1;
+  $('i-home').style.opacity = ease((t - 7.4) / 0.5);
+  $('i-birth').style.opacity = ease((t - 10.2) / 0.5);
+  $('i-play').style.opacity = t > 15 ? 1 : 0;
+  // captions
+  set('c2', win(t, 4.8, 7.5, 0.5), rise(t, 4.8));
+  set('c3', win(t, 7.6, 10.2, 0.5), rise(t, 7.6));
+  set('c4', win(t, 10.4, 14.3, 0.5), rise(t, 10.4));
+  set('pop', win(t, 11.0, 14.2, 0.3), `scale(${back((t - 11.0) / 0.6)}) rotate(${Math.sin(t * 3) * 4}deg)`);
+  // S4 grid
+  set('c5', win(t, 14.6, 19.5, 0.5), rise(t, 14.6));
+  $('grid').style.opacity = win(t, 14.6, 19.5, 0.4);
+  [...grid.children].forEach((img, k) => { const a = 15.0 + k * 0.18; img.style.opacity = ease((t - a) / 0.25); img.style.transform = `scale(${back((t - a) / 0.5)}) translateY(${Math.sin(t * 2 + k) * 3}px)`; });
+  // S5
+  set('c6', win(t, 19.8, 24.5, 0.5), rise(t, 19.8));
+  ['d1', 'd2', 'd3', 'd4'].forEach((id, k) => { const a = 20.4 + k * 0.3; set(id, win(t, a, 24.5, 0.4), `scale(${back((t - a) / 0.5)}) translateY(${Math.sin(t * 2 + k) * 6}px) rotate(${(k % 2 ? 1 : -1) * 5}deg)`); });
+  // S6
+  set('c7k', win(t, 25.0, 29.6, 0.5), rise(t, 25.0));
+  set('c7', win(t, 25.2, 29.6, 0.5), rise(t, 25.2));
+  set('glow', win(t, 25.4, 29.6, 0.8), `scale(${0.85 + 0.08 * Math.sin(t * 3)})`);
+  set('trophy', win(t, 25.6, 29.6, 0.3), `scale(${back((t - 25.6) / 0.7)}) rotate(${Math.sin(t * 2) * 3}deg)`);
+  set('badge', win(t, 26.8, 29.6, 0.4), rise(t, 26.8));
+  // S7
+  set('c8k', win(t, 30.0, 40, 0.6), rise(t, 30.0));
+  set('c8', win(t, 30.2, 40, 0.6), `scale(${0.92 + 0.08 * ease((t - 30.2) / 0.8)})`);
+  set('c8s', win(t, 30.9, 40, 0.6), rise(t, 30.9));
+  ['e1', 'e2', 'e3', 'e4'].forEach((id, k) => { const a = 31.2 + k * 0.2; set(id, win(t, a, 40, 0.3), `scale(${back((t - a) / 0.5)}) translateY(${Math.sin(t * 2.4 + k) * 5}px)`); });
+  set('c8e', win(t, 32.0, 40, 0.6), rise(t, 32.0));
+};
+window.render(0);
+document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>
