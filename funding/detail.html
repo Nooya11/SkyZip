@@ -18,6 +18,19 @@ html, body { margin: 0; background: #d8d0c0; }
 body { font-family: var(--b); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
 .sec { width: 860px; margin: 0 auto; position: relative; overflow: hidden; background: var(--paper); padding: 96px 70px; }
 .sec--alt { background: var(--paper-2); }
+.cmp { margin-top: 30px; background: #FFFDF8; border-radius: 22px; padding: 10px 30px 18px; box-shadow: 0 18px 30px -26px rgba(56,51,44,.5); }
+.cmp table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.cmp th { font-family: var(--t); font-size: 19px; padding: 18px 8px 14px; text-align: center; }
+.cmp th:first-child { text-align: left; }
+.cmp th.pro { color: var(--rose); }
+.cmp th.pro small { display: block; font-family: var(--b); font-size: 12px; font-weight: 500; color: #C46256; margin-top: 2px; }
+.cmp td { padding: 15px 8px; border-top: 1px solid var(--paper-3); text-align: center; color: var(--ink-2); }
+.cmp td:first-child { text-align: left; color: var(--ink); }
+.cmp td.pro { color: var(--rose); font-weight: 700; background: #FBF4EE; }
+.cmp th.pro { background: #FBF4EE; border-radius: 14px 14px 0 0; }
+.cmp tr:last-child td.pro { border-radius: 0 0 14px 14px; }
+.cmp .no { color: #C9BFB0; }
+
 .kicker { font-family: var(--m); font-size: 14px; letter-spacing: 0.18em; color: var(--rose); text-transform: uppercase; margin: 0 0 14px; }
 h2 { font-family: var(--t); font-weight: 700; font-size: 38px; line-height: 1.38; margin: 0 0 26px; letter-spacing: -0.01em; }
 h3 { font-family: var(--t); font-weight: 700; font-size: 25px; line-height: 1.4; margin: 0 0 12px; }
@@ -430,6 +443,24 @@ b.hl { background: linear-gradient(transparent 60%, #F3D9B8 60%); font-weight: 7
     </div>
     <div class="phones"><div class="phone phone--sm tilt-r"><img src="screens/13-trophy.png" alt=""></div></div>
   </div>
+</section>
+
+<!-- 08-4 FREE vs PRO -->
+<section class="sec sec--alt" id="s16">
+  <p class="kicker">Free &amp; Pro</p>
+  <h2>무료로도 충분히,<br>Pro라면 조금 더 넉넉하게</h2>
+  <p>하늘을 담고 하늘냥이를 만나는 건 누구나 무료예요. Pro는 하늘냥이와 더 오래, 더 넉넉하게 지내고 싶은 분을 위한 선택이에요.</p>
+  <div class="cmp"><table>
+    <tr><th></th><th>무료</th><th class="pro">Pro<small>1기 채집가는 평생 이용</small></th></tr>
+    <tr><td>광고</td><td>있음</td><td class="pro">없음</td></tr>
+    <tr><td>하루에 담을 수 있는 병</td><td>3개</td><td class="pro">5개</td></tr>
+    <tr><td>놀이터에 데려올 하늘냥이</td><td>5마리</td><td class="pro">더 많이</td></tr>
+    <tr><td>캘린더 다이어리 등 새 기능 먼저 써보기</td><td class="no">–</td><td class="pro">✓</td></tr>
+    <tr><td>Pro 전용 옷 · 아이템 · 테마</td><td class="no">–</td><td class="pro">✓</td></tr>
+    <tr><td>Pro 전용 하늘냥이 스킨</td><td class="no">–</td><td class="pro">✓</td></tr>
+    <tr><td>인앱 구매 할인</td><td class="no">–</td><td class="pro">✓</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px;margin-top:18px">* Pro 혜택의 세부 내용은 출시 과정에서 바뀔 수 있어요.</p>
 </section>
 
 <!-- 09 INFO / FAQ -->
